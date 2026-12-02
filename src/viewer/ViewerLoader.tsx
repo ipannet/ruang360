@@ -15,10 +15,10 @@ import { ViewerProvider } from "./store/ViewerContext";
 import { createViewerStore } from "./store/viewerStore";
 
 /** Fixed height for the 3D area in every state, so nothing below it moves while it loads. */
-const BOX = "relative h-[60vh] max-h-[36rem] min-h-[22rem] overflow-hidden rounded-card border border-line";
-const PANEL = "flex h-full flex-col items-center justify-center gap-3 bg-sand/50 p-8 text-center";
+export const BOX = "relative h-[60vh] max-h-[36rem] min-h-[22rem] overflow-hidden rounded-card border border-line";
+export const PANEL = "flex h-full flex-col items-center justify-center gap-3 bg-sand/50 p-8 text-center";
 
-function Loading() {
+export function Loading() {
   const t = useTranslations("viewer");
   return (
     <div role="status" data-viewer-loading className={PANEL}>
@@ -31,7 +31,7 @@ function Loading() {
 // three.js and the 3D scene are only downloaded when this renders on the client.
 const Viewer = dynamic(() => import("./Viewer"), { ssr: false, loading: Loading });
 
-class ErrorBoundary extends Component<{ onError: (error: unknown) => void; children: ReactNode }, { failed: boolean }> {
+export class ErrorBoundary extends Component<{ onError: (error: unknown) => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -44,9 +44,18 @@ class ErrorBoundary extends Component<{ onError: (error: unknown) => void; child
   }
 }
 
-type Status = "checking" | "ready" | "no-webgl" | "crashed";
+export type Status = "checking" | "ready" | "no-webgl" | "crashed";
 
-function Fallback({ status, onRetry }: { status: "no-webgl" | "crashed"; onRetry: () => void }) {
+export function Fallback({
+  status,
+  onRetry,
+  photosHref = "#photos",
+}: {
+  status: "no-webgl" | "crashed";
+  onRetry: () => void;
+  /** Where the property photos are (this page by default). */
+  photosHref?: string;
+}) {
   const t = useTranslations("viewer");
   return (
     <div role="alert" className={PANEL}>
@@ -54,7 +63,7 @@ function Fallback({ status, onRetry }: { status: "no-webgl" | "crashed"; onRetry
       <p className="max-w-md text-muted">{status === "no-webgl" ? t("noWebgl") : t("crashed")}</p>
       <div className="mt-2 flex flex-wrap justify-center gap-3">
         <Button onClick={onRetry}>{t("retry")}</Button>
-        <a href="#photos" className={buttonStyles("secondary")}>
+        <a href={photosHref} className={buttonStyles("secondary")}>
           {t("viewPhotos")}
         </a>
       </div>

@@ -33,15 +33,18 @@ function GlbHouse({ spec, visibility, selectedRoomId, onSelectRoom, shadows }: M
       object={scene}
       // GLB origin is the footprint centre (ASSET_PIPELINE); the spec uses a corner origin.
       position={[x + w / 2, 0, z + d / 2]}
-      onClick={(e: ThreeEvent<MouseEvent>) => {
-        // Hidden floors are still hit by the raycaster, and furniture sits on room floors:
-        // let those clicks pass to the next object.
-        if (!isShown(e.object) || passesClicks(e.object)) return;
-        e.stopPropagation();
-        if (e.delta > 4) return;
-        const id = roomOf(e.object);
-        if (id) onSelectRoom(id);
-      }}
+      onClick={
+        onSelectRoom &&
+        ((e: ThreeEvent<MouseEvent>) => {
+          // Hidden floors are still hit by the raycaster, and furniture sits on room floors:
+          // let those clicks pass to the next object.
+          if (!isShown(e.object) || passesClicks(e.object)) return;
+          e.stopPropagation();
+          if (e.delta > 4) return;
+          const id = roomOf(e.object);
+          if (id) onSelectRoom(id);
+        })
+      }
     />
   );
 }

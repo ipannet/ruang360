@@ -42,7 +42,7 @@ function MaterialMesh({ boxes, material, shadows }: { boxes: Box[]; material: Ma
   );
 }
 
-function RoomFloor({ room, elevation, selected, onSelect }: { room: RoomDef; elevation: number; selected: boolean; onSelect: (id: string) => void }) {
+function RoomFloor({ room, elevation, selected, onSelect }: { room: RoomDef; elevation: number; selected: boolean; onSelect?: (id: string) => void }) {
   const [hovered, setHovered] = useState(false);
   // Reset the pointer cursor if the room disappears while hovered (e.g. floor change).
   useEffect(() => () => void (document.body.style.cursor = ""), []);
@@ -54,21 +54,30 @@ function RoomFloor({ room, elevation, selected, onSelect }: { room: RoomDef; ele
       position={[x + w / 2, elevation + 0.004, z + d / 2]}
       rotation={[-Math.PI / 2, 0, 0]}
       receiveShadow
-      onClick={(e) => {
-        e.stopPropagation();
-        // Ignore the click that ends an orbit drag.
-        if (e.delta > 4) return;
-        onSelect(room.id);
-      }}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        setHovered(true);
-        document.body.style.cursor = "pointer";
-      }}
-      onPointerOut={() => {
-        setHovered(false);
-        document.body.style.cursor = "";
-      }}
+      onClick={
+        onSelect &&
+        ((e) => {
+          e.stopPropagation();
+          // Ignore the click that ends an orbit drag.
+          if (e.delta > 4) return;
+          onSelect(room.id);
+        })
+      }
+      onPointerOver={
+        onSelect &&
+        ((e) => {
+          e.stopPropagation();
+          setHovered(true);
+          document.body.style.cursor = "pointer";
+        })
+      }
+      onPointerOut={
+        onSelect &&
+        (() => {
+          setHovered(false);
+          document.body.style.cursor = "";
+        })
+      }
     >
       <planeGeometry args={[w - inset * 2, d - inset * 2]} />
       <meshStandardMaterial color={selected ? ROOM_COLORS.selected : hovered ? ROOM_COLORS.hover : ROOM_COLORS.base} roughness={0.9} />

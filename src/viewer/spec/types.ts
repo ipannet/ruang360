@@ -130,6 +130,26 @@ export type TourStep = {
 
 export type TourDef = { id: string; title: L10n; steps: TourStep[] };
 
+/**
+ * First-person walkthrough settings. Collision is derived from the spec's own
+ * slabs, walls (door gaps let you through), stairs and furniture, so only the
+ * walker and the start point are described here.
+ */
+export type WalkableDef = {
+  start: {
+    floorId: string;
+    position: Vec2;
+    /** Radians. 0 faces the back of the house (+z); positive turns towards +x. */
+    heading: number;
+  };
+  /** Eye height above the floor, in metres. */
+  eyeHeight: number;
+  /** Radius of the walker's body, in metres. Keeps the camera clear of walls. */
+  radius: number;
+  /** Highest step that can be climbed or stepped down without the stairs. */
+  maxStep: number;
+};
+
 export type CameraPreset = {
   id: string;
   label: L10n;
@@ -162,4 +182,6 @@ export type PropertyModelSpec = {
   defaultPresets: Record<ViewerMode, string>;
   hotspots: HotspotDef[];
   tours: TourDef[];
+  /** Present when the model can be walked through in first person (M5). */
+  walkable?: WalkableDef;
 };

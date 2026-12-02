@@ -267,6 +267,33 @@
       "note": "Plan of the illustrative model, not a real floor plan. Select a room here or in 3D."
     }
   },
+  "walk": {
+    "enter": "Walk through the model",
+    "pageTitle": "Walkthrough: {name}",
+    "heading": "Walk through: {name}",
+    "intro": "Walk through an illustrative model of the house in first person. It is not the real property and its sizes are not measurements.",
+    "backToProperty": "Back to the property",
+    "exit": "Exit walkthrough",
+    "roleDescription": "walkthrough",
+    "canvasLabel": "First-person walkthrough of the sample house",
+    "hint": "Click or tap the view first. Then walk with W A S D or the arrow keys, or with the joystick on a touch screen.",
+    "goTo": "Go to room",
+    "choose": "Choose a room",
+    "start": "Back to the entrance",
+    "help": "Show help",
+    "hideHelp": "Hide help",
+    "helpTitle": "How to move around",
+    "helpKeys": "Keyboard: W and S or ↑ and ↓ to walk, A and D to step sideways, ← and → to turn.",
+    "helpMouse": "Mouse: drag to look around, or click the view to look by moving the mouse. Press Esc to release the mouse.",
+    "helpTouch": "Touch screen: walk with the joystick at the bottom left and drag anywhere else to look around.",
+    "helpStairs": "The stairs rise from the back of the living room. You can also jump to any room with “Go to room”.",
+    "startWalking": "Start walking",
+    "locked": "Press Esc to release the mouse",
+    "stairs": "Stairs",
+    "joystick": "Joystick for walking",
+    "fps": "{fps} frames per second",
+    "noscript": "The walkthrough needs JavaScript. All property details and photos are on the property page."
+  },
   "glbTest": {
     "title": "GLB model loader test",
     "intro": "Technical test page. The same illustrative sample house as on the terrace listing, loaded from a 3D model file (GLB) instead of being generated in code. Not a real property."

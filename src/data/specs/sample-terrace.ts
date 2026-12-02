@@ -195,7 +195,8 @@ export const sampleTerraceSpec: PropertyModelSpec = {
     wall("g-back", G, [0, 14], [6, 14], true, [win(1.5, 0.6, 0.6, 1.6), door(4.5)]),
     wall("g-left", G, [0, 0], [0, 14], true),
     wall("g-right", G, [6, 0], [6, 14], true),
-    wall("g-living-dining", G, [0, 4.5], [6, 4.5], false, [door(2.5, 2.2, 2.4)]),
+    // Wide opening in line with the front door (clear of the sofa), and one at the foot of the stairs.
+    wall("g-living-dining", G, [0, 4.5], [6, 4.5], false, [door(1.3, 2.0, 2.4), door(5.3, 1.2, 2.4)]),
     wall("g-dining-kitchen", G, [0, 8], [6, 8], false, [door(2.0, 1.4)]),
     wall("g-kitchen-back", G, [0, 11.5], [6, 11.5], false, [door(1.5, 0.8), door(4.5)]),
     wall("g-bath-utility", G, [3, 11.5], [3, 14], false),
@@ -247,4 +248,6 @@ export const sampleTerraceSpec: PropertyModelSpec = {
   defaultPresets: { exterior: "exterior", interior: "interior", dollhouse: "dollhouse" },
   hotspots,
   tours,
+  // Starts just inside the front door, facing into the house.
+  walkable: { start: { floorId: G, position: [1.2, 0.9], heading: 0 }, eyeHeight: 1.6, radius: 0.25, maxStep: 0.35 },
 };

@@ -3,7 +3,7 @@
 _Last updated: 2026-12-02_
 
 ## Current status
-**M1–M3 approved. M4 complete (pending your approval).**
+**M1–M4 approved. M5 complete (pending your approval and a real-phone check).**
 
 ## Completed
 
@@ -50,6 +50,18 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 - **GLB validation** (ASSET_PIPELINE section 5): `npm run model:validate -- <file.glb> <specId>` checks required node names, triangle budget and file size; the same check runs in the unit tests.
 - **Layout stability:** the toolbar, tour controls, floor plan and room list now render immediately (disabled until the 3D is ready); only the 3D scene is lazy-loaded. This removed a layout shift that could push anchor targets (e.g. "Request viewing" → Agent) out of view. If 3D fails, the floor plan and room list still work.
 - 18 new unit tests (66 total) and 11 new browser tests per desktop browser (101 total across Chrome, Firefox, WebKit and the 375px touch project).
+
+### M5 — Virtual Walkthrough
+- **Walkthrough page** `/[locale]/properties/[slug]/walkthrough`, entered from "Walk through the model" in the property's 3D section; "Exit walkthrough" returns to the model. Only shown for models with walkthrough settings; other properties return 404.
+- **Desktop:** W A S D or the arrow keys to walk (← → turn), drag to look, or click the view to lock the mouse for mouse look (Esc releases it, with an on-screen reminder).
+- **Touch:** a joystick at the bottom left to walk (shown on touch screens only) and a finger drag anywhere else to look. The 3D area does not scroll the page; the rest of the page does.
+- **Collision is derived from the spec** (no separate collision data): floor slabs, walls with door gaps (window sills stay solid), furniture taller than a step, and stairs as a walkable slope whose sides are solid. The walker cannot leave the house, walk through walls or furniture, or fall into the stairwell. Spec gains only `walkable` (start point and heading, eye height 1.6 m, body radius 0.25 m, step 0.35 m).
+- **Stairs are walkable**, and "Go to room" jumps to a free spot in any room (all rooms are checked by a test). "Back to the entrance" returns to the start.
+- **On-screen help** (open on arrival, "Show help"/"Hide help" to toggle), and a location label ("Ground floor · Living room", "Stairs") announced politely to screen readers.
+- **Frame rate:** rendering is on demand (nothing renders while standing still). Add `?fps` to the address to show frames per second; walking speed does not depend on frame rate.
+- **Sample house change:** the living/dining opening moved left (in line with the front door, clear of the sofa) and a second opening was added at the foot of the stairs, so the stairs rise from the living room. The test GLB was regenerated.
+- Viewer refactor: lights, ground, model adapter and loading/error pieces are shared (`src/viewer/HouseScene.tsx`); model adapters accept no room-click handler in the walkthrough.
+- 22 new unit tests (88 total) and 9 new browser tests per desktop browser plus one touch test (129 total).
 
 ## Verification run for M2
 | Check | Result |
@@ -107,8 +119,25 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 - A real Blender-exported GLB with Draco or meshopt compression; the test GLB is generated and uncompressed.
 - Screen reader reading of the floor plan and hotspots by a person (roles, names and pressed states are covered by automated tests).
 
+## Verification run for M5
+| Check | Result |
+|---|---|
+| `npm run typecheck` | pass |
+| `npm run lint` | pass |
+| `npm test` | 88/88 pass |
+| `npm run test:e2e` | 129/129 pass, two consecutive runs (Chrome desktop, 375px touch, Firefox, WebKit) |
+| `npm run build` | pass (part of the e2e run) |
+| `npm run model:validate` | regenerated test GLB: all required nodes present, within budgets |
+| Frame rate (this PC, headless Chrome, `?fps`, walking) | desktop 1280px "high" tier ~100 fps; 375px phone emulation "mid" tier ~100 fps; same with CPU slowed 4× ~100 fps. Not a phone measurement. |
+| Visual | desktop and 375px screenshots: help card, location label, joystick, controls; no sideways scroll at 375px (BM) |
+
+### Not tested in M5 (be aware)
+- **A real phone** (joystick feel, drag look, frame rate). Open the walkthrough with `?fps` on your phone and tell me the number.
+- Pointer lock in a real desktop browser by a person (automated tests cover drag look; headless browsers do not grant pointer lock reliably).
+- A screen reader user moving through the walkthrough (the "Go to room" list is the accessible way to move between rooms).
+
 ## Pending
-- M5–M8 (see ROADMAP.md).
+- M6–M8 (see ROADMAP.md).
 
 ## Technical decisions
 | # | Decision | Reason |
@@ -142,6 +171,11 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 | D27 | GLB test page at `/[locale]/model-test` (noindex, unlinked) | Exercises the GLB adapter without presenting a second listing |
 | D28 | Toolbar, floor plan and room list render before the 3D loads | Stable layout (no shift), and they still work if 3D fails |
 | D29 | `jiti` pinned as a dev dependency | Lets the GLB scripts reuse the TypeScript spec and layout code |
+| D30 | Walkthrough is its own page, not a viewer mode | Full-size view and simple touch handling; the orbit viewer stays unchanged |
+| D31 | Walkthrough collision derived from spec walls, slabs, stairs and furniture | No second source of truth; any model with a spec can be walked |
+| D32 | Stairs are a walkable slope with solid sides; the stairwell edge acts as a railing | Simple and predictable; no physics engine |
+| D33 | Separate small walkthrough store (`createWalkStore`) | Walkthrough state (location, jumps, help) does not belong in the orbit viewer store |
+| D34 | Drag grabs the scene; locked mouse looks the way it moves | Matches common 3D tour and first-person conventions |
 
 ## Pinned versions
 next 16.4.6 · react / react-dom 19.3.0 · next-intl 4.16.2 · tailwindcss and @tailwindcss/turbopack 4.3.3 · typescript 6.0.3 · eslint 9.39.5 · eslint-config-next 16.4.6 · vitest 5.1.2 · @types/node 24.19.4 · @types/react 19.3.3 · @types/react-dom 19.3.0 · three 0.187.0 · @types/three 0.187.0 · @react-three/fiber 9.8.2 · @react-three/drei 10.7.9 · zustand 5.1.0 · @playwright/test 1.65.2 · jiti 2.7.0.
@@ -157,7 +191,7 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 - Area and city names in sample data are not translated (proper nouns).
 - three 0.187 logs a deprecation warning (`THREE.Clock`) from inside R3F 9.8; harmless until R3F updates.
 - The upper-floor stairwell has no railing; neighbouring terrace houses are not modelled.
-- Interior views look down from above; eye-level walking is M5.
+- Walkthrough: the camera can briefly clip into a wall corner when turning right next to it (body radius 0.25 m, near plane 5 cm).
 - Fixed after cross-browser testing: Safari did not return focus to the photo after closing the lightbox (Safari does not focus buttons on click); the gallery now returns focus explicitly.
 - drei 10.7 `OrbitControls` `keyEvents` prop does not attach keyboard listeners; not used.
 - three.js's GLTF loader names meshes inside multi-material nodes after the node (`FLOOR_1_WALLS_1`); the GLB adapter indexes only the outermost node of each name.
@@ -169,4 +203,4 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 3. How viewing requests should reach you in M6 (email, WhatsApp link, dashboard inbox).
 
 ## Next recommended action
-Review M4 on `/en/properties/sample-double-storey-terrace` (and `/en/model-test` for the GLB loader), ideally on your phone. If approved, start M5: first-person walkthrough.
+Try the walkthrough on your phone: `/en/properties/sample-double-storey-terrace/walkthrough?fps` (same Wi-Fi as this computer, `npm run dev`). Report the frame rate and how the joystick feels. If approved, start M6: agent contact and viewing requests (needs the answer to open question 3).

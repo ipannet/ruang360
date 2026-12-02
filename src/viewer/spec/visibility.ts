@@ -28,6 +28,17 @@ export type Visibility = {
   hotspots: boolean;
 };
 
+/** First-person walkthrough: the whole house as built, every floor, walls full height, roof on. */
+export function walkthroughVisibility(spec: PropertyModelSpec): Visibility {
+  const floors: Record<string, boolean> = {};
+  const offsets: Record<string, Vec3> = {};
+  for (const f of spec.floors) {
+    floors[f.id] = true;
+    offsets[f.id] = [0, 0, 0];
+  }
+  return { floors, offsets, roof: Boolean(spec.roof), roofAvailable: Boolean(spec.roof), wallsCut: false, hotspots: false };
+}
+
 /**
  * Derives what is drawn from viewer state.
  * - Interior/exterior: a selected floor shows itself and the floors below; the roof

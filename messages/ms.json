@@ -267,6 +267,33 @@
       "note": "Pelan model ilustrasi, bukan pelan lantai sebenar. Pilih bilik di sini atau dalam 3D."
     }
   },
+  "walk": {
+    "enter": "Jelajah model",
+    "pageTitle": "Jelajah: {name}",
+    "heading": "Jelajah: {name}",
+    "intro": "Jelajah model ilustrasi rumah ini dari pandangan orang pertama. Ini bukan hartanah sebenar dan saiznya bukan ukuran.",
+    "backToProperty": "Kembali ke hartanah",
+    "exit": "Keluar dari jelajah",
+    "roleDescription": "jelajah",
+    "canvasLabel": "Jelajah orang pertama rumah contoh",
+    "hint": "Klik atau sentuh paparan dahulu. Kemudian berjalan dengan W A S D atau kekunci anak panah, atau dengan kayu bedik pada skrin sentuh.",
+    "goTo": "Pergi ke bilik",
+    "choose": "Pilih bilik",
+    "start": "Kembali ke pintu masuk",
+    "help": "Tunjuk bantuan",
+    "hideHelp": "Sembunyi bantuan",
+    "helpTitle": "Cara bergerak",
+    "helpKeys": "Papan kekunci: W dan S atau ↑ dan ↓ untuk berjalan, A dan D untuk melangkah ke tepi, ← dan → untuk berpusing.",
+    "helpMouse": "Tetikus: seret untuk melihat sekeliling, atau klik paparan untuk melihat dengan menggerakkan tetikus. Tekan Esc untuk melepaskan tetikus.",
+    "helpTouch": "Skrin sentuh: berjalan dengan kayu bedik di bawah kiri dan seret di tempat lain untuk melihat sekeliling.",
+    "helpStairs": "Tangga naik dari bahagian belakang ruang tamu. Anda juga boleh terus ke mana-mana bilik dengan “Pergi ke bilik”.",
+    "startWalking": "Mula berjalan",
+    "locked": "Tekan Esc untuk melepaskan tetikus",
+    "stairs": "Tangga",
+    "joystick": "Kayu bedik untuk berjalan",
+    "fps": "{fps} bingkai sesaat",
+    "noscript": "Jelajah memerlukan JavaScript. Semua butiran dan foto hartanah ada di halaman hartanah."
+  },
   "glbTest": {
     "title": "Ujian pemuat model GLB",
     "intro": "Halaman ujian teknikal. Rumah contoh ilustrasi yang sama seperti dalam iklan rumah teres, dimuatkan daripada fail model 3D (GLB) dan bukan dijana dalam kod. Bukan hartanah sebenar."

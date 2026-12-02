@@ -44,7 +44,7 @@ Acceptance:
 - [x] Details page renders fully with the viewer disabled.
 
 ---
-## M4 — Advanced Property Exploration ✅ (pending approval)
+## M4 — Advanced Property Exploration ✅ (approved)
 Scope: dollhouse, walls toggle, hotspots, smooth transitions, interactive floor plan, guided tours, GLB adapter.
 Acceptance:
 - [x] Dollhouse view hides roof and upper obstructions and frames the whole house.
@@ -57,14 +57,14 @@ Acceptance:
 - [x] Tests for tour sequencing and store transitions.
 
 ---
-## M5 — Virtual Walkthrough
+## M5 — Virtual Walkthrough ✅ (pending approval; real-device checks outstanding)
 Scope: first-person walkthrough mode.
 Acceptance:
-- [ ] Desktop: WASD/arrow keys + mouse look (pointer lock with escape exit).
-- [ ] Mobile: virtual joystick + drag look; tested on a real device and reported.
-- [ ] Simple collision from walkable bounds (no walking through walls or out of bounds); stairs traversable or room-teleport alternative.
-- [ ] Clear enter/exit controls and on-screen help; room label updates as you move.
-- [ ] Performance acceptable on a mid-tier phone (frame rate recorded).
+- [x] Desktop: WASD/arrow keys + mouse look (pointer lock with escape exit). _(Drag to look also works without pointer lock.)_
+- [ ] Mobile: virtual joystick + drag look; tested on a real device and reported. _(Built and tested with emulated touch; real-device test outstanding.)_
+- [x] Simple collision from walkable bounds (no walking through walls or out of bounds); stairs traversable or room-teleport alternative. _(Both: walkable stairs and "Go to room".)_
+- [x] Clear enter/exit controls and on-screen help; room label updates as you move.
+- [ ] Performance acceptable on a mid-tier phone (frame rate recorded). _(Add `?fps` to the walkthrough address to show the frame rate; only measured on this PC so far.)_
 
 ---
 ## M6 — Agent Contact and Viewing Requests

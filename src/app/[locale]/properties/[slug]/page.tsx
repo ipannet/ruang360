@@ -50,6 +50,7 @@ export default async function PropertyPage({ params }: Props) {
     process.env.NEXT_PUBLIC_DISABLE_3D === "true" || !property.modelSpecId ? undefined : await getModelSpec(property.modelSpecId);
   const t = await getTranslations("property");
   const tv = await getTranslations("viewer");
+  const tw = await getTranslations("walk");
   // Viewer text is sent to the browser only on pages that show the viewer.
   const viewerMessages = spec ? { viewer: ((await getMessages()) as Record<string, unknown>).viewer } : {};
   const tc = await getTranslations("common");
@@ -91,6 +92,11 @@ export default async function PropertyPage({ params }: Props) {
             {tv("title")}
           </h2>
           <p className="mb-4 mt-1 max-w-3xl text-muted">{tv("intro")}</p>
+          {spec.walkable ? (
+            <Link href={`/properties/${property.slug}/walkthrough`} className={buttonStyles("secondary", "mb-4")}>
+              {tw("enter")}
+            </Link>
+          ) : null}
           <noscript>
             <p className="mb-4 rounded-control border border-line bg-paper p-3 text-sm">{tv("noscript")}</p>
             <style>{"[data-viewer-loading],[data-viewer-controls]{display:none}"}</style>

@@ -6,7 +6,8 @@ export type ModelAdapterProps = {
   spec: PropertyModelSpec;
   visibility: Visibility;
   selectedRoomId: string | null;
-  onSelectRoom: (roomId: string) => void;
+  /** Absent when rooms are not selectable (walkthrough): room floors then ignore the pointer. */
+  onSelectRoom?: (roomId: string) => void;
   shadows: boolean;
 };
 

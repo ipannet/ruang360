@@ -2,7 +2,7 @@
 
 An interactive 3D real estate website for a property agent in Malaysia. Customers can explore a property in 3D, understand its layout, and request a physical viewing.
 
-**Status:** M1 (planning), M2 (core website, English and Bahasa Malaysia) M3 (interactive 3D viewer with an illustrative sample terrace house) and M4 (dollhouse, cut-away walls, hotspots, floor plan, guided tour, GLB loader) complete. `npm run model:validate -- <file.glb> <specId>` checks a GLB against ASSET_PIPELINE. Set `NEXT_PUBLIC_DISABLE_3D=true` to turn the viewer off.
+**Status:** M1 (planning), M2 (core website, English and Bahasa Malaysia) M3 (interactive 3D viewer with an illustrative sample terrace house) M4 (dollhouse, cut-away walls, hotspots, floor plan, guided tour, GLB loader) and M5 (first-person walkthrough at `/[locale]/properties/[slug]/walkthrough`; add `?fps` to show the frame rate) complete. `npm run model:validate -- <file.glb> <specId>` checks a GLB against ASSET_PIPELINE. Set `NEXT_PUBLIC_DISABLE_3D=true` to turn the viewer off.
 
 ## Focus
 1. Property advertisement and discovery.

@@ -65,7 +65,7 @@ next-intl with routes `/en` and `/ms` (default `en`, prefix always). Property te
 - Failure path: no WebGL, init error, or `webglcontextlost` → error boundary renders `Gallery` with a clear message and retry.
 
 ## 4. 3D engine: model-agnostic design
-_Built in M3. As implemented: walls are explicit `WallDef`s with openings (not inferred from rooms); each floor has `slabs` and a `cameraPresetId`; furniture and stairs are data; `defaultPresets` name the exterior and interior home views. The store is created per viewer (`createViewerStore(spec)`) and read through `ViewerProvider`/`useViewer`. `computeVisibility` derives what is drawn (a selected floor shows itself and the floors below; the roof shows only with the top floor). M4 added `hotspots`, `tours` and a `dollhouse` default preset to the spec; `computeVisibility` also returns per-floor `offsets` (dollhouse lays floors side by side), `wallsCut` and whether hotspots show. `ViewerLoader` owns the store and renders toolbar, tour controls, floor plan and room list immediately; only the 3D scene (`Viewer.tsx`) is lazy-loaded. `GlbAdapter` maps ASSET_PIPELINE node names via `adapters/glbScene.ts`. Walkable data arrives in M5._
+_Built in M3. As implemented: walls are explicit `WallDef`s with openings (not inferred from rooms); each floor has `slabs` and a `cameraPresetId`; furniture and stairs are data; `defaultPresets` name the exterior and interior home views. The store is created per viewer (`createViewerStore(spec)`) and read through `ViewerProvider`/`useViewer`. `computeVisibility` derives what is drawn (a selected floor shows itself and the floors below; the roof shows only with the top floor). M4 added `hotspots`, `tours` and a `dollhouse` default preset to the spec; `computeVisibility` also returns per-floor `offsets` (dollhouse lays floors side by side), `wallsCut` and whether hotspots show. `ViewerLoader` owns the store and renders toolbar, tour controls, floor plan and room list immediately; only the 3D scene (`Viewer.tsx`) is lazy-loaded. `GlbAdapter` maps ASSET_PIPELINE node names via `adapters/glbScene.ts`. M5 added `walkable` (start, eye height, radius, step) and the walkthrough page: `src/viewer/walk/` holds the pure collision maths (`world.ts`: surfaces from slabs, stairs as slopes, blockers from wall pieces and furniture), input handling, the first-person rig, a joystick and a small `createWalkStore`. Lights, ground and adapters are shared through `HouseScene.tsx`._
 Principle: **the shell depends on data and an adapter interface, not on any specific model.**
 
 ### PropertyModelSpec (pure data, no rendering code)
@@ -81,7 +81,7 @@ type PropertyModelSpec = {
   cameraPresets: CameraPreset[]     // exterior, dollhouse, floor-N, room-X: position, target, fov
   hotspots: HotspotDef[]            // id, roomId, position, title, body
   tours?: TourDef[]                 // ordered presetIds + dwell + caption
-  walkable?: WalkableDef            // M5: bounds and obstacles
+  walkable?: WalkableDef            // M5: start point, eye height, radius, step; obstacles come from walls/furniture/stairs
 }
 ```
 The data lives in `src/data` (or later Supabase JSON). The same spec drives toolbar, room list, floor plan and hotspots.
