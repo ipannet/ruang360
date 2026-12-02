@@ -32,7 +32,7 @@ The first property and its 3D house are a **sample / illustrative demonstration*
 npm install
 npm run dev        # http://localhost:3000  (redirects to /en)
 npm run lint && npm run typecheck && npm test && npm run build
-npm run test:e2e   # browser tests; needs Google Chrome installed
+npm run test:e2e   # browser tests: Chrome (installed) + Firefox + WebKit; first run: npx playwright install firefox webkit
 ```
 Requires Node 20.9 or newer (developed on Node 26). Pages: `/en` and `/ms` for Home, Properties, property details, About & contact.
 

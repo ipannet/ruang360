@@ -73,9 +73,27 @@ test.describe("3D viewer", () => {
     await openViewer(page);
     await page.getByRole("button", { name: "Interior" }).click();
     // The ground floor camera looks at the middle of the house, which is the dining area.
-    const box = (await page.locator("canvas").boundingBox())!;
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    // Locator click scrolls the canvas into view and checks nothing (like the sticky header) covers the point.
+    const canvas = page.locator("canvas");
+    const box = (await canvas.boundingBox())!;
+    await canvas.click({ position: { x: box.width / 2, y: box.height / 2 } });
     await expect(page.getByRole("button", { name: "Dining area" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("keyboard: the 3D area is named, focusable, arrows rotate and + zooms", async ({ page }) => {
+    await openViewer(page);
+    const area = page.getByRole("application", { name: "Interactive 3D model of the sample house" });
+    await area.focus();
+    await expect(area).toBeFocused();
+    const before = await renders(page);
+    await page.keyboard.press("ArrowLeft");
+    await expect.poll(() => renders(page)).toBeGreaterThan(before);
+    const afterRotate = await renders(page);
+    await page.keyboard.press("+");
+    await expect.poll(() => renders(page)).toBeGreaterThan(afterRotate);
+    // Tab moves on to the toolbar; focus is not trapped in the canvas.
+    await page.keyboard.press("Tab");
+    await expect(area).not.toBeFocused();
   });
 
   test("quality setting recreates the canvas at the chosen tier", async ({ page }) => {

@@ -16,7 +16,7 @@ Next.js 16 (App Router), React 19.3, TypeScript 6.0.3 (not 7: typescript-eslint 
 Next.js has breaking changes vs older versions: read `node_modules/next/dist/docs/` (see AGENTS.md) before using Next APIs.
 
 ## Commands
-`npm run dev` · `npm run lint` · `npm run typecheck` · `npm test` (unit) · `npm run test:e2e` (Playwright; builds, starts on port 3100, uses installed Chrome) · `npm run build` · `node scripts/contrast.mjs`
+`npm run dev` · `npm run lint` · `npm run typecheck` · `npm test` (unit) · `npm run test:e2e` (Playwright; builds, starts on port 3100; Chrome + 375px touch + Firefox + WebKit; first run `npx playwright install firefox webkit`) · `npm run build` · `node scripts/contrast.mjs`
 All user-facing text goes in `messages/en.json` and `messages/ms.json` (keys must match; a test enforces it).
 
 ## Hard rules

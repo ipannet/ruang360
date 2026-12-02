@@ -31,7 +31,7 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 - `PropertyModelSpec` (`src/viewer/spec/types.ts`): floors, rooms, walls with door/window openings, stairs, furniture, roof, camera presets, all plain data. Validators (`validate.ts`) check ids, references, wall axes, opening fit/overlap, footprint bounds, and that the property's room list matches the model (`crossCheckRooms`).
 - Sample spec `src/data/specs/sample-terrace.ts`: generic 6 m x 14 m double-storey terrace, 10 rooms (living, dining, kitchen, common bathroom, utility; master bedroom, 2 bedrooms, 2 bathrooms upstairs), 16-step stair with stairwell gap, gable roof, 20 furniture items. Labelled illustrative; dimensions are model sizes, never measurements. A "Utility area" room was added to the sample property's room list to match.
 - Procedural adapter: pure layout maths (`procedural/layout.ts`: walls split around openings, slabs, stairs, furniture parts, roof prism), merged into one geometry per floor and material (few draw calls). The shell renders through the `ModelAdapter` interface only.
-- Viewer shell (`src/viewer/Viewer.tsx`): R3F canvas with `frameloop="demand"`, orbit/zoom/pan with per-mode limits and pan clamped near the house, arrow-key pan when focused, visible "Sample — illustrative model" label.
+- Viewer shell (`src/viewer/Viewer.tsx`): R3F canvas with `frameloop="demand"`, orbit/zoom/pan with per-mode limits and pan clamped near the house, keyboard control when focused (arrows rotate and tilt, Shift for bigger steps, + and − zoom), visible "Sample — illustrative model" label.
 - Controls (each calls one store action): Exterior/Interior, All/Ground/Upper floor, roof show/hide (disabled with a reason when a lower floor is shown), reset camera, zoom in/out, quality (Auto/Low/Medium/High), room list. Clicking a room's floor in 3D selects it (walls and slabs block clicks; drags are ignored). The selected-room panel shows floor and model size with a "not a measurement" note.
 - Per-viewer zustand store (`store/viewerStore.ts`) and pure visibility rules (`spec/visibility.ts`).
 - Quality tiers (`capabilities.ts`): low/mid/high from cores, memory and touch, setting pixel-ratio cap, antialiasing and shadows.
@@ -63,19 +63,20 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 | `npm run typecheck` | pass |
 | `npm run lint` | pass |
 | `npm test` | 48/48 pass |
-| `npm run test:e2e` | 26/26 pass on a fresh production build (Chrome desktop + 375px touch project) |
+| `npm run test:e2e` | 71/71 pass on a fresh production build, run twice: Chrome desktop, 375px touch (Chrome), Firefox, WebKit (Safari engine) |
 | `npm run build` | pass |
 | Idle rendering | render counter unchanged over 1.5 s idle (automated test) |
 | Controls | roof, mode, floor, zoom, reset, quality, room list and 3D click selection (automated tests) |
 | Fallbacks | WebGL blocked: fallback, retry recovers. GPU context lost: fallback, retry recovers. No-JS page complete (automated tests) |
 | Touch | emulated one-finger orbit and two-finger pinch via Chrome DevTools touch events at 375px (automated test) |
 | Visual | exterior, roof off, ground interior and selected rooms reviewed by screenshot at 1280 and 375 |
+| Keyboard | 3D area has a name and role, takes focus, arrows rotate, + zooms, Tab moves on (automated, all three engines) |
+| `NEXT_PUBLIC_DISABLE_3D=true` | built and served: terrace page shows the static panel, no viewer, rest of page intact |
 
 ### Not tested in M3 (be aware)
-- Real phones and tablets (touch was emulated in desktop Chrome), Safari and Firefox, low-end GPUs.
+- Real phones and tablets (touch was emulated in desktop Chrome). Real Safari on Mac/iPhone (WebKit on Windows is the same engine, not the same browser). Low-end GPUs.
 - Frame rate on a real mid or low-end device; tier thresholds are an educated guess.
-- `NEXT_PUBLIC_DISABLE_3D=true` (build-time flag; simple code path, not run).
-- Arrow-key panning and screen reader use of the viewer by a person.
+- A person using a screen reader (names, roles and pressed states are covered by automated tests).
 
 ## Pending
 - M4–M8 (see ROADMAP.md).
@@ -104,6 +105,8 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 | D19 | No runtime FPS monitor; detected tier plus a user Quality select | With on-demand rendering, FPS readings are meaningless |
 | D20 | Camera presets apply instantly | Smooth, cancellable transitions are M4 scope |
 | D21 | Click selection only on room floors; walls, slabs and roof block clicks | Prevents selecting rooms hidden behind walls |
+| D22 | Own keyboard handler: arrows rotate/tilt, +/− zoom (not drei `keyEvents` pan) | drei drops its key listener when controls reconnect; rotating is more useful than panning |
+| D23 | Playwright also runs Firefox and WebKit (desktop specs) | Cross-browser coverage; WebKit approximates Safari |
 
 ## Pinned versions
 next 16.4.6 · react / react-dom 19.3.0 · next-intl 4.16.2 · tailwindcss and @tailwindcss/turbopack 4.3.3 · typescript 6.0.3 · eslint 9.39.5 · eslint-config-next 16.4.6 · vitest 5.1.2 · @types/node 24.19.4 · @types/react 19.3.3 · @types/react-dom 19.3.0 · three 0.187.0 · @types/three 0.187.0 · @react-three/fiber 9.8.2 · @react-three/drei 10.7.9 · zustand 5.1.0 · @playwright/test 1.65.2.
@@ -120,6 +123,8 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 - three 0.187 logs a deprecation warning (`THREE.Clock`) from inside R3F 9.8; harmless until R3F updates.
 - The upper-floor stairwell has no railing; neighbouring terrace houses are not modelled.
 - Interior views look down from above; eye-level walking is M5.
+- Fixed after cross-browser testing: Safari did not return focus to the photo after closing the lightbox (Safari does not focus buttons on click); the gallery now returns focus explicitly.
+- drei 10.7 `OrbitControls` `keyEvents` prop does not attach keyboard listeners; not used.
 
 ## Open questions for the user
 1. Real agent name, agency, phone/WhatsApp, email, REN number.

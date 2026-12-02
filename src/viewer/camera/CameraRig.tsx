@@ -56,6 +56,45 @@ export function CameraRig({ spec, keyTarget }: { spec: PropertyModelSpec; keyTar
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoom?.nonce]);
 
+  const zoomBy = useViewer((s) => s.zoomBy);
+  useEffect(() => {
+    // Keyboard control on the focusable wrapper. Handled here rather than with
+    // drei's `keyEvents`, whose listener is dropped when the controls reconnect.
+    if (!keyTarget) return;
+    const onKey = (e: KeyboardEvent) => {
+      const c = controls.current;
+      if (!c || e.altKey || e.ctrlKey || e.metaKey) return;
+      const step = e.shiftKey ? 0.4 : 0.15;
+      switch (e.key) {
+        case "ArrowLeft":
+          c.setAzimuthalAngle(c.getAzimuthalAngle() - step);
+          break;
+        case "ArrowRight":
+          c.setAzimuthalAngle(c.getAzimuthalAngle() + step);
+          break;
+        case "ArrowUp":
+          c.setPolarAngle(MathUtils.clamp(c.getPolarAngle() - step, 0.1, c.maxPolarAngle));
+          break;
+        case "ArrowDown":
+          c.setPolarAngle(MathUtils.clamp(c.getPolarAngle() + step, 0.1, c.maxPolarAngle));
+          break;
+        case "+":
+        case "=":
+          zoomBy(0.8);
+          break;
+        case "-":
+          zoomBy(1.25);
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+      get().invalidate();
+    };
+    keyTarget.addEventListener("keydown", onKey);
+    return () => keyTarget.removeEventListener("keydown", onKey);
+  }, [keyTarget, get, zoomBy]);
+
   const { x, z, w, d } = spec.footprint;
   const top = Math.max(...spec.floors.map((f) => f.elevation + f.wallHeight));
 
@@ -69,7 +108,6 @@ export function CameraRig({ spec, keyTarget }: { spec: PropertyModelSpec; keyTar
       minDistance={limits.minDistance}
       maxDistance={limits.maxDistance}
       maxPolarAngle={limits.maxPolarAngle}
-      keyEvents={keyTarget ?? false}
       onChange={(e) => {
         // Keep the orbit centre near the house so it cannot be panned away and lost.
         const t = (e?.target as OrbitControlsImpl | undefined)?.target;

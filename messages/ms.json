@@ -193,7 +193,7 @@
     "intro": "Model 3D ilustrasi bagi rumah teres dua tingkat yang umum. Ia bukan hartanah sebenar dan saiznya bukan ukuran sebenar.",
     "roleDescription": "Pemapar 3D",
     "canvasLabel": "Model 3D interaktif bagi rumah contoh",
-    "hint": "Seret untuk memutar, tatal atau cubit untuk zum, seret dengan butang kanan atau dua jari untuk menggerakkan. Klik lantai untuk memilih bilik. Apabila model difokuskan, kekunci anak panah menggerakkan pandangan.",
+    "hint": "Seret untuk memutar, tatal atau cubit untuk zum, seret dengan butang kanan atau dua jari untuk menggerakkan. Klik lantai untuk memilih bilik. Papan kekunci: fokus pada model, kemudian guna kekunci anak panah untuk memutar dan mencondongkan, dan + atau − untuk zum.",
     "loading": "Memuatkan model 3D…",
     "errorTitle": "Model 3D tidak dapat dipaparkan",
     "noWebgl": "Pelayar atau peranti ini tidak menyokong grafik 3D (WebGL). Semua butiran dan foto hartanah masih ada di halaman ini.",

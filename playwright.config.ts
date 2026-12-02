@@ -23,6 +23,18 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 375, height: 800 }, hasTouch: true },
       testMatch: /mobile\.spec\.ts/,
     },
+    // Cross-browser checks. WebKit is Safari's engine, a close stand-in for Safari but not identical.
+    // Install once with: npx playwright install firefox webkit
+    {
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] },
+      testIgnore: /mobile\.spec\.ts/,
+    },
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
+      testIgnore: /mobile\.spec\.ts/,
+    },
   ],
   webServer: {
     command: `npm run build && npx next start -p ${PORT}`,

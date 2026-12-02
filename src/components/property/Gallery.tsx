@@ -16,10 +16,14 @@ export function Gallery({ photos }: { photos: PropertyPhoto[] }) {
   const t = useTranslations("property.gallery");
   const tc = useTranslations("common");
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // The thumbnail that opened the viewer. Safari does not focus buttons on click,
+  // so focus is returned to it explicitly when the viewer closes.
+  const openerRef = useRef<HTMLButtonElement | null>(null);
   const [index, setIndex] = useState(0);
   const total = photos.length;
 
-  function open(i: number) {
+  function open(i: number, opener: HTMLButtonElement) {
+    openerRef.current = opener;
     setIndex(i);
     dialogRef.current?.showModal();
   }
@@ -42,7 +46,7 @@ export function Gallery({ photos }: { photos: PropertyPhoto[] }) {
           <li key={i}>
             <button
               type="button"
-              onClick={() => open(i)}
+              onClick={(e) => open(i, e.currentTarget)}
               aria-label={t("open", { index: i + 1, total })}
               className="block w-full overflow-hidden rounded-card"
             >
@@ -54,6 +58,7 @@ export function Gallery({ photos }: { photos: PropertyPhoto[] }) {
 
       <dialog
         ref={dialogRef}
+        onClose={() => openerRef.current?.focus()}
         aria-label={t("counter", { index: index + 1, total })}
         onClick={(e) => {
           // A click on the backdrop targets the dialog element itself.

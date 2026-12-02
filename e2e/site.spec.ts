@@ -76,12 +76,14 @@ test.describe("property page", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("copy link shows confirmation", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  test("copy link shows confirmation", async ({ page, context, browserName }) => {
+    // Only Chromium lets a test grant clipboard access, so the copied text is read back there only.
+    const chromium = browserName === "chromium";
+    if (chromium) await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto(DETAIL);
     await page.getByRole("button", { name: "Copy link" }).click();
     await expect(page.getByText("Link copied")).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(DETAIL);
+    if (chromium) expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(DETAIL);
   });
 
   test("request viewing jumps to the agent section", async ({ page }) => {
