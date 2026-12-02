@@ -55,25 +55,31 @@ export function Gallery({ photos }: { photos: PropertyPhoto[] }) {
       <dialog
         ref={dialogRef}
         aria-label={t("counter", { index: index + 1, total })}
+        onClick={(e) => {
+          // A click on the backdrop targets the dialog element itself.
+          if (e.target === e.currentTarget) dialogRef.current?.close();
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);
         }}
-        className="m-auto w-[min(92vw,56rem)] rounded-card bg-ivory p-4 backdrop:bg-charcoal/70"
+        className="m-auto w-[min(92vw,56rem)] rounded-card bg-ivory p-0 backdrop:bg-charcoal/70"
       >
-        {render(photos[index], "aspect-[4/3] w-full rounded-control")}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p aria-live="polite" className="text-sm text-muted">
-            {t("counter", { index: index + 1, total })}
-          </p>
-          <div className="flex gap-2">
-            <Button variant="secondary" onClick={() => go(-1)} disabled={total < 2}>
-              {t("previous")}
-            </Button>
-            <Button variant="secondary" onClick={() => go(1)} disabled={total < 2}>
-              {t("next")}
-            </Button>
-            <Button onClick={() => dialogRef.current?.close()}>{t("close")}</Button>
+        <div className="p-4">
+          {render(photos[index], "aspect-[4/3] w-full rounded-control")}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p aria-live="polite" className="text-sm text-muted">
+              {t("counter", { index: index + 1, total })}
+            </p>
+            <div className="flex gap-2">
+              <Button variant="secondary" onClick={() => go(-1)} disabled={total < 2}>
+                {t("previous")}
+              </Button>
+              <Button variant="secondary" onClick={() => go(1)} disabled={total < 2}>
+                {t("next")}
+              </Button>
+              <Button onClick={() => dialogRef.current?.close()}>{t("close")}</Button>
+            </div>
           </div>
         </div>
       </dialog>

@@ -1,5 +1,6 @@
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -7,19 +8,25 @@ import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { getProperties } from "@/lib/data";
+import { alternatesFor } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: alternatesFor(locale, "") };
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("home");
-  const featured = (await getProperties())[0];
+  const listings = await getProperties();
   const steps = ["one", "two", "three"] as const;
 
   return (
     <>
       <section className="border-b border-line">
-        <Container className="grid gap-10 py-16 md:py-24 lg:grid-cols-[3fr_2fr] lg:items-center">
+        <Container className="grid gap-10 py-12 md:py-16 lg:grid-cols-[3fr_2fr] lg:items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-muted">{t("eyebrow")}</p>
             <h1 className="mt-4 text-4xl font-bold text-forest md:text-6xl">{t("title")}</h1>
@@ -33,26 +40,35 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             </div>
           </div>
-          <div className="rounded-card bg-sand/50 p-8">
+          <div className="rounded-card border border-line bg-paper p-6">
             <h2 className="text-xl font-bold text-forest">{t("threeDTitle")}</h2>
             <p className="mt-3 text-muted">{t("threeDBody")}</p>
           </div>
         </Container>
       </section>
 
-      {featured ? (
-        <section className="py-16">
-          <Container>
-            <h2 className="text-3xl font-bold text-forest">{t("featuredTitle")}</h2>
-            <p className="mt-2 text-muted">{t("featuredNote")}</p>
-            <div className="mt-8 max-w-md">
-              <PropertyCard property={featured} />
+      <section className="py-14">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-bold text-forest">{t("featuredTitle")}</h2>
+              <p className="mt-2 text-muted">{t("featuredNote")}</p>
             </div>
-          </Container>
-        </section>
-      ) : null}
+            <Link href="/properties" className={buttonStyles("secondary")}>
+              {t("viewAll")}
+            </Link>
+          </div>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {listings.map((p) => (
+              <li key={p.id}>
+                <PropertyCard property={p} />
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
-      <section className="border-t border-line py-16">
+      <section className="border-t border-line py-14">
         <Container>
           <h2 className="text-3xl font-bold text-forest">{t("howTitle")}</h2>
           <ol className="mt-8 grid gap-8 md:grid-cols-3">

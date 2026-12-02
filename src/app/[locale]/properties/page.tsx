@@ -4,10 +4,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Container } from "@/components/ui/Container";
+import { ActiveFilters } from "@/components/property/ActiveFilters";
 import { ListingFilters } from "@/components/property/ListingFilters";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { getProperties } from "@/lib/data";
 import { applyFilters, parseFilters } from "@/lib/filters";
+import { alternatesFor } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -17,7 +19,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "listing" });
-  return { title: t("title") };
+  return { title: t("title"), alternates: alternatesFor(locale, "/properties") };
 }
 
 export default async function PropertiesPage({ params, searchParams }: Props) {
@@ -37,6 +39,7 @@ export default async function PropertiesPage({ params, searchParams }: Props) {
       <div className="mt-8">
         <ListingFilters values={filters} />
       </div>
+      <ActiveFilters filters={filters} />
 
       <p role="status" className="mt-8 font-semibold">
         {t("resultCount", { count: results.length })}

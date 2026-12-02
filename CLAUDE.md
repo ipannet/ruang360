@@ -1,6 +1,6 @@
 # Ruang360 — Claude Instructions
 
-Interactive 3D real estate site for a Malaysian property agent. Status: **M1 and M2 complete (website UI, no 3D yet).**
+Interactive 3D real estate site for a Malaysian property agent. Status: **M1 and M2 complete (website UI + polish, no 3D yet).** Git repo initialised, no remote.
 Work one milestone at a time and wait for user approval before starting the next.
 
 ## Docs (read the relevant one before working)
@@ -16,7 +16,7 @@ Next.js 16 (App Router), React 19.3, TypeScript 6.0.3 (not 7: typescript-eslint 
 Next.js has breaking changes vs older versions: read `node_modules/next/dist/docs/` (see AGENTS.md) before using Next APIs.
 
 ## Commands
-`npm run dev` · `npm run lint` · `npm run typecheck` · `npm test` · `npm run build` · `node scripts/contrast.mjs`
+`npm run dev` · `npm run lint` · `npm run typecheck` · `npm test` (unit) · `npm run test:e2e` (Playwright; builds, starts on port 3100, uses installed Chrome) · `npm run build` · `node scripts/contrast.mjs`
 All user-facing text goes in `messages/en.json` and `messages/ms.json` (keys must match; a test enforces it).
 
 ## Hard rules

@@ -6,13 +6,14 @@ import { routing } from "@/i18n/routing";
 import { Container } from "@/components/ui/Container";
 import { AgentCard } from "@/components/property/AgentCard";
 import { agent } from "@/data/agent";
+import { alternatesFor } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
-  return { title: t("title") };
+  return { title: t("title"), alternates: alternatesFor(locale, "/about") };
 }
 
 export default async function AboutPage({ params }: Props) {

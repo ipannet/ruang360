@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Ruang360 — Teroka rumah dalam 3D",
-    "description": "Layari senarai hartanah di Malaysia dan fahami susun atur setiap rumah sebelum anda melawat."
+    "description": "Layari senarai hartanah di Malaysia dan fahami susun atur setiap rumah sebelum anda melawat.",
+    "ogTagline": "Fahami rumah sebelum anda melawat."
   },
   "common": {
     "siteName": "Ruang360",
@@ -36,16 +37,26 @@
     "subtitle": "Layari hartanah, lihat bagaimana bilik bersambung, dan minta tinjauan hanya apabila anda bersedia.",
     "ctaBrowse": "Layari hartanah",
     "ctaContact": "Hubungi ejen",
-    "featuredTitle": "Penyenaraian contoh pilihan",
+    "featuredTitle": "Penyenaraian contoh",
     "featuredNote": "Penyenaraian contoh yang menunjukkan susun atur halaman hartanah.",
     "howTitle": "Cara ia berfungsi",
     "steps": {
-      "one": { "title": "Layari", "body": "Tapis hartanah mengikut harga, jenis dan bilangan bilik tidur." },
-      "two": { "title": "Teroka", "body": "Baca setiap butiran dan lihat susun atur bilik. Paparan 3D interaktif akan hadir dalam keluaran akan datang." },
-      "three": { "title": "Hubungi", "body": "Hubungi ejen untuk bertanya soalan dan mengatur tinjauan fizikal." }
+      "one": {
+        "title": "Layari",
+        "body": "Tapis hartanah mengikut harga, jenis dan bilangan bilik tidur."
+      },
+      "two": {
+        "title": "Teroka",
+        "body": "Baca setiap butiran dan lihat susun atur bilik. Paparan 3D interaktif akan hadir dalam keluaran akan datang."
+      },
+      "three": {
+        "title": "Hubungi",
+        "body": "Hubungi ejen untuk bertanya soalan dan mengatur tinjauan fizikal."
+      }
     },
     "threeDTitle": "Paparan 3D akan hadir",
-    "threeDBody": "Model rumah 3D interaktif dirancang. Sehingga itu, setiap halaman hartanah memaparkan maklumat lengkap dan foto."
+    "threeDBody": "Model rumah 3D interaktif dirancang. Sehingga itu, setiap halaman hartanah memaparkan maklumat lengkap dan foto.",
+    "viewAll": "Lihat semua hartanah"
   },
   "listing": {
     "title": "Hartanah",
@@ -72,6 +83,13 @@
       "newest": "Terbaru",
       "price-asc": "Harga: rendah ke tinggi",
       "price-desc": "Harga: tinggi ke rendah"
+    },
+    "chips": {
+      "label": "Penapis aktif",
+      "remove": "Buang penapis: {label}",
+      "minPrice": "Dari {price}",
+      "maxPrice": "Sehingga {price}",
+      "beds": "{count}+ bilik tidur"
     }
   },
   "property": {
@@ -88,7 +106,10 @@
       "sold": "Terjual",
       "rented": "Disewa"
     },
-    "tenure": { "freehold": "Pegangan bebas", "leasehold": "Pegangan pajakan" },
+    "tenure": {
+      "freehold": "Pegangan bebas",
+      "leasehold": "Pegangan pajakan"
+    },
     "facts": {
       "price": "Harga",
       "type": "Jenis",
@@ -146,7 +167,9 @@
       "email": "E-mel",
       "noContact": "Belum ada saluran hubungan disediakan."
     },
-    "whatsappMessage": "Hai, saya berminat dengan {name}."
+    "whatsappMessage": "Hai, saya berminat dengan {name}.",
+    "requestViewing": "Minta tinjauan",
+    "agentIntro": "Hubungi ejen untuk bertanya soalan atau mengatur tinjauan fizikal."
   },
   "about": {
     "title": "Tentang & hubungi",

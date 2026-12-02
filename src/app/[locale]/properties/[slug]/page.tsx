@@ -15,6 +15,8 @@ import { ViewerSlot } from "@/components/property/ViewerSlot";
 import { agent } from "@/data/agent";
 import type { LocaleCode } from "@/data/types";
 import { getProperties, getPropertyBySlug } from "@/lib/data";
+import { alternatesFor } from "@/lib/seo";
+import { buttonStyles } from "@/components/ui/Button";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -30,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: property.name[locale],
     description: property.description[locale].slice(0, 160),
+    alternates: alternatesFor(locale, `/properties/${property.slug}`),
   };
 }
 
@@ -63,7 +66,12 @@ export default async function PropertyPage({ params }: Props) {
             {property.location.area}, {property.location.city}, {property.location.state}
           </p>
         </div>
-        <ShareLink />
+        <div className="flex flex-wrap items-center gap-3">
+          <a href="#agent" className={buttonStyles("primary")}>
+            {t("requestViewing")}
+          </a>
+          <ShareLink />
+        </div>
       </header>
 
       {property.isSample ? (
@@ -152,10 +160,11 @@ export default async function PropertyPage({ params }: Props) {
         )}
       </section>
 
-      <section aria-labelledby="agent-title" className="mt-14 max-w-xl">
-        <h2 id="agent-title" className="mb-6 text-2xl font-bold">
+      <section id="agent" aria-labelledby="agent-title" className="mt-14 max-w-xl scroll-mt-24">
+        <h2 id="agent-title" className="text-2xl font-bold">
           {t("sections.agent")}
         </h2>
+        <p className="mb-6 mt-2 text-muted">{t("agentIntro")}</p>
         <AgentCard agent={agent} propertyName={property.name[l]} />
       </section>
     </Container>

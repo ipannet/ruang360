@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Ruang360 — Explore homes in 3D",
-    "description": "Browse property listings in Malaysia and understand each home's layout before you visit."
+    "description": "Browse property listings in Malaysia and understand each home's layout before you visit.",
+    "ogTagline": "Understand a home before you visit."
   },
   "common": {
     "siteName": "Ruang360",
@@ -36,16 +37,26 @@
     "subtitle": "Browse properties, see how rooms connect, and request a viewing only when you are ready.",
     "ctaBrowse": "Browse properties",
     "ctaContact": "Contact the agent",
-    "featuredTitle": "Featured sample listing",
-    "featuredNote": "A sample listing that demonstrates the layout of a property page.",
+    "featuredTitle": "Sample listings",
+    "featuredNote": "Sample listings that demonstrate the layout of a property page.",
     "howTitle": "How it works",
     "steps": {
-      "one": { "title": "Browse", "body": "Filter properties by price, type and bedrooms." },
-      "two": { "title": "Explore", "body": "Read every detail and see room layouts. Interactive 3D viewing is coming in a later release." },
-      "three": { "title": "Contact", "body": "Get in touch with the agent to ask questions and arrange a physical viewing." }
+      "one": {
+        "title": "Browse",
+        "body": "Filter properties by price, type and bedrooms."
+      },
+      "two": {
+        "title": "Explore",
+        "body": "Read every detail and see room layouts. Interactive 3D viewing is coming in a later release."
+      },
+      "three": {
+        "title": "Contact",
+        "body": "Get in touch with the agent to ask questions and arrange a physical viewing."
+      }
     },
     "threeDTitle": "3D viewing is coming",
-    "threeDBody": "Interactive 3D house models are planned. Until then, every property page shows its full information and photos."
+    "threeDBody": "Interactive 3D house models are planned. Until then, every property page shows its full information and photos.",
+    "viewAll": "View all properties"
   },
   "listing": {
     "title": "Properties",
@@ -72,6 +83,13 @@
       "newest": "Newest",
       "price-asc": "Price: low to high",
       "price-desc": "Price: high to low"
+    },
+    "chips": {
+      "label": "Active filters",
+      "remove": "Remove filter: {label}",
+      "minPrice": "From {price}",
+      "maxPrice": "Up to {price}",
+      "beds": "{count}+ bedrooms"
     }
   },
   "property": {
@@ -88,7 +106,10 @@
       "sold": "Sold",
       "rented": "Rented"
     },
-    "tenure": { "freehold": "Freehold", "leasehold": "Leasehold" },
+    "tenure": {
+      "freehold": "Freehold",
+      "leasehold": "Leasehold"
+    },
     "facts": {
       "price": "Price",
       "type": "Type",
@@ -146,7 +167,9 @@
       "email": "Email",
       "noContact": "No contact route has been set up yet."
     },
-    "whatsappMessage": "Hi, I am interested in {name}."
+    "whatsappMessage": "Hi, I am interested in {name}.",
+    "requestViewing": "Request viewing",
+    "agentIntro": "Contact the agent to ask questions or arrange a physical viewing."
   },
   "about": {
     "title": "About & contact",

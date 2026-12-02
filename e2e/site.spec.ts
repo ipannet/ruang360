@@ -1,0 +1,130 @@
+import { expect, test } from "@playwright/test";
+
+const DETAIL = "/en/properties/sample-double-storey-terrace";
+
+test.describe("language switching", () => {
+  test("keeps the page and query string", async ({ page }) => {
+    await page.goto("/en/properties?type=terrace");
+    await page.getByRole("button", { name: "Bahasa Malaysia" }).click();
+    await expect(page).toHaveURL(/\/ms\/properties\?type=terrace$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "ms");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hartanah");
+  });
+
+  test("root redirects to a locale", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/en$/);
+  });
+});
+
+test.describe("listing filters", () => {
+  test("filter, chips, remove, reset and empty state", async ({ page }) => {
+    await page.goto("/en/properties");
+    const cards = page.locator("article");
+    await expect(cards).toHaveCount(3);
+
+    await page.getByLabel("Property type").selectOption("condominium");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(page).toHaveURL(/type=condominium/);
+    await expect(cards).toHaveCount(1);
+    await expect(page.getByRole("status")).toHaveText("1 property");
+
+    const chip = page.getByRole("link", { name: /Remove filter: Condominium/ });
+    await expect(chip).toBeVisible();
+    await chip.click();
+    await expect(page).toHaveURL(/\/en\/properties$/);
+    await expect(cards).toHaveCount(3);
+
+    await page.getByLabel("Min price (MYR)").fill("99000000");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(page.getByText("No properties match these filters")).toBeVisible();
+    await page.getByRole("link", { name: "Reset filters" }).click();
+    await expect(cards).toHaveCount(3);
+  });
+
+  test("sorts by price", async ({ page }) => {
+    await page.goto("/en/properties?sort=price-desc");
+    await expect(page.locator("article").first()).toContainText("RM 980,000");
+  });
+});
+
+test.describe("property page", () => {
+  test("gallery lightbox: open, arrows, escape, backdrop, focus return", async ({ page }) => {
+    await page.goto(DETAIL);
+    const first = page.getByRole("button", { name: "Open photo 1 of 6" });
+    await first.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("Photo 1 of 6")).toBeVisible();
+
+    await page.keyboard.press("ArrowRight");
+    await expect(dialog.getByText("Photo 2 of 6")).toBeVisible();
+    await page.keyboard.press("ArrowLeft");
+    await expect(dialog.getByText("Photo 1 of 6")).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(first).toBeFocused();
+
+    await first.click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(4, 4); // backdrop
+    await expect(dialog).toBeHidden();
+
+    await first.click();
+    await dialog.getByRole("button", { name: "Close photo viewer" }).click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test("copy link shows confirmation", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto(DETAIL);
+    await page.getByRole("button", { name: "Copy link" }).click();
+    await expect(page.getByText("Link copied")).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(DETAIL);
+  });
+
+  test("request viewing jumps to the agent section", async ({ page }) => {
+    await page.goto(DETAIL);
+    await page.getByRole("link", { name: "Request viewing" }).click();
+    await expect(page).toHaveURL(/#agent$/);
+    await expect(page.getByRole("heading", { name: "Agent" })).toBeInViewport();
+  });
+
+  test("labels sample and unverified content", async ({ page }) => {
+    await page.goto(DETAIL);
+    await expect(page.getByText("Sample listing. Illustrative content, not a real property.")).toBeVisible();
+    await expect(page.getByText("Indicative").first()).toBeVisible();
+    await expect(page.getByText("Placeholder agent details")).toBeVisible();
+    await expect(page.getByText("Not available yet")).toBeVisible();
+  });
+});
+
+test.describe("errors and SEO", () => {
+  test("unknown page and property return 404", async ({ page }) => {
+    for (const path of ["/en/nope", "/en/properties/missing", "/ms/nope"]) {
+      const res = await page.goto(path);
+      expect(res?.status(), path).toBe(404);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    }
+  });
+
+  test("hreflang alternates, sitemap and robots", async ({ page, request }) => {
+    await page.goto(DETAIL);
+    await expect(page.locator('link[rel="alternate"][hreflang="ms"]')).toHaveAttribute(
+      "href",
+      /\/ms\/properties\/sample-double-storey-terrace$/,
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain("/ms/properties/sample-condominium-unit");
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Sitemap:");
+  });
+
+  test("share image is served", async ({ request }) => {
+    const res = await request.get("/en/opengraph-image");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("image/png");
+  });
+});
