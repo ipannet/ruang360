@@ -130,7 +130,6 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 | `npm run model:validate` | regenerated test GLB: all required nodes present, within budgets |
 | Frame rate (this PC, headless Chrome, `?fps`, walking) | desktop 1280px "high" tier ~100 fps; 375px phone emulation "mid" tier ~100 fps; same with CPU slowed 4× ~100 fps. Not a phone measurement. |
 | Visual | desktop and 375px screenshots: help card, location label, joystick, controls; no sideways scroll at 375px (BM) |
-
 | Real phone | iPhone 14 Plus (Safari, dev server over Wi-Fi): walkthrough tested by the user; frame rate reported as good via `?fps` (no exact number recorded) |
 
 ### Not tested in M5 (be aware)
