@@ -105,6 +105,31 @@ export type RoofDef = {
   overhang: number;
 };
 
+export type ViewerMode = "exterior" | "interior" | "dollhouse";
+
+/** A point of interest inside a room. Text is shown in an info panel. */
+export type HotspotDef = {
+  id: string;
+  roomId: string;
+  /** Position in model space (absolute height, not relative to the floor). */
+  position: Vec3;
+  title: L10n;
+  body: L10n;
+};
+
+export type TourStep = {
+  presetId: string;
+  mode: ViewerMode;
+  /** Floor to show in interior mode; defaults to the room's floor or the ground floor. */
+  floorId?: string;
+  roomId?: string;
+  caption: L10n;
+  /** How long the step stays on screen while the tour plays. */
+  dwellMs: number;
+};
+
+export type TourDef = { id: string; title: L10n; steps: TourStep[] };
+
 export type CameraPreset = {
   id: string;
   label: L10n;
@@ -119,6 +144,10 @@ export type PropertyModelSpec = {
   source: "procedural" | "glb";
   /** True for illustrative models. The viewer always shows a visible label when true. */
   isIllustrative: boolean;
+  /**
+   * GLB file for `source: "glb"`. Authored per docs/ASSET_PIPELINE.md: metres, Y-up,
+   * front towards -Z, origin at the ground-level centre of `footprint`.
+   */
   modelUrl?: string;
   /** Overall footprint, used for camera limits. */
   footprint: Rect;
@@ -130,5 +159,7 @@ export type PropertyModelSpec = {
   roof?: RoofDef;
   cameraPresets: CameraPreset[];
   /** Preset used on load and by "Reset camera" in each mode. */
-  defaultPresets: { exterior: string; interior: string };
+  defaultPresets: Record<ViewerMode, string>;
+  hotspots: HotspotDef[];
+  tours: TourDef[];
 };

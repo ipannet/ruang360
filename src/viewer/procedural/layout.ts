@@ -32,8 +32,11 @@ export function wallPieces(length: number, height: number, openings: OpeningDef[
   return pieces.filter((p) => p.a1 - p.a0 > 1e-6 && p.y1 - p.y0 > 1e-6);
 }
 
-/** Converts a wall and its openings to world-space boxes (solid parts plus window glass). */
-export function wallBoxes(wall: WallDef, floor: FloorDef): Box[] {
+/**
+ * Converts a wall and its openings to world-space boxes (solid parts plus window glass).
+ * With `cutHeight`, walls are cut down to that height (cut-away view) and glass is left out.
+ */
+export function wallBoxes(wall: WallDef, floor: FloorDef, cutHeight?: number): Box[] {
   const axis = wallAxis(wall);
   if (!axis) return [];
   const len = wallLength(wall);
@@ -56,11 +59,15 @@ export function wallBoxes(wall: WallDef, floor: FloorDef): Box[] {
     return { center, size, material };
   };
 
-  const boxes = wallPieces(len, height, wall.openings).map((p) => {
-    const a0 = p.a0 === 0 ? -extend : p.a0;
-    const a1 = Math.abs(p.a1 - len) < 1e-6 ? len + extend : p.a1;
-    return toWorld(a0, a1, p.y0, p.y1, wall.thickness, "wall");
-  });
+  const top = cutHeight === undefined ? height : Math.min(height, cutHeight - (floor.wallHeight - height));
+  const boxes = wallPieces(len, height, wall.openings)
+    .filter((p) => p.y0 < top)
+    .map((p) => {
+      const a0 = p.a0 === 0 ? -extend : p.a0;
+      const a1 = Math.abs(p.a1 - len) < 1e-6 ? len + extend : p.a1;
+      return toWorld(a0, a1, p.y0, Math.min(p.y1, top), wall.thickness, "wall");
+    });
+  if (cutHeight !== undefined) return boxes;
   for (const o of wall.openings) {
     if (o.kind !== "window") continue;
     boxes.push(toWorld(o.at - o.width / 2, o.at + o.width / 2, o.sill, o.sill + o.height, GLASS_THICKNESS, "glass"));
@@ -163,14 +170,14 @@ export function furnitureBoxes(item: FurnitureDef, elevation: number): Box[] {
   });
 }
 
-/** All static boxes on one floor, grouped by material. */
-export function floorBoxes(spec: PropertyModelSpec, floorId: string): Partial<Record<MaterialKey, Box[]>> {
+/** All static boxes on one floor, grouped by material. `wallCut` cuts walls down to that height. */
+export function floorBoxes(spec: PropertyModelSpec, floorId: string, wallCut?: number): Partial<Record<MaterialKey, Box[]>> {
   const floor = spec.floors.find((f) => f.id === floorId);
   if (!floor) return {};
   const roomFloor = new Map(spec.rooms.map((r) => [r.id, r.floorId]));
   const all: Box[] = [
     ...slabBoxes(floor),
-    ...spec.walls.filter((w) => w.floorId === floorId).flatMap((w) => wallBoxes(w, floor)),
+    ...spec.walls.filter((w) => w.floorId === floorId).flatMap((w) => wallBoxes(w, floor, wallCut)),
     ...spec.stairs.filter((s) => s.fromFloorId === floorId).flatMap((s) => stairBoxes(s, spec.floors)),
     ...spec.furniture.filter((f) => roomFloor.get(f.roomId) === floorId).flatMap((f) => furnitureBoxes(f, floor.elevation)),
   ];

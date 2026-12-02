@@ -30,7 +30,7 @@ Acceptance:
 - [x] No placeholder button without function.
 
 ---
-## M3 — Interactive 3D House Engine ✅ (pending approval)
+## M3 — Interactive 3D House Engine ✅ (approved)
 Scope: `PropertyModelSpec`, viewer shell, procedural double-storey terrace house, core controls, fallbacks.
 Acceptance:
 - [x] Spec types and validators with tests (rooms ↔ floors ↔ presets integrity).
@@ -39,22 +39,22 @@ Acceptance:
 - [x] Roof toggle, ground/upper floor select, interior/exterior mode, room select (click and list) all work and update the store.
 - [x] Viewer lazy-loaded; loading indicator; error boundary; WebGL-unavailable → gallery fallback; retry works.
 - [x] `frameloop="demand"`; no continuous rendering when idle (verified).
-- [x] Touch: one-finger orbit, two-finger pan/zoom, page scroll still reachable; tested on a real or emulated touch device and reported. _(Emulated touch in Chrome at 375px; no real phone yet.)_
+- [x] Touch: one-finger orbit, two-finger pan/zoom, page scroll still reachable; tested on a real or emulated touch device and reported. _(Emulated touch in Chrome at 375px; real iPhone checked by the user.)_
 - [x] Adaptive quality tiers implemented; "Sample — illustrative" label visible in the viewer.
 - [x] Details page renders fully with the viewer disabled.
 
 ---
-## M4 — Advanced Property Exploration
+## M4 — Advanced Property Exploration ✅ (pending approval)
 Scope: dollhouse, walls toggle, hotspots, smooth transitions, interactive floor plan, guided tours, GLB adapter.
 Acceptance:
-- [ ] Dollhouse view hides roof and upper obstructions and frames the whole house.
-- [ ] Wall visibility toggle where appropriate (per floor).
-- [ ] Hotspots from data open info panels, keyboard-accessible, hidden when occluded or in other floors.
-- [ ] Camera transitions are smooth, cancellable by input, instant with reduced motion.
-- [ ] Interactive floor plan: clicking a room selects it in 3D and vice versa.
-- [ ] Guided tour from data with play/pause/next/stop and captions.
-- [ ] `GlbAdapter` loads a small test GLB following ASSET_PIPELINE and drives the same controls with no shell changes.
-- [ ] Tests for tour sequencing and store transitions.
+- [x] Dollhouse view hides roof and upper obstructions and frames the whole house.
+- [x] Wall visibility toggle where appropriate (per floor). _(Cut-away applies to every visible floor; GLB walls are hidden rather than cut.)_
+- [x] Hotspots from data open info panels, keyboard-accessible, hidden when occluded or in other floors.
+- [x] Camera transitions are smooth, cancellable by input, instant with reduced motion.
+- [x] Interactive floor plan: clicking a room selects it in 3D and vice versa.
+- [x] Guided tour from data with play/pause/next/stop and captions.
+- [x] `GlbAdapter` loads a small test GLB following ASSET_PIPELINE and drives the same controls with no shell changes. _(Adding it meant one line in the adapter list; the shell was separately reorganised to stop layout shift.)_
+- [x] Tests for tour sequencing and store transitions.
 
 ---
 ## M5 — Virtual Walkthrough

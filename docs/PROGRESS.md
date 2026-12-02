@@ -3,7 +3,7 @@
 _Last updated: 2026-12-02_
 
 ## Current status
-**M3 complete (pending your approval). M1 and M2 approved. M4 not started.**
+**M1–M3 approved. M4 complete (pending your approval).**
 
 ## Completed
 
@@ -39,6 +39,18 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 - `NEXT_PUBLIC_DISABLE_3D=true` turns the viewer off (static panel instead). Properties without a model keep the M2 static panel.
 - 23 new unit tests (spec validity and integrity, broken-data detection, wall cutting, stair heights, furniture rotation, visibility, store transitions, tiers) and 11 new browser tests.
 
+### M4 — Advanced Property Exploration
+- **Dollhouse view:** roof off, floors laid side by side on the ground (ground floor left, upper floor right as seen from the front) with floating floor labels; framed by its own camera preset. Selecting a room highlights it without moving the camera; choosing a floor switches to the interior view of that floor.
+- **Cut-away walls** toggle: generated walls are cut to 1 m (window glass dropped); GLB walls are hidden (a file cannot be cut).
+- **Hotspots** (data in the spec): HTML buttons placed in 3D, keyboard-focusable, hidden by walls in front of them, on hidden floors and in the exterior view. They open an info panel (Escape or Close). Sample text starts with "Sample note." / "Nota contoh."
+- **Smooth camera moves** (0.9 s ease) between presets; pointer, wheel or touch on the 3D area cancels a move; instant with reduced motion.
+- **Interactive floor plan** (SVG from the spec: rooms, walls with door gaps, windows, stairs, "Front" marker). Rooms are buttons (click, Enter, Space) sharing selection with the 3D view and room list. Labelled "Plan of the illustrative model, not a real floor plan."
+- **Guided tour** from data (5 steps: exterior, living, kitchen, master bedroom, dollhouse) with captions, Previous/Play/Pause/Next/Stop. It advances by itself, pauses on the last step, and pauses when the user drags the view or changes a control.
+- **GLB adapter:** loads a GLB per ASSET_PIPELINE (Draco off so nothing is fetched from a CDN), maps `FLOOR_n_*`, `STAIRS_n`, `ROOM_*` and `ROOF` nodes to the spec and applies the same visibility, dollhouse offsets, cut-away and room highlight. Hidden parts move to an unused layer, because three.js raycasts invisible objects. Test file `public/models/sample-terrace.glb` (110 KB, 1,576 triangles) is generated from the same sample spec by `npm run model:test-glb`. Technical test page `/en/model-test` (noindex, not linked, not in the sitemap).
+- **GLB validation** (ASSET_PIPELINE section 5): `npm run model:validate -- <file.glb> <specId>` checks required node names, triangle budget and file size; the same check runs in the unit tests.
+- **Layout stability:** the toolbar, tour controls, floor plan and room list now render immediately (disabled until the 3D is ready); only the 3D scene is lazy-loaded. This removed a layout shift that could push anchor targets (e.g. "Request viewing" → Agent) out of view. If 3D fails, the floor plan and room list still work.
+- 18 new unit tests (66 total) and 11 new browser tests per desktop browser (101 total across Chrome, Firefox, WebKit and the 375px touch project).
+
 ## Verification run for M2
 | Check | Result |
 |---|---|
@@ -71,15 +83,32 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 | Touch | emulated one-finger orbit and two-finger pinch via Chrome DevTools touch events at 375px (automated test) |
 | Visual | exterior, roof off, ground interior and selected rooms reviewed by screenshot at 1280 and 375 |
 | Keyboard | 3D area has a name and role, takes focus, arrows rotate, + zooms, Tab moves on (automated, all three engines) |
+| Real phone | iPhone Safari on the dev server via Wi-Fi: loads and works (user check). Needed `allowedDevOrigins` fix for LAN access |
 | `NEXT_PUBLIC_DISABLE_3D=true` | built and served: terrace page shows the static panel, no viewer, rest of page intact |
 
 ### Not tested in M3 (be aware)
-- Real phones and tablets (touch was emulated in desktop Chrome). Real Safari on Mac/iPhone (WebKit on Windows is the same engine, not the same browser). Low-end GPUs.
+- Real iPhone (Safari, over Wi-Fi to the dev server): viewer loads and works; reviewed by the user, who approved M3. Android phones and tablets not tested. Real Safari on Mac/iPhone (WebKit on Windows is the same engine, not the same browser). Low-end GPUs.
 - Frame rate on a real mid or low-end device; tier thresholds are an educated guess.
 - A person using a screen reader (names, roles and pressed states are covered by automated tests).
 
+## Verification run for M4
+| Check | Result |
+|---|---|
+| `npm run typecheck` | pass |
+| `npm run lint` | pass |
+| `npm test` | 66/66 pass |
+| `npm run test:e2e` | 101/101 pass, three consecutive runs (Chrome desktop, 375px touch, Firefox, WebKit) |
+| `npm run build` | pass (19 static pages including `/en/model-test`, `/ms/model-test`) |
+| `npm run model:validate` | test GLB: all required nodes present, within budgets |
+| Visual | dollhouse, cut-away, hotspot panel, tour caption, floor plan, GLB exterior and GLB dollhouse reviewed by screenshot; GLB and generated house render identically; no sideways scroll at 375px in EN and BM |
+
+### Not tested in M4 (be aware)
+- Real phones for the new features (dollhouse, hotspots, tour, floor plan); only the M3 viewer was checked on an iPhone.
+- A real Blender-exported GLB with Draco or meshopt compression; the test GLB is generated and uncompressed.
+- Screen reader reading of the floor plan and hotspots by a person (roles, names and pressed states are covered by automated tests).
+
 ## Pending
-- M4–M8 (see ROADMAP.md).
+- M5–M8 (see ROADMAP.md).
 
 ## Technical decisions
 | # | Decision | Reason |
@@ -107,9 +136,15 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 | D21 | Click selection only on room floors; walls, slabs and roof block clicks | Prevents selecting rooms hidden behind walls |
 | D22 | Own keyboard handler: arrows rotate/tilt, +/− zoom (not drei `keyEvents` pan) | drei drops its key listener when controls reconnect; rotating is more useful than panning |
 | D23 | Playwright also runs Firefox and WebKit (desktop specs) | Cross-browser coverage; WebKit approximates Safari |
+| D24 | Dollhouse lays floors side by side rather than stacking or exploding them | Every room visible at once; no floor hides another |
+| D25 | Hotspots render as HTML buttons (drei `Html`) with raycast occlusion | Real, focusable buttons; hidden when a wall is in front |
+| D26 | Test GLB generated from the same spec by a script, not hand-made in Blender | Reproducible; proves adapter parity with the generated house |
+| D27 | GLB test page at `/[locale]/model-test` (noindex, unlinked) | Exercises the GLB adapter without presenting a second listing |
+| D28 | Toolbar, floor plan and room list render before the 3D loads | Stable layout (no shift), and they still work if 3D fails |
+| D29 | `jiti` pinned as a dev dependency | Lets the GLB scripts reuse the TypeScript spec and layout code |
 
 ## Pinned versions
-next 16.4.6 · react / react-dom 19.3.0 · next-intl 4.16.2 · tailwindcss and @tailwindcss/turbopack 4.3.3 · typescript 6.0.3 · eslint 9.39.5 · eslint-config-next 16.4.6 · vitest 5.1.2 · @types/node 24.19.4 · @types/react 19.3.3 · @types/react-dom 19.3.0 · three 0.187.0 · @types/three 0.187.0 · @react-three/fiber 9.8.2 · @react-three/drei 10.7.9 · zustand 5.1.0 · @playwright/test 1.65.2.
+next 16.4.6 · react / react-dom 19.3.0 · next-intl 4.16.2 · tailwindcss and @tailwindcss/turbopack 4.3.3 · typescript 6.0.3 · eslint 9.39.5 · eslint-config-next 16.4.6 · vitest 5.1.2 · @types/node 24.19.4 · @types/react 19.3.3 · @types/react-dom 19.3.0 · three 0.187.0 · @types/three 0.187.0 · @react-three/fiber 9.8.2 · @react-three/drei 10.7.9 · zustand 5.1.0 · @playwright/test 1.65.2 · jiti 2.7.0.
 Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the Next 16 scaffold produced and the build was verified with it.
 
 ## Known issues / risks
@@ -125,6 +160,8 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 - Interior views look down from above; eye-level walking is M5.
 - Fixed after cross-browser testing: Safari did not return focus to the photo after closing the lightbox (Safari does not focus buttons on click); the gallery now returns focus explicitly.
 - drei 10.7 `OrbitControls` `keyEvents` prop does not attach keyboard listeners; not used.
+- three.js's GLTF loader names meshes inside multi-material nodes after the node (`FLOOR_1_WALLS_1`); the GLB adapter indexes only the outermost node of each name.
+- The floor plan's short labels cut long room names to their first word on narrow rooms (e.g. "Common", "Upper").
 
 ## Open questions for the user
 1. Real agent name, agency, phone/WhatsApp, email, REN number.
@@ -132,4 +169,4 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 3. How viewing requests should reach you in M6 (email, WhatsApp link, dashboard inbox).
 
 ## Next recommended action
-Review M3 on `/en/properties/sample-double-storey-terrace` (try a real phone if you can). If approved, start M4: dollhouse, wall toggle, hotspots, smooth camera transitions, floor plan, guided tour and the GLB adapter.
+Review M4 on `/en/properties/sample-double-storey-terrace` (and `/en/model-test` for the GLB loader), ideally on your phone. If approved, start M5: first-person walkthrough.

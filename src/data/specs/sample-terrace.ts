@@ -1,4 +1,4 @@
-import type { CameraPreset, OpeningDef, PropertyModelSpec, Rect, RoomDef, WallDef } from "@/viewer/spec/types";
+import type { CameraPreset, HotspotDef, OpeningDef, PropertyModelSpec, Rect, RoomDef, TourDef, WallDef } from "@/viewer/spec/types";
 
 /**
  * SAMPLE, ILLUSTRATIVE MODEL of a generic double-storey terrace house.
@@ -58,6 +58,104 @@ function roomPreset(r: RoomDef): CameraPreset {
     target: [cx, y + 0.5, cz],
   };
 }
+
+/** Sample notes only. They describe what a real listing would say here; none of it is real information. */
+const hotspots: HotspotDef[] = [
+  {
+    id: "entrance",
+    roomId: "living",
+    position: [1.2, 1.3, 0.5],
+    title: { en: "Main entrance", ms: "Pintu masuk utama" },
+    body: {
+      en: "Sample note. A real listing would describe the entrance here, such as the door and grille type.",
+      ms: "Nota contoh. Iklan sebenar akan menerangkan pintu masuk di sini, seperti jenis pintu dan gril.",
+    },
+  },
+  {
+    id: "staircase",
+    roomId: "dining",
+    position: [5.3, 1.6, 6.0],
+    title: { en: "Staircase", ms: "Tangga" },
+    body: {
+      en: "Sample note. A real listing would describe the staircase here, such as its finish and railing.",
+      ms: "Nota contoh. Iklan sebenar akan menerangkan tangga di sini, seperti kemasan dan pemegangnya.",
+    },
+  },
+  {
+    id: "kitchen-counter",
+    roomId: "kitchen",
+    position: [0.8, 1.3, 9.75],
+    title: { en: "Kitchen counter", ms: "Kabinet dapur" },
+    body: {
+      en: "Sample note. A real listing would describe the kitchen fittings here, such as cabinets and hob.",
+      ms: "Nota contoh. Iklan sebenar akan menerangkan kelengkapan dapur di sini, seperti kabinet dan dapur memasak.",
+    },
+  },
+  {
+    id: "wardrobe",
+    roomId: "master",
+    position: [0.9, 4.6, 1.4],
+    title: { en: "Built-in wardrobe", ms: "Almari terbina dalam" },
+    body: {
+      en: "Sample note. A real listing would say here whether the wardrobe is included in the sale.",
+      ms: "Nota contoh. Iklan sebenar akan menyatakan di sini sama ada almari termasuk dalam jualan.",
+    },
+  },
+];
+
+const tours: TourDef[] = [
+  {
+    id: "quick-tour",
+    title: { en: "Quick tour", ms: "Lawatan ringkas" },
+    steps: [
+      {
+        presetId: "exterior",
+        mode: "exterior",
+        caption: {
+          en: "The front of the sample house. This is an illustrative model, not a real property.",
+          ms: "Bahagian hadapan rumah contoh. Ini model ilustrasi, bukan hartanah sebenar.",
+        },
+        dwellMs: 5000,
+      },
+      {
+        presetId: "room-living",
+        mode: "interior",
+        roomId: "living",
+        caption: { en: "The living room is at the front of the ground floor.", ms: "Ruang tamu terletak di hadapan tingkat bawah." },
+        dwellMs: 5000,
+      },
+      {
+        presetId: "room-kitchen",
+        mode: "interior",
+        roomId: "kitchen",
+        caption: {
+          en: "The kitchen is behind the dining area, with the bathroom and utility area at the back.",
+          ms: "Dapur terletak di belakang ruang makan, dengan bilik air dan ruang utiliti di belakang.",
+        },
+        dwellMs: 5000,
+      },
+      {
+        presetId: "room-master",
+        mode: "interior",
+        roomId: "master",
+        caption: {
+          en: "Upstairs, the master bedroom faces the front, with its own bathroom behind it.",
+          ms: "Di tingkat atas, bilik tidur utama menghadap ke hadapan, dengan bilik air sendiri di belakangnya.",
+        },
+        dwellMs: 5000,
+      },
+      {
+        presetId: "dollhouse",
+        mode: "dollhouse",
+        caption: {
+          en: "Both floors side by side. Use the floor plan below to explore any room.",
+          ms: "Kedua-dua tingkat bersebelahan. Guna pelan lantai di bawah untuk meneroka mana-mana bilik.",
+        },
+        dwellMs: 6000,
+      },
+    ],
+  },
+];
 
 export const sampleTerraceSpec: PropertyModelSpec = {
   id: "sample-terrace-v1",
@@ -140,9 +238,13 @@ export const sampleTerraceSpec: PropertyModelSpec = {
   cameraPresets: [
     { id: "exterior", label: { en: "Exterior", ms: "Luaran" }, position: [-6.5, 6, -9.5], target: [3, 2.6, 7] },
     { id: "interior", label: { en: "Interior", ms: "Dalaman" }, position: [12, 14, 1], target: [3, 1, 7] },
+    // Dollhouse view lays the floors side by side towards -x (see DOLLHOUSE_GAP): x from -9 to 6, centre -1.5.
+    { id: "dollhouse", label: { en: "Dollhouse", ms: "Rumah anak patung" }, position: [-1.5, 19, -8], target: [-1.5, 0, 6.5] },
     { id: "floor-0", label: { en: "Ground floor", ms: "Tingkat bawah" }, position: [12, 12, 1], target: [3, 0, 7] },
     { id: "floor-1", label: { en: "Upper floor", ms: "Tingkat atas" }, position: [12, 15, 1], target: [3, 3, 7] },
     ...rooms.map(roomPreset),
   ],
-  defaultPresets: { exterior: "exterior", interior: "interior" },
+  defaultPresets: { exterior: "exterior", interior: "interior", dollhouse: "dollhouse" },
+  hotspots,
+  tours,
 };

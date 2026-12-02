@@ -9,10 +9,10 @@ import { ALL_FLOORS, computeVisibility } from "../spec/visibility";
 import { useViewer } from "../store/ViewerContext";
 import type { QualityTier } from "../capabilities";
 
+/** Toggle-style button. Separate buttons with gaps wrap cleanly on narrow screens. */
 const segment = (active: boolean) =>
   cn(
-    "min-h-11 px-4 text-sm font-semibold transition-colors duration-200 first:rounded-l-control last:rounded-r-control",
-    "border border-forest -ml-px first:ml-0",
+    "min-h-11 rounded-control border border-forest px-4 text-sm font-semibold transition-colors duration-200",
     active ? "bg-forest text-ivory" : "bg-transparent text-forest hover:bg-sand/40",
   );
 
@@ -24,7 +24,7 @@ function Group({ label, children }: { label: string; children: ReactNode }) {
       <span aria-hidden="true" className="text-xs font-semibold uppercase tracking-wide text-muted">
         {label}
       </span>
-      <div className="flex flex-wrap">{children}</div>
+      <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );
 }
@@ -36,15 +36,16 @@ export function ViewerToolbar({ spec, detectedTier }: { spec: PropertyModelSpec;
   const mode = useViewer((s) => s.mode);
   const activeFloorId = useViewer((s) => s.activeFloorId);
   const roofVisible = useViewer((s) => s.roofVisible);
+  const wallsCut = useViewer((s) => s.wallsCut);
   const quality = useViewer((s) => s.quality);
-  const { setMode, selectFloor, toggleRoof, resetCamera, zoomBy, setQuality } = useViewer((s) => s);
-  const { roofAvailable } = computeVisibility(spec, { mode, activeFloorId, roofVisible });
+  const { setMode, selectFloor, toggleRoof, toggleWalls, resetCamera, zoomBy, setQuality } = useViewer((s) => s);
+  const { roofAvailable } = computeVisibility(spec, { mode, activeFloorId, roofVisible, wallsCut });
   const floors = [...spec.floors].sort((a, b) => a.level - b.level);
 
   return (
     <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
       <Group label={t("mode.label")}>
-        {(["exterior", "interior"] as const).map((m) => (
+        {(["exterior", "interior", "dollhouse"] as const).map((m) => (
           <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={segment(mode === m)}>
             {t(`mode.${m}`)}
           </button>
@@ -75,8 +76,14 @@ export function ViewerToolbar({ spec, detectedTier }: { spec: PropertyModelSpec;
         </button>
       </Group>
 
+      <Group label={t("walls.label")}>
+        <button type="button" aria-pressed={wallsCut} onClick={toggleWalls} className={segment(wallsCut)}>
+          {t("walls.cut")}
+        </button>
+      </Group>
+
       <Group label={t("camera.label")}>
-        <div className="flex flex-wrap gap-2">
+        <>
           <button type="button" onClick={resetCamera} className={plain}>
             {t("camera.reset")}
           </button>
@@ -86,7 +93,7 @@ export function ViewerToolbar({ spec, detectedTier }: { spec: PropertyModelSpec;
           <button type="button" onClick={() => zoomBy(1 / 0.75)} className={plain} aria-label={t("camera.zoomOut")}>
             −
           </button>
-        </div>
+        </>
       </Group>
 
       <label className="flex flex-col gap-1.5">
@@ -105,7 +112,7 @@ export function ViewerToolbar({ spec, detectedTier }: { spec: PropertyModelSpec;
 
       {roofAvailable ? null : (
         <p id="roof-unavailable" className="basis-full text-sm text-muted">
-          {t("roof.unavailable")}
+          {mode === "dollhouse" ? t("roof.unavailableDollhouse") : t("roof.unavailable")}
         </p>
       )}
     </div>

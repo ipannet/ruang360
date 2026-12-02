@@ -93,7 +93,7 @@ export default async function PropertyPage({ params }: Props) {
           <p className="mb-4 mt-1 max-w-3xl text-muted">{tv("intro")}</p>
           <noscript>
             <p className="mb-4 rounded-control border border-line bg-paper p-3 text-sm">{tv("noscript")}</p>
-            <style>{"[data-viewer-loading]{display:none}"}</style>
+            <style>{"[data-viewer-loading],[data-viewer-controls]{display:none}"}</style>
           </noscript>
           <NextIntlClientProvider messages={viewerMessages}>
             <ViewerLoader spec={spec} rooms={property.rooms} />

@@ -203,7 +203,8 @@
     "mode": {
       "label": "View",
       "exterior": "Exterior",
-      "interior": "Interior"
+      "interior": "Interior",
+      "dollhouse": "Dollhouse"
     },
     "floors": {
       "label": "Floor",
@@ -213,7 +214,8 @@
       "label": "Roof",
       "show": "Show roof",
       "hide": "Hide roof",
-      "unavailable": "The roof is shown only when the top floor is visible."
+      "unavailable": "The roof is shown only when the top floor is visible.",
+      "unavailableDollhouse": "The roof is hidden in the dollhouse view."
     },
     "camera": {
       "label": "Camera",
@@ -236,8 +238,37 @@
       "size": "Model size",
       "sizeValue": "about {w} m × {d} m",
       "sizeNote": "Approximate size in the illustrative model, not a measurement of a real room.",
-      "clear": "Clear selection"
+      "clear": "Clear selection",
+      "heading": "Rooms in the model"
     },
-    "noscript": "The 3D model needs JavaScript. All property details and photos are below."
+    "noscript": "The 3D model needs JavaScript. All property details and photos are below.",
+    "walls": {
+      "label": "Walls",
+      "cut": "Cut-away walls"
+    },
+    "loadingModel": "Loading model file… {percent}%",
+    "hotspots": {
+      "close": "Close"
+    },
+    "tour": {
+      "label": "Guided tour",
+      "start": "Start {title}",
+      "step": "Step {n} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "play": "Play",
+      "pause": "Pause",
+      "stop": "Stop tour"
+    },
+    "plan": {
+      "title": "Floor plan",
+      "floorLabel": "{floor} plan",
+      "front": "Front",
+      "note": "Plan of the illustrative model, not a real floor plan. Select a room here or in 3D."
+    }
+  },
+  "glbTest": {
+    "title": "GLB model loader test",
+    "intro": "Technical test page. The same illustrative sample house as on the terrace listing, loaded from a 3D model file (GLB) instead of being generated in code. Not a real property."
   }
 }

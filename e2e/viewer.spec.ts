@@ -59,7 +59,8 @@ test.describe("3D viewer", () => {
 
   test("room list selects a room and shows model size as not a measurement", async ({ page }) => {
     await openViewer(page);
-    const master = page.getByRole("button", { name: "Master bedroom" });
+    // Scoped to the room list: the floor plan has a button with the same name.
+    const master = page.getByRole("group", { name: "Upper floor", exact: true }).getByRole("button", { name: "Master bedroom" });
     await master.click();
     await expect(master).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("button", { name: "Upper floor" })).toHaveAttribute("aria-pressed", "true");
@@ -72,12 +73,19 @@ test.describe("3D viewer", () => {
   test("clicking a floor area in 3D selects that room", async ({ page }) => {
     await openViewer(page);
     await page.getByRole("button", { name: "Interior" }).click();
+    // Wait for the camera move to finish before clicking.
+    await expect
+      .poll(() => page.locator("canvas").evaluate((c) => (c as HTMLCanvasElement & { __camera?: () => { moving: boolean } }).__camera?.().moving))
+      .toBe(false);
     // The ground floor camera looks at the middle of the house, which is the dining area.
     // Locator click scrolls the canvas into view and checks nothing (like the sticky header) covers the point.
     const canvas = page.locator("canvas");
     const box = (await canvas.boundingBox())!;
     await canvas.click({ position: { x: box.width / 2, y: box.height / 2 } });
-    await expect(page.getByRole("button", { name: "Dining area" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("group", { name: "Ground floor", exact: true }).getByRole("button", { name: "Dining area" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 
   test("keyboard: the 3D area is named, focusable, arrows rotate and + zooms", async ({ page }) => {

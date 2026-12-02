@@ -6,7 +6,8 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import type { ThreeEvent } from "@react-three/fiber";
 import { floorBoxes, roofShape, type Box, type MaterialKey } from "../procedural/layout";
 import { ROOM_COLORS, SCENE_COLORS } from "../procedural/palette";
-import type { PropertyModelSpec, RoomDef } from "../spec/types";
+import type { PropertyModelSpec, RoomDef, Vec3 } from "../spec/types";
+import { WALL_CUT_HEIGHT } from "../spec/visibility";
 import type { ModelAdapter, ModelAdapterProps } from "./types";
 
 /** Clicks on solid parts stop here, so rooms behind walls or under slabs are not selected. */
@@ -75,11 +76,22 @@ function RoomFloor({ room, elevation, selected, onSelect }: { room: RoomDef; ele
   );
 }
 
-function Floor({ spec, floorId, selectedRoomId, onSelectRoom, shadows }: { floorId: string } & Omit<ModelAdapterProps, "visibility">) {
+function Floor({
+  spec,
+  floorId,
+  offset,
+  wallsCut,
+  selectedRoomId,
+  onSelectRoom,
+  shadows,
+}: { floorId: string; offset: Vec3; wallsCut: boolean } & Omit<ModelAdapterProps, "visibility">) {
   const floor = spec.floors.find((f) => f.id === floorId)!;
-  const groups = useMemo(() => Object.entries(floorBoxes(spec, floorId)) as [MaterialKey, Box[]][], [spec, floorId]);
+  const groups = useMemo(
+    () => Object.entries(floorBoxes(spec, floorId, wallsCut ? WALL_CUT_HEIGHT : undefined)) as [MaterialKey, Box[]][],
+    [spec, floorId, wallsCut],
+  );
   return (
-    <group name={`FLOOR_${floor.level}`}>
+    <group name={`FLOOR_${floor.level}`} position={offset}>
       {groups.map(([material, boxes]) => (
         <MaterialMesh key={material} material={material} boxes={boxes} shadows={shadows} />
       ))}
@@ -122,7 +134,7 @@ function ProceduralHouse({ spec, visibility, ...rest }: ModelAdapterProps) {
       {spec.floors
         .filter((f) => visibility.floors[f.id])
         .map((f) => (
-          <Floor key={f.id} spec={spec} floorId={f.id} {...rest} />
+          <Floor key={f.id} spec={spec} floorId={f.id} offset={visibility.offsets[f.id]} wallsCut={visibility.wallsCut} {...rest} />
         ))}
       {visibility.roof ? <Roof spec={spec} shadows={rest.shadows} /> : null}
     </group>

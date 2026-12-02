@@ -134,22 +134,24 @@ describe("procedural layout", () => {
 
 describe("visibility", () => {
   it("all floors show everything and the roof", () => {
-    expect(computeVisibility(spec, { mode: "exterior", activeFloorId: ALL_FLOORS, roofVisible: true })).toEqual({
+    expect(computeVisibility(spec, { mode: "exterior", activeFloorId: ALL_FLOORS, roofVisible: true, wallsCut: false })).toMatchObject({
       floors: { "floor-0": true, "floor-1": true },
+      offsets: { "floor-0": [0, 0, 0], "floor-1": [0, 0, 0] },
       roof: true,
       roofAvailable: true,
+      hotspots: false,
     });
   });
 
   it("ground floor hides the upper floor and the roof", () => {
-    const v = computeVisibility(spec, { mode: "interior", activeFloorId: "floor-0", roofVisible: true });
+    const v = computeVisibility(spec, { mode: "interior", activeFloorId: "floor-0", roofVisible: true, wallsCut: false });
     expect(v.floors).toEqual({ "floor-0": true, "floor-1": false });
     expect(v.roof).toBe(false);
     expect(v.roofAvailable).toBe(false);
   });
 
   it("roof follows the toggle when the top floor is shown", () => {
-    expect(computeVisibility(spec, { mode: "exterior", activeFloorId: "floor-1", roofVisible: false }).roof).toBe(false);
+    expect(computeVisibility(spec, { mode: "exterior", activeFloorId: "floor-1", roofVisible: false, wallsCut: false }).roof).toBe(false);
   });
 });
 

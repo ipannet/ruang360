@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "model:test-glb": "node scripts/build-test-glb.mjs",
+    "model:validate": "node scripts/validate-glb.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",
@@ -31,6 +33,7 @@
     "@types/three": "0.187.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
+    "jiti": "2.7.0",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

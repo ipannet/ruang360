@@ -203,7 +203,8 @@
     "mode": {
       "label": "Paparan",
       "exterior": "Luaran",
-      "interior": "Dalaman"
+      "interior": "Dalaman",
+      "dollhouse": "Rumah anak patung"
     },
     "floors": {
       "label": "Tingkat",
@@ -213,7 +214,8 @@
       "label": "Bumbung",
       "show": "Tunjuk bumbung",
       "hide": "Sembunyi bumbung",
-      "unavailable": "Bumbung hanya ditunjukkan apabila tingkat paling atas kelihatan."
+      "unavailable": "Bumbung hanya ditunjukkan apabila tingkat paling atas kelihatan.",
+      "unavailableDollhouse": "Bumbung disembunyikan dalam paparan rumah anak patung."
     },
     "camera": {
       "label": "Kamera",
@@ -236,8 +238,37 @@
       "size": "Saiz model",
       "sizeValue": "kira-kira {w} m × {d} m",
       "sizeNote": "Anggaran saiz dalam model ilustrasi, bukan ukuran bilik sebenar.",
-      "clear": "Kosongkan pilihan"
+      "clear": "Kosongkan pilihan",
+      "heading": "Bilik dalam model"
     },
-    "noscript": "Model 3D memerlukan JavaScript. Semua butiran dan foto hartanah ada di bawah."
+    "noscript": "Model 3D memerlukan JavaScript. Semua butiran dan foto hartanah ada di bawah.",
+    "walls": {
+      "label": "Dinding",
+      "cut": "Dinding dipotong"
+    },
+    "loadingModel": "Memuatkan fail model… {percent}%",
+    "hotspots": {
+      "close": "Tutup"
+    },
+    "tour": {
+      "label": "Lawatan berpandu",
+      "start": "Mula {title}",
+      "step": "Langkah {n} daripada {total}",
+      "previous": "Sebelum",
+      "next": "Seterusnya",
+      "play": "Main",
+      "pause": "Jeda",
+      "stop": "Henti lawatan"
+    },
+    "plan": {
+      "title": "Pelan lantai",
+      "floorLabel": "Pelan {floor}",
+      "front": "Hadapan",
+      "note": "Pelan model ilustrasi, bukan pelan lantai sebenar. Pilih bilik di sini atau dalam 3D."
+    }
+  },
+  "glbTest": {
+    "title": "Ujian pemuat model GLB",
+    "intro": "Halaman ujian teknikal. Rumah contoh ilustrasi yang sama seperti dalam iklan rumah teres, dimuatkan daripada fail model 3D (GLB) dan bukan dijana dalam kod. Bukan hartanah sebenar."
   }
 }

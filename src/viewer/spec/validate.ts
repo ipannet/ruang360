@@ -46,6 +46,8 @@ export function validateSpec(spec: PropertyModelSpec): string[] {
     ["stair", spec.stairs.map((s) => s.id)],
     ["furniture", spec.furniture.map((f) => f.id)],
     ["camera preset", spec.cameraPresets.map((p) => p.id)],
+    ["hotspot", spec.hotspots.map((h) => h.id)],
+    ["tour", spec.tours.map((t) => t.id)],
   ];
   for (const [kind, ids] of groups) for (const id of dupes(ids)) errors.push(`Duplicate ${kind} id "${id}"`);
 
@@ -110,8 +112,32 @@ export function validateSpec(spec: PropertyModelSpec): string[] {
   }
 
   if (spec.roof && !floorIds.has(spec.roof.onFloorId)) errors.push(`Roof sits on unknown floor "${spec.roof.onFloorId}"`);
-  for (const id of [spec.defaultPresets.exterior, spec.defaultPresets.interior])
+  for (const id of Object.values(spec.defaultPresets))
     if (!presetIds.has(id)) errors.push(`Default camera preset "${id}" does not exist`);
+
+  for (const h of spec.hotspots) {
+    const room = roomById.get(h.roomId);
+    if (!room) {
+      errors.push(`Hotspot "${h.id}" is in unknown room "${h.roomId}"`);
+      continue;
+    }
+    const floor = floorById.get(room.floorId);
+    const [x, y, z] = h.position;
+    const b = room.bounds;
+    if (x < b.x || x > b.x + b.w || z < b.z || z > b.z + b.d) errors.push(`Hotspot "${h.id}" is outside room "${h.roomId}"`);
+    if (floor && (y < floor.elevation || y > floor.elevation + floor.wallHeight))
+      errors.push(`Hotspot "${h.id}" is not between its floor and ceiling`);
+  }
+
+  for (const tour of spec.tours) {
+    if (tour.steps.length === 0) errors.push(`Tour "${tour.id}" has no steps`);
+    tour.steps.forEach((step, i) => {
+      if (!presetIds.has(step.presetId)) errors.push(`Tour "${tour.id}" step ${i + 1} uses unknown camera preset "${step.presetId}"`);
+      if (step.roomId && !roomById.has(step.roomId)) errors.push(`Tour "${tour.id}" step ${i + 1} uses unknown room "${step.roomId}"`);
+      if (step.floorId && !floorIds.has(step.floorId)) errors.push(`Tour "${tour.id}" step ${i + 1} uses unknown floor "${step.floorId}"`);
+      if (step.dwellMs < 1000) errors.push(`Tour "${tour.id}" step ${i + 1} is too short to read`);
+    });
+  }
   if (spec.source === "glb" && !spec.modelUrl) errors.push("GLB spec needs a modelUrl");
   return errors;
 }

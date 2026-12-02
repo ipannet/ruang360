@@ -43,11 +43,11 @@ Spec `groups` and `rooms[].id` reference these names. Unmatched names are logged
 6. Optimize: `gltf-transform optimize` (or gltfpack) for meshopt/Draco and texture compression.
 7. Record triangle count, size, and source in the property record.
 
-## 5. Validation (to be scripted in M4)
+## 5. Validation (scripted in M4: `npm run model:validate -- <file.glb> <specId>`)
 - Check the GLB opens in the viewer without console errors.
-- Every `groups` id and `rooms[].id` resolves to a node.
+- Every `groups` id and `rooms[].id` resolves to a node. _(Scripted: `FLOOR_n_SLAB`, `FLOOR_n_WALLS` per floor, `ROOM_<id>` per room, `ROOF` when the spec has a roof.)_
 - Bounding box matches the spec's floor definitions within tolerance.
-- File size and triangle budgets respected.
+- File size and triangle budgets respected. _(Scripted.)_
 - Test on a mid-range Android phone for frame rate and memory.
 
 ## 6. Images
