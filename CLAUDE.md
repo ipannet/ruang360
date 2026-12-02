@@ -1,6 +1,6 @@
 # Ruang360 — Claude Instructions
 
-Interactive 3D real estate site for a Malaysian property agent. Status: **M1–M4 approved. M5 complete (first-person walkthrough page), pending approval and a real-phone check.** Git remote: `origin` = github.com/ipannet/ruang360 (branch `main`).
+Interactive 3D real estate site for a Malaysian property agent. Status: **M1–M4 approved. M5 complete (first-person walkthrough page), pending approval and a real-phone check.** Git remote: `origin` = github.com/ipannet/ruang360 (branch `main`). A local `post-commit` hook pushes every commit on `main` automatically.
 Work one milestone at a time and wait for user approval before starting the next.
 
 ## Docs (read the relevant one before working)
