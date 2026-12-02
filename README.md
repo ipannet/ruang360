@@ -1,0 +1,38 @@
+# Ruang360
+
+An interactive 3D real estate website for a property agent in Malaysia. Customers can explore a property in 3D, understand its layout, and request a physical viewing.
+
+**Status:** M1 (planning) and M2 (core website, English and Bahasa Malaysia) complete. The 3D viewer is not built yet (M3).
+
+## Focus
+1. Property advertisement and discovery.
+2. Interactive property visualization and virtual viewing.
+
+Loan assessment and financial document collection are intentionally **out of scope**.
+
+## Planned stack
+Next.js, TypeScript, Tailwind CSS, Three.js, React Three Fiber, Drei, Motion, Zustand, Supabase (later), Vercel.
+
+## Sample data notice
+The first property and its 3D house are a **sample / illustrative demonstration**, not a real property. Measurements shown for it are not verified.
+
+## Documentation
+| File | Purpose |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Short rules for the AI assistant |
+| [docs/PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md) | Requirements, MVP, challenges |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, folders, 3D engine, data |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Visual design system |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones and acceptance criteria |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | Progress log and next action |
+| [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) | 3D asset pipeline |
+
+## Getting started
+```bash
+npm install
+npm run dev        # http://localhost:3000  (redirects to /en)
+npm run lint && npm run typecheck && npm test && npm run build
+```
+Requires Node 20.9 or newer (developed on Node 26). Pages: `/en` and `/ms` for Home, Properties, property details, About & contact.
+
+Agent contact details and photos are placeholders. Edit `src/data/agent.ts` and `src/data/sample-properties.ts` to change them.

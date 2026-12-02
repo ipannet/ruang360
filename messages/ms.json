@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "title": "Ruang360 — Teroka rumah dalam 3D",
+    "description": "Layari senarai hartanah di Malaysia dan fahami susun atur setiap rumah sebelum anda melawat."
+  },
+  "common": {
+    "siteName": "Ruang360",
+    "skipToContent": "Langkau ke kandungan utama",
+    "sampleBadge": "Contoh",
+    "sampleNotice": "Penyenaraian contoh. Kandungan ilustrasi, bukan hartanah sebenar.",
+    "placeholderPhoto": "Foto ruang letak",
+    "indicative": "Anggaran",
+    "indicativeHint": "Belum disahkan. Sahkan ukuran dengan ejen sebelum bergantung padanya.",
+    "viewDetails": "Lihat butiran",
+    "backToListings": "Kembali ke semua hartanah"
+  },
+  "nav": {
+    "label": "Navigasi utama",
+    "home": "Utama",
+    "properties": "Hartanah",
+    "about": "Tentang & hubungi",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "language": "Bahasa",
+    "english": "English",
+    "malay": "Bahasa Malaysia"
+  },
+  "footer": {
+    "tagline": "Fahami rumah sebelum anda melawat.",
+    "disclaimer": "Penyenaraian contoh hanyalah ilustrasi. Ukuran adalah anggaran kecuali ditanda disahkan. Tiada apa-apa di laman ini merupakan nasihat kewangan atau pinjaman.",
+    "rights": "Ruang360 (nama sementara)"
+  },
+  "home": {
+    "eyebrow": "Penemuan hartanah",
+    "title": "Fahami rumah sebelum anda melawat.",
+    "subtitle": "Layari hartanah, lihat bagaimana bilik bersambung, dan minta tinjauan hanya apabila anda bersedia.",
+    "ctaBrowse": "Layari hartanah",
+    "ctaContact": "Hubungi ejen",
+    "featuredTitle": "Penyenaraian contoh pilihan",
+    "featuredNote": "Penyenaraian contoh yang menunjukkan susun atur halaman hartanah.",
+    "howTitle": "Cara ia berfungsi",
+    "steps": {
+      "one": { "title": "Layari", "body": "Tapis hartanah mengikut harga, jenis dan bilangan bilik tidur." },
+      "two": { "title": "Teroka", "body": "Baca setiap butiran dan lihat susun atur bilik. Paparan 3D interaktif akan hadir dalam keluaran akan datang." },
+      "three": { "title": "Hubungi", "body": "Hubungi ejen untuk bertanya soalan dan mengatur tinjauan fizikal." }
+    },
+    "threeDTitle": "Paparan 3D akan hadir",
+    "threeDBody": "Model rumah 3D interaktif dirancang. Sehingga itu, setiap halaman hartanah memaparkan maklumat lengkap dan foto."
+  },
+  "listing": {
+    "title": "Hartanah",
+    "intro": "Penyenaraian contoh untuk pembangunan. Penapis dan susunan berfungsi pada data yang dipaparkan.",
+    "resultCount": "{count, plural, =0 {Tiada hartanah} other {# hartanah}}",
+    "emptyTitle": "Tiada hartanah sepadan dengan penapis ini",
+    "emptyBody": "Cuba luaskan julat harga atau kosongkan satu penapis.",
+    "filters": {
+      "title": "Tapis dan susun",
+      "type": "Jenis hartanah",
+      "anyType": "Semua jenis",
+      "bedrooms": "Bilik tidur",
+      "anyBedrooms": "Semua",
+      "beds": "{count}+",
+      "availability": "Ketersediaan",
+      "anyAvailability": "Semua status",
+      "minPrice": "Harga minimum (MYR)",
+      "maxPrice": "Harga maksimum (MYR)",
+      "sort": "Susun mengikut",
+      "apply": "Guna",
+      "reset": "Set semula penapis"
+    },
+    "sort": {
+      "newest": "Terbaru",
+      "price-asc": "Harga: rendah ke tinggi",
+      "price-desc": "Harga: tinggi ke rendah"
+    }
+  },
+  "property": {
+    "types": {
+      "terrace": "Teres",
+      "semi-detached": "Rumah berkembar",
+      "detached": "Banglo",
+      "condominium": "Kondominium",
+      "townhouse": "Rumah bandar"
+    },
+    "availability": {
+      "available": "Tersedia",
+      "under-offer": "Dalam tawaran",
+      "sold": "Terjual",
+      "rented": "Disewa"
+    },
+    "tenure": { "freehold": "Pegangan bebas", "leasehold": "Pegangan pajakan" },
+    "facts": {
+      "price": "Harga",
+      "type": "Jenis",
+      "tenure": "Pegangan",
+      "bedrooms": "Bilik tidur",
+      "bathrooms": "Bilik air",
+      "floors": "Tingkat",
+      "landArea": "Keluasan tanah",
+      "builtUpArea": "Keluasan binaan",
+      "notProvided": "Tidak disediakan"
+    },
+    "viewer": {
+      "title": "Paparan 3D",
+      "status": "Belum tersedia",
+      "body": "Model 3D interaktif akan hadir dalam keluaran akan datang. Semua maklumat hartanah ini dipaparkan di halaman ini.",
+      "viewPhotos": "Lihat foto"
+    },
+    "sections": {
+      "overview": "Gambaran keseluruhan",
+      "gallery": "Foto",
+      "rooms": "Bilik",
+      "floorPlans": "Pelan lantai",
+      "amenities": "Kemudahan berdekatan",
+      "agent": "Ejen"
+    },
+    "gallery": {
+      "open": "Buka foto {index} daripada {total}",
+      "close": "Tutup pemapar foto",
+      "previous": "Foto sebelumnya",
+      "next": "Foto seterusnya",
+      "counter": "Foto {index} daripada {total}"
+    },
+    "floorPlanPlaceholder": "Pelan lantai belum dimuat naik",
+    "noRooms": "Butiran bilik tidak tersedia untuk penyenaraian ini.",
+    "noAmenities": "Kemudahan berdekatan tidak tersedia untuk penyenaraian ini.",
+    "distanceKm": "{distance} km",
+    "amenityCategories": {
+      "education": "Pendidikan",
+      "shopping": "Beli-belah",
+      "transport": "Pengangkutan",
+      "health": "Kesihatan",
+      "food": "Makanan",
+      "recreation": "Rekreasi"
+    },
+    "share": {
+      "button": "Salin pautan",
+      "copied": "Pautan disalin",
+      "failed": "Tidak dapat menyalin. Pilih alamat pada bar alamat."
+    },
+    "agent": {
+      "placeholderNotice": "Butiran ejen ruang letak. Butiran hubungan sebenar belum ditambah.",
+      "ren": "REN",
+      "call": "Telefon",
+      "whatsapp": "WhatsApp",
+      "email": "E-mel",
+      "noContact": "Belum ada saluran hubungan disediakan."
+    },
+    "whatsappMessage": "Hai, saya berminat dengan {name}."
+  },
+  "about": {
+    "title": "Tentang & hubungi",
+    "aboutHeading": "Tentang Ruang360",
+    "aboutBody": "Ruang360 ialah nama sementara bagi laman penemuan hartanah yang dibina untuk membantu pembeli memahami rumah sebelum tinjauan fizikal. Ia menumpukan kepada maklumat yang jelas dan, dalam keluaran akan datang, paparan 3D interaktif.",
+    "scopeHeading": "Apa yang laman ini tidak lakukan",
+    "scopeBody": "Ia tidak menilai kelayakan pinjaman dan tidak mengumpul dokumen kewangan. Soalan tentang pembiayaan diuruskan terus dengan ejen.",
+    "contactHeading": "Hubungi ejen",
+    "contactBody": "Pilihan hubungan akan dipaparkan di sini apabila butiran ejen disediakan. Borang permintaan tinjauan dirancang untuk keluaran akan datang."
+  },
+  "errors": {
+    "notFoundTitle": "Halaman tidak dijumpai",
+    "notFoundBody": "Kami tidak dapat mencari halaman atau hartanah itu.",
+    "errorTitle": "Sesuatu telah berlaku",
+    "errorBody": "Sila cuba lagi. Jika masalah berterusan, kembali ke halaman utama.",
+    "retry": "Cuba lagi"
+  }
+}

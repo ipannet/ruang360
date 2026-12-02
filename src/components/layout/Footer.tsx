@@ -1,0 +1,21 @@
+import { useTranslations } from "next-intl";
+import { Container } from "@/components/ui/Container";
+
+export function Footer() {
+  const t = useTranslations("footer");
+  const tc = useTranslations("common");
+  return (
+    <footer className="mt-24 border-t border-line bg-charcoal text-ivory">
+      <Container className="grid gap-6 py-12 md:grid-cols-2">
+        <div>
+          <p className="font-heading text-xl font-bold">{tc("siteName")}</p>
+          <p className="mt-2 text-ivory/85">{t("tagline")}</p>
+        </div>
+        <div className="text-sm text-ivory/85">
+          <p>{t("disclaimer")}</p>
+          <p className="mt-4">{t("rights")}</p>
+        </div>
+      </Container>
+    </footer>
+  );
+}

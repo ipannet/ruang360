@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Design tokens: see docs/DESIGN_SYSTEM.md. Contrast verified with scripts/contrast.mjs */
+@theme {
+  --color-ivory: #f5f4ef;
+  --color-paper: #fbfaf6;
+  --color-forest: #29483f;
+  --color-forest-hover: #1f3830;
+  --color-sage: #a8b5a2;
+  --color-sand: #d5c7ae;
+  --color-charcoal: #263d35;
+  --color-muted: #4f625a;
+  --color-line: #d9d5c8;
+  --color-error: #9b3b2e;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 4px;
+  --radius-card: 8px;
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

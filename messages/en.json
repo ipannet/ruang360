@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "title": "Ruang360 — Explore homes in 3D",
+    "description": "Browse property listings in Malaysia and understand each home's layout before you visit."
+  },
+  "common": {
+    "siteName": "Ruang360",
+    "skipToContent": "Skip to main content",
+    "sampleBadge": "Sample",
+    "sampleNotice": "Sample listing. Illustrative content, not a real property.",
+    "placeholderPhoto": "Placeholder photo",
+    "indicative": "Indicative",
+    "indicativeHint": "Not verified. Confirm measurements with the agent before relying on them.",
+    "viewDetails": "View details",
+    "backToListings": "Back to all properties"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "properties": "Properties",
+    "about": "About & contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "english": "English",
+    "malay": "Bahasa Malaysia"
+  },
+  "footer": {
+    "tagline": "Understand a home before you visit.",
+    "disclaimer": "Sample listings are illustrative only. Measurements are indicative unless marked verified. Nothing on this site is financial or loan advice.",
+    "rights": "Ruang360 (working name)"
+  },
+  "home": {
+    "eyebrow": "Property discovery",
+    "title": "Understand a home before you visit.",
+    "subtitle": "Browse properties, see how rooms connect, and request a viewing only when you are ready.",
+    "ctaBrowse": "Browse properties",
+    "ctaContact": "Contact the agent",
+    "featuredTitle": "Featured sample listing",
+    "featuredNote": "A sample listing that demonstrates the layout of a property page.",
+    "howTitle": "How it works",
+    "steps": {
+      "one": { "title": "Browse", "body": "Filter properties by price, type and bedrooms." },
+      "two": { "title": "Explore", "body": "Read every detail and see room layouts. Interactive 3D viewing is coming in a later release." },
+      "three": { "title": "Contact", "body": "Get in touch with the agent to ask questions and arrange a physical viewing." }
+    },
+    "threeDTitle": "3D viewing is coming",
+    "threeDBody": "Interactive 3D house models are planned. Until then, every property page shows its full information and photos."
+  },
+  "listing": {
+    "title": "Properties",
+    "intro": "Sample listings for development. Filters and sorting work on the data shown.",
+    "resultCount": "{count, plural, =0 {No properties} one {# property} other {# properties}}",
+    "emptyTitle": "No properties match these filters",
+    "emptyBody": "Try widening the price range or clearing a filter.",
+    "filters": {
+      "title": "Filter and sort",
+      "type": "Property type",
+      "anyType": "Any type",
+      "bedrooms": "Bedrooms",
+      "anyBedrooms": "Any",
+      "beds": "{count}+",
+      "availability": "Availability",
+      "anyAvailability": "Any status",
+      "minPrice": "Min price (MYR)",
+      "maxPrice": "Max price (MYR)",
+      "sort": "Sort by",
+      "apply": "Apply",
+      "reset": "Reset filters"
+    },
+    "sort": {
+      "newest": "Newest",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low"
+    }
+  },
+  "property": {
+    "types": {
+      "terrace": "Terrace",
+      "semi-detached": "Semi-detached",
+      "detached": "Detached",
+      "condominium": "Condominium",
+      "townhouse": "Townhouse"
+    },
+    "availability": {
+      "available": "Available",
+      "under-offer": "Under offer",
+      "sold": "Sold",
+      "rented": "Rented"
+    },
+    "tenure": { "freehold": "Freehold", "leasehold": "Leasehold" },
+    "facts": {
+      "price": "Price",
+      "type": "Type",
+      "tenure": "Tenure",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "floors": "Floors",
+      "landArea": "Land area",
+      "builtUpArea": "Built-up area",
+      "notProvided": "Not provided"
+    },
+    "viewer": {
+      "title": "3D viewer",
+      "status": "Not available yet",
+      "body": "The interactive 3D model arrives in a later release. Everything about this property is shown on this page.",
+      "viewPhotos": "View photos"
+    },
+    "sections": {
+      "overview": "Overview",
+      "gallery": "Photos",
+      "rooms": "Rooms",
+      "floorPlans": "Floor plans",
+      "amenities": "Nearby amenities",
+      "agent": "Agent"
+    },
+    "gallery": {
+      "open": "Open photo {index} of {total}",
+      "close": "Close photo viewer",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "Photo {index} of {total}"
+    },
+    "floorPlanPlaceholder": "Floor plan not uploaded yet",
+    "noRooms": "Room details are not available for this listing.",
+    "noAmenities": "Nearby amenities are not available for this listing.",
+    "distanceKm": "{distance} km",
+    "amenityCategories": {
+      "education": "Education",
+      "shopping": "Shopping",
+      "transport": "Transport",
+      "health": "Health",
+      "food": "Food",
+      "recreation": "Recreation"
+    },
+    "share": {
+      "button": "Copy link",
+      "copied": "Link copied",
+      "failed": "Could not copy. Select the address bar instead."
+    },
+    "agent": {
+      "placeholderNotice": "Placeholder agent details. Real contact details have not been added yet.",
+      "ren": "REN",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "noContact": "No contact route has been set up yet."
+    },
+    "whatsappMessage": "Hi, I am interested in {name}."
+  },
+  "about": {
+    "title": "About & contact",
+    "aboutHeading": "About Ruang360",
+    "aboutBody": "Ruang360 is a working name for a property discovery site built to help buyers understand a home before a physical viewing. It focuses on clear information and, in later releases, interactive 3D viewing.",
+    "scopeHeading": "What this site does not do",
+    "scopeBody": "It does not assess loan eligibility and does not collect financial documents. Questions about financing are handled directly with the agent.",
+    "contactHeading": "Contact the agent",
+    "contactBody": "Contact options appear here once the agent details are set up. A viewing request form is planned for a later release."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "We could not find that page or property.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Please try again. If the problem continues, return to the home page.",
+    "retry": "Try again"
+  }
+}
