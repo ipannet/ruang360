@@ -65,6 +65,7 @@ next-intl with routes `/en` and `/ms` (default `en`, prefix always). Property te
 - Failure path: no WebGL, init error, or `webglcontextlost` → error boundary renders `Gallery` with a clear message and retry.
 
 ## 4. 3D engine: model-agnostic design
+_Built in M3. As implemented: walls are explicit `WallDef`s with openings (not inferred from rooms); each floor has `slabs` and a `cameraPresetId`; furniture and stairs are data; `defaultPresets` name the exterior and interior home views. The store is created per viewer (`createViewerStore(spec)`) and read through `ViewerProvider`/`useViewer`. `computeVisibility` derives what is drawn (a selected floor shows itself and the floors below; the roof shows only with the top floor). Hotspots, tours and walkable data arrive in M4/M5._
 Principle: **the shell depends on data and an adapter interface, not on any specific model.**
 
 ### PropertyModelSpec (pure data, no rendering code)

@@ -30,18 +30,18 @@ Acceptance:
 - [x] No placeholder button without function.
 
 ---
-## M3 — Interactive 3D House Engine
+## M3 — Interactive 3D House Engine ✅ (pending approval)
 Scope: `PropertyModelSpec`, viewer shell, procedural double-storey terrace house, core controls, fallbacks.
 Acceptance:
-- [ ] Spec types and validators with tests (rooms ↔ floors ↔ presets integrity).
-- [ ] Procedural house contains walls, floors, doors, windows, removable roof, living room, kitchen, bedrooms, bathrooms, stairs, basic furniture.
-- [ ] Orbit, zoom, pan with sensible limits; reset camera works.
-- [ ] Roof toggle, ground/upper floor select, interior/exterior mode, room select (click and list) all work and update the store.
-- [ ] Viewer lazy-loaded; loading indicator; error boundary; WebGL-unavailable → gallery fallback; retry works.
-- [ ] `frameloop="demand"`; no continuous rendering when idle (verified).
-- [ ] Touch: one-finger orbit, two-finger pan/zoom, page scroll still reachable; tested on a real or emulated touch device and reported.
-- [ ] Adaptive quality tiers implemented; "Sample — illustrative" label visible in the viewer.
-- [ ] Details page renders fully with the viewer disabled.
+- [x] Spec types and validators with tests (rooms ↔ floors ↔ presets integrity).
+- [x] Procedural house contains walls, floors, doors, windows, removable roof, living room, kitchen, bedrooms, bathrooms, stairs, basic furniture.
+- [x] Orbit, zoom, pan with sensible limits; reset camera works.
+- [x] Roof toggle, ground/upper floor select, interior/exterior mode, room select (click and list) all work and update the store.
+- [x] Viewer lazy-loaded; loading indicator; error boundary; WebGL-unavailable → gallery fallback; retry works.
+- [x] `frameloop="demand"`; no continuous rendering when idle (verified).
+- [x] Touch: one-finger orbit, two-finger pan/zoom, page scroll still reachable; tested on a real or emulated touch device and reported. _(Emulated touch in Chrome at 375px; no real phone yet.)_
+- [x] Adaptive quality tiers implemented; "Sample — illustrative" label visible in the viewer.
+- [x] Details page renders fully with the viewer disabled.
 
 ---
 ## M4 — Advanced Property Exploration

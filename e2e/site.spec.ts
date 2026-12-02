@@ -96,7 +96,8 @@ test.describe("property page", () => {
     await expect(page.getByText("Sample listing. Illustrative content, not a real property.")).toBeVisible();
     await expect(page.getByText("Indicative").first()).toBeVisible();
     await expect(page.getByText("Placeholder agent details")).toBeVisible();
-    await expect(page.getByText("Not available yet")).toBeVisible();
+    // The viewer is lazy-loaded, so its label can take longer under parallel test load.
+    await expect(page.getByText("Sample — illustrative model", { exact: true })).toBeVisible({ timeout: 20_000 });
   });
 });
 

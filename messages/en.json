@@ -186,5 +186,58 @@
     "errorTitle": "Something went wrong",
     "errorBody": "Please try again. If the problem continues, return to the home page.",
     "retry": "Try again"
+  },
+  "viewer": {
+    "title": "3D model",
+    "illustrative": "Sample — illustrative model",
+    "intro": "An illustrative 3D model of a generic double-storey terrace house. It is not the real property and its sizes are not measurements.",
+    "roleDescription": "3D viewer",
+    "canvasLabel": "Interactive 3D model of the sample house",
+    "hint": "Drag to rotate, scroll or pinch to zoom, right-drag or two fingers to pan. Click a floor area to select a room. When the model is focused, arrow keys pan.",
+    "loading": "Loading 3D model…",
+    "errorTitle": "The 3D model cannot be shown",
+    "noWebgl": "This browser or device does not support 3D graphics (WebGL). All property details and photos are still on this page.",
+    "crashed": "Something went wrong while showing the 3D model. All property details and photos are still on this page.",
+    "retry": "Try again",
+    "viewPhotos": "View photos",
+    "mode": {
+      "label": "View",
+      "exterior": "Exterior",
+      "interior": "Interior"
+    },
+    "floors": {
+      "label": "Floor",
+      "all": "All floors"
+    },
+    "roof": {
+      "label": "Roof",
+      "show": "Show roof",
+      "hide": "Hide roof",
+      "unavailable": "The roof is shown only when the top floor is visible."
+    },
+    "camera": {
+      "label": "Camera",
+      "reset": "Reset camera",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "quality": {
+      "label": "Quality",
+      "auto": "Auto ({tier})",
+      "low": "Low",
+      "mid": "Medium",
+      "high": "High"
+    },
+    "rooms": {
+      "label": "Rooms",
+      "none": "No room selected. Choose a room from the list or click its floor in the model.",
+      "selected": "Selected room",
+      "floor": "Floor",
+      "size": "Model size",
+      "sizeValue": "about {w} m × {d} m",
+      "sizeNote": "Approximate size in the illustrative model, not a measurement of a real room.",
+      "clear": "Clear selection"
+    },
+    "noscript": "The 3D model needs JavaScript. All property details and photos are below."
   }
 }

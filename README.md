@@ -2,7 +2,7 @@
 
 An interactive 3D real estate website for a property agent in Malaysia. Customers can explore a property in 3D, understand its layout, and request a physical viewing.
 
-**Status:** M1 (planning) and M2 (core website, English and Bahasa Malaysia) complete. The 3D viewer is not built yet (M3).
+**Status:** M1 (planning), M2 (core website, English and Bahasa Malaysia) and M3 (interactive 3D viewer with an illustrative sample terrace house) complete. Set `NEXT_PUBLIC_DISABLE_3D=true` to turn the viewer off.
 
 ## Focus
 1. Property advertisement and discovery.

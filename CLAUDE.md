@@ -1,6 +1,6 @@
 # Ruang360 — Claude Instructions
 
-Interactive 3D real estate site for a Malaysian property agent. Status: **M1 and M2 complete (website UI + polish, no 3D yet).** Git repo initialised, no remote.
+Interactive 3D real estate site for a Malaysian property agent. Status: **M1–M2 approved; M3 complete (3D viewer, procedural sample terrace house), pending approval.** Git repo initialised, no remote.
 Work one milestone at a time and wait for user approval before starting the next.
 
 ## Docs (read the relevant one before working)
@@ -12,7 +12,7 @@ Work one milestone at a time and wait for user approval before starting the next
 - [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) — GLB/Blender rules
 
 ## Stack
-Next.js 16 (App Router), React 19.3, TypeScript 6.0.3 (not 7: typescript-eslint limit), Tailwind 4, next-intl (EN + BM at `/en`, `/ms`), vitest. Added in M3: three, @react-three/fiber, drei, zustand. Later: Supabase (M6/M7), Vercel (M8). Pinned versions: see PROGRESS.md.
+Next.js 16 (App Router), React 19.3, TypeScript 6.0.3 (not 7: typescript-eslint limit), Tailwind 4, next-intl (EN + BM at `/en`, `/ms`), vitest. 3D (M3): three, @react-three/fiber, drei, zustand; viewer code in `src/viewer/`, model specs in `src/data/specs/`. Later: Supabase (M6/M7), Vercel (M8). Pinned versions: see PROGRESS.md.
 Next.js has breaking changes vs older versions: read `node_modules/next/dist/docs/` (see AGENTS.md) before using Next APIs.
 
 ## Commands

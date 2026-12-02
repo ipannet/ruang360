@@ -21,6 +21,7 @@ const terraceRooms: RoomInfo[] = [
   { id: "dining", floorId: "floor-0", type: "dining", name: { en: "Dining area", ms: "Ruang makan" } },
   { id: "kitchen", floorId: "floor-0", type: "kitchen", name: { en: "Kitchen", ms: "Dapur" } },
   { id: "bath-ground", floorId: "floor-0", type: "bathroom", name: { en: "Common bathroom", ms: "Bilik air bersama" } },
+  { id: "utility", floorId: "floor-0", type: "utility", name: { en: "Utility area", ms: "Ruang utiliti" } },
   { id: "master", floorId: "floor-1", type: "bedroom", name: { en: "Master bedroom", ms: "Bilik tidur utama" } },
   { id: "bed-2", floorId: "floor-1", type: "bedroom", name: { en: "Bedroom 2", ms: "Bilik tidur 2" } },
   { id: "bed-3", floorId: "floor-1", type: "bedroom", name: { en: "Bedroom 3", ms: "Bilik tidur 3" } },

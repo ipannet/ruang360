@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -14,7 +14,8 @@ import { ShareLink } from "@/components/property/ShareLink";
 import { ViewerSlot } from "@/components/property/ViewerSlot";
 import { agent } from "@/data/agent";
 import type { LocaleCode } from "@/data/types";
-import { getProperties, getPropertyBySlug } from "@/lib/data";
+import { getModelSpec, getProperties, getPropertyBySlug } from "@/lib/data";
+import { ViewerLoader } from "@/viewer/ViewerLoader";
 import { alternatesFor } from "@/lib/seo";
 import { buttonStyles } from "@/components/ui/Button";
 
@@ -44,7 +45,13 @@ export default async function PropertyPage({ params }: Props) {
   if (!property) notFound();
 
   const l = locale as LocaleCode;
+  // NEXT_PUBLIC_DISABLE_3D=true turns the viewer off; the page stays complete without it.
+  const spec =
+    process.env.NEXT_PUBLIC_DISABLE_3D === "true" || !property.modelSpecId ? undefined : await getModelSpec(property.modelSpecId);
   const t = await getTranslations("property");
+  const tv = await getTranslations("viewer");
+  // Viewer text is sent to the browser only on pages that show the viewer.
+  const viewerMessages = spec ? { viewer: ((await getMessages()) as Record<string, unknown>).viewer } : {};
   const tc = await getTranslations("common");
   const floorName = (floorId: string) =>
     property.floorPlans.find((f) => f.floorId === floorId)?.label[l] ?? floorId;
@@ -78,9 +85,25 @@ export default async function PropertyPage({ params }: Props) {
         <p className="mt-6 rounded-control border border-line bg-paper p-3 text-sm">{tc("sampleNotice")}</p>
       ) : null}
 
-      <div className="mt-8">
-        <ViewerSlot />
-      </div>
+      {spec ? (
+        <section id="model" aria-labelledby="viewer-title" className="mt-8 scroll-mt-24">
+          <h2 id="viewer-title" className="text-2xl font-bold">
+            {tv("title")}
+          </h2>
+          <p className="mb-4 mt-1 max-w-3xl text-muted">{tv("intro")}</p>
+          <noscript>
+            <p className="mb-4 rounded-control border border-line bg-paper p-3 text-sm">{tv("noscript")}</p>
+            <style>{"[data-viewer-loading]{display:none}"}</style>
+          </noscript>
+          <NextIntlClientProvider messages={viewerMessages}>
+            <ViewerLoader spec={spec} rooms={property.rooms} />
+          </NextIntlClientProvider>
+        </section>
+      ) : (
+        <div className="mt-8">
+          <ViewerSlot />
+        </div>
+      )}
 
       <section aria-labelledby="overview" className="mt-12">
         <h2 id="overview" className="mb-6 text-2xl font-bold">

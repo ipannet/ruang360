@@ -186,5 +186,58 @@
     "errorTitle": "Sesuatu telah berlaku",
     "errorBody": "Sila cuba lagi. Jika masalah berterusan, kembali ke halaman utama.",
     "retry": "Cuba lagi"
+  },
+  "viewer": {
+    "title": "Model 3D",
+    "illustrative": "Contoh — model ilustrasi",
+    "intro": "Model 3D ilustrasi bagi rumah teres dua tingkat yang umum. Ia bukan hartanah sebenar dan saiznya bukan ukuran sebenar.",
+    "roleDescription": "Pemapar 3D",
+    "canvasLabel": "Model 3D interaktif bagi rumah contoh",
+    "hint": "Seret untuk memutar, tatal atau cubit untuk zum, seret dengan butang kanan atau dua jari untuk menggerakkan. Klik lantai untuk memilih bilik. Apabila model difokuskan, kekunci anak panah menggerakkan pandangan.",
+    "loading": "Memuatkan model 3D…",
+    "errorTitle": "Model 3D tidak dapat dipaparkan",
+    "noWebgl": "Pelayar atau peranti ini tidak menyokong grafik 3D (WebGL). Semua butiran dan foto hartanah masih ada di halaman ini.",
+    "crashed": "Ralat berlaku semasa memaparkan model 3D. Semua butiran dan foto hartanah masih ada di halaman ini.",
+    "retry": "Cuba lagi",
+    "viewPhotos": "Lihat foto",
+    "mode": {
+      "label": "Paparan",
+      "exterior": "Luaran",
+      "interior": "Dalaman"
+    },
+    "floors": {
+      "label": "Tingkat",
+      "all": "Semua tingkat"
+    },
+    "roof": {
+      "label": "Bumbung",
+      "show": "Tunjuk bumbung",
+      "hide": "Sembunyi bumbung",
+      "unavailable": "Bumbung hanya ditunjukkan apabila tingkat paling atas kelihatan."
+    },
+    "camera": {
+      "label": "Kamera",
+      "reset": "Set semula kamera",
+      "zoomIn": "Zum masuk",
+      "zoomOut": "Zum keluar"
+    },
+    "quality": {
+      "label": "Kualiti",
+      "auto": "Auto ({tier})",
+      "low": "Rendah",
+      "mid": "Sederhana",
+      "high": "Tinggi"
+    },
+    "rooms": {
+      "label": "Bilik",
+      "none": "Tiada bilik dipilih. Pilih bilik daripada senarai atau klik lantainya dalam model.",
+      "selected": "Bilik dipilih",
+      "floor": "Tingkat",
+      "size": "Saiz model",
+      "sizeValue": "kira-kira {w} m × {d} m",
+      "sizeNote": "Anggaran saiz dalam model ilustrasi, bukan ukuran bilik sebenar.",
+      "clear": "Kosongkan pilihan"
+    },
+    "noscript": "Model 3D memerlukan JavaScript. Semua butiran dan foto hartanah ada di bawah."
   }
 }
