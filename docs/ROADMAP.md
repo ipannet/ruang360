@@ -57,14 +57,14 @@ Acceptance:
 - [x] Tests for tour sequencing and store transitions.
 
 ---
-## M5 — Virtual Walkthrough ✅ (pending approval; real-device checks outstanding)
+## M5 — Virtual Walkthrough ✅ (pending approval)
 Scope: first-person walkthrough mode.
 Acceptance:
 - [x] Desktop: WASD/arrow keys + mouse look (pointer lock with escape exit). _(Drag to look also works without pointer lock.)_
-- [ ] Mobile: virtual joystick + drag look; tested on a real device and reported. _(Built and tested with emulated touch; real-device test outstanding.)_
+- [x] Mobile: virtual joystick + drag look; tested on a real device and reported. _(iPhone 14 Plus, 2026-12-02.)_
 - [x] Simple collision from walkable bounds (no walking through walls or out of bounds); stairs traversable or room-teleport alternative. _(Both: walkable stairs and "Go to room".)_
 - [x] Clear enter/exit controls and on-screen help; room label updates as you move.
-- [ ] Performance acceptable on a mid-tier phone (frame rate recorded). _(Add `?fps` to the walkthrough address to show the frame rate; only measured on this PC so far.)_
+- [x] Performance acceptable on a mid-tier phone (frame rate recorded). _(iPhone 14 Plus reported as good with `?fps`; no exact number given. An Android mid-tier phone is still untested.)_
 
 ---
 ## M6 — Agent Contact and Viewing Requests

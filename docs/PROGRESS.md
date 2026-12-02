@@ -3,7 +3,7 @@
 _Last updated: 2026-12-02_
 
 ## Current status
-**M1–M4 approved. M5 complete (pending your approval and a real-phone check).**
+**M1–M4 approved. M5 complete and checked on an iPhone 14 Plus (pending your approval).**
 
 ## Completed
 
@@ -131,8 +131,10 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 | Frame rate (this PC, headless Chrome, `?fps`, walking) | desktop 1280px "high" tier ~100 fps; 375px phone emulation "mid" tier ~100 fps; same with CPU slowed 4× ~100 fps. Not a phone measurement. |
 | Visual | desktop and 375px screenshots: help card, location label, joystick, controls; no sideways scroll at 375px (BM) |
 
+| Real phone | iPhone 14 Plus (Safari, dev server over Wi-Fi): walkthrough tested by the user; frame rate reported as good via `?fps` (no exact number recorded) |
+
 ### Not tested in M5 (be aware)
-- **A real phone** (joystick feel, drag look, frame rate). Open the walkthrough with `?fps` on your phone and tell me the number.
+- An Android phone, and a lower-end phone than the iPhone 14 Plus.
 - Pointer lock in a real desktop browser by a person (automated tests cover drag look; headless browsers do not grant pointer lock reliably).
 - A screen reader user moving through the walkthrough (the "Go to room" list is the accessible way to move between rooms).
 
@@ -203,4 +205,4 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 3. How viewing requests should reach you in M6 (email, WhatsApp link, dashboard inbox).
 
 ## Next recommended action
-Try the walkthrough on your phone: `/en/properties/sample-double-storey-terrace/walkthrough?fps` (same Wi-Fi as this computer, `npm run dev`). Report the frame rate and how the joystick feels. If approved, start M6: agent contact and viewing requests (needs the answer to open question 3).
+Approve M5. Then start M6: agent contact and viewing requests (needs the answer to open question 3).
