@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
 
 export function Footer() {
@@ -16,6 +17,11 @@ export function Footer() {
         </div>
         <div className="text-sm text-ivory/85">
           <p>{t("disclaimer")}</p>
+          <p className="mt-4">
+            <Link href="/privacy" className="font-semibold underline underline-offset-4">
+              {t("privacy")}
+            </Link>
+          </p>
           <p className="mt-4">{t("rights")}</p>
         </div>
       </Container>

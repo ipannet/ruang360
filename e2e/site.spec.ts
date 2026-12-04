@@ -76,21 +76,47 @@ test.describe("property page", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("copy link shows confirmation", async ({ page, context, browserName }) => {
+  test("copy link copies the clean property link, and Share is hidden without a share sheet", async ({ page, context, browserName }) => {
+    // Without the Web Share API (most desktop browsers) only "Copy link" is shown.
+    await page.addInitScript(() => {
+      delete (Navigator.prototype as { share?: unknown }).share;
+    });
     // Only Chromium lets a test grant clipboard access, so the copied text is read back there only.
     const chromium = browserName === "chromium";
     if (chromium) await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto(DETAIL);
+    await page.goto(`${DETAIL}?utm_source=test#photos`);
+    await expect(page.getByRole("button", { name: "Share" })).toHaveCount(0);
     await page.getByRole("button", { name: "Copy link" }).click();
     await expect(page.getByText("Link copied")).toBeVisible();
-    if (chromium) expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(DETAIL);
+    if (chromium) expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp(`${DETAIL}$`));
   });
 
-  test("request viewing jumps to the agent section", async ({ page }) => {
+  test("share opens the device share sheet when there is one", async ({ page }) => {
+    await page.addInitScript(() => {
+      const calls: unknown[] = [];
+      (window as unknown as { shareCalls: unknown[] }).shareCalls = calls;
+      Object.defineProperty(Navigator.prototype, "share", {
+        configurable: true,
+        value: (data: unknown) => {
+          calls.push(data);
+          return Promise.resolve();
+        },
+      });
+    });
+    await page.goto(DETAIL);
+    await page.getByRole("button", { name: "Share" }).click();
+    const calls = await page.evaluate(() => (window as unknown as { shareCalls: { url: string; title: string }[] }).shareCalls);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toMatch(new RegExp(`${DETAIL}$`));
+    await expect(page.getByText("Link copied")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible();
+  });
+
+  test("request viewing jumps to the request form", async ({ page }) => {
     await page.goto(DETAIL);
     await page.getByRole("link", { name: "Request viewing" }).click();
-    await expect(page).toHaveURL(/#agent$/);
-    await expect(page.getByRole("heading", { name: "Agent" })).toBeInViewport();
+    await expect(page).toHaveURL(/#request$/);
+    await expect(page.getByRole("heading", { name: "Request a viewing" })).toBeInViewport();
   });
 
   test("labels sample and unverified content", async ({ page }) => {

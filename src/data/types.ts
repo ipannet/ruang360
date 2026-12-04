@@ -10,7 +10,8 @@ export type PropertyType =
   | "condominium"
   | "townhouse";
 
-export type Availability = "available" | "under-offer" | "sold" | "rented";
+/** "pre-registration": a project not yet built; buyers register interest instead of booking a viewing. */
+export type Availability = "available" | "under-offer" | "pre-registration" | "sold" | "rented";
 
 /** A measurement is only presented as fact when `verified` is true. */
 export type Measured = {

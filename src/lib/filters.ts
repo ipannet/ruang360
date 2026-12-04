@@ -12,7 +12,7 @@ export type ListingFilters = {
 };
 
 export const PROPERTY_TYPES: PropertyType[] = ["terrace", "semi-detached", "detached", "condominium", "townhouse"];
-export const AVAILABILITIES: Availability[] = ["available", "under-offer", "sold", "rented"];
+export const AVAILABILITIES: Availability[] = ["available", "under-offer", "pre-registration", "sold", "rented"];
 export const SORT_KEYS: SortKey[] = ["newest", "price-asc", "price-desc"];
 
 type Params = Record<string, string | string[] | undefined>;

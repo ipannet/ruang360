@@ -10,13 +10,15 @@ import { AvailabilityBadge } from "@/components/property/AvailabilityBadge";
 import { FactGrid } from "@/components/property/FactGrid";
 import { Gallery } from "@/components/property/Gallery";
 import { SampleBadge } from "@/components/property/SampleBadge";
+import { RequestForm } from "@/components/property/RequestForm";
 import { ShareLink } from "@/components/property/ShareLink";
 import { ViewerSlot } from "@/components/property/ViewerSlot";
 import { agent } from "@/data/agent";
 import type { LocaleCode } from "@/data/types";
 import { getModelSpec, getProperties, getPropertyBySlug } from "@/lib/data";
 import { ViewerLoader } from "@/viewer/ViewerLoader";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, siteUrl } from "@/lib/seo";
+import { requestMode } from "@/lib/viewing";
 import { buttonStyles } from "@/components/ui/Button";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -30,10 +32,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const property = await getPropertyBySlug(slug);
   if (!property || !hasLocale(routing.locales, locale)) return {};
+  const siteName = (await getTranslations({ locale, namespace: "common" }))("siteName");
+  const description = property.description[locale].slice(0, 160);
   return {
     title: property.name[locale],
-    description: property.description[locale].slice(0, 160),
+    description,
     alternates: alternatesFor(locale, `/properties/${property.slug}`),
+    // Nested metadata replaces the layout's openGraph object, so site name and locale are repeated here.
+    openGraph: {
+      siteName,
+      type: "website",
+      locale: locale === "ms" ? "ms_MY" : "en_MY",
+      title: property.name[locale],
+      description,
+      url: `/${locale}/properties/${property.slug}`,
+    },
   };
 }
 
@@ -54,6 +67,10 @@ export default async function PropertyPage({ params }: Props) {
   // Viewer text is sent to the browser only on pages that show the viewer.
   const viewerMessages = spec ? { viewer: ((await getMessages()) as Record<string, unknown>).viewer } : {};
   const tc = await getTranslations("common");
+  const tr = await getTranslations("request");
+  const mode = requestMode(property.availability);
+  const allMessages = (await getMessages()) as Record<string, unknown>;
+  const shareUrl = `${siteUrl}/${l}/properties/${property.slug}`;
   const floorName = (floorId: string) =>
     property.floorPlans.find((f) => f.floorId === floorId)?.label[l] ?? floorId;
 
@@ -75,10 +92,10 @@ export default async function PropertyPage({ params }: Props) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <a href="#agent" className={buttonStyles("primary")}>
-            {t("requestViewing")}
+          <a href={mode ? "#request" : "#agent"} className={buttonStyles("primary")}>
+            {mode === "interest" ? t("registerInterest") : t("requestViewing")}
           </a>
-          <ShareLink />
+          <ShareLink url={shareUrl} title={property.name[l]} />
         </div>
       </header>
 
@@ -188,6 +205,18 @@ export default async function PropertyPage({ params }: Props) {
           <p className="text-muted">{t("noAmenities")}</p>
         )}
       </section>
+
+      {mode ? (
+        <section id="request" aria-labelledby="request-title" className="mt-14 max-w-xl scroll-mt-24">
+          <h2 id="request-title" className="text-2xl font-bold">
+            {mode === "interest" ? tr("titleInterest") : tr("titleViewing")}
+          </h2>
+          <p className="mb-6 mt-2 text-muted">{mode === "interest" ? tr("introInterest") : tr("introViewing")}</p>
+          <NextIntlClientProvider messages={{ request: allMessages.request }}>
+            <RequestForm slug={property.slug} locale={l} mode={mode} agentPhone={agent.phone} />
+          </NextIntlClientProvider>
+        </section>
+      ) : null}
 
       <section id="agent" aria-labelledby="agent-title" className="mt-14 max-w-xl scroll-mt-24">
         <h2 id="agent-title" className="text-2xl font-bold">

@@ -67,7 +67,7 @@ Acceptance:
 - [x] Performance acceptable on a mid-tier phone (frame rate recorded). _(iPhone 14 Plus reported as good with `?fps`; no exact number given. An Android mid-tier phone is still untested.)_
 
 ---
-## Rebrand — UmarAhsan Legacy Hartanah ✅ (pending approval)
+## Rebrand — UmarAhsan Legacy Hartanah ✅ (approved 2026-12-05)
 Small step between M5 and M6, decided 2026-12-04.
 Acceptance:
 - [x] Site brand UmarAhsan Legacy Hartanah in header, footer, page titles, Open Graph and share image (EN and BM); Ruang360 used as the 3D feature name.
@@ -76,16 +76,16 @@ Acceptance:
 - [x] Lint, typecheck, unit tests, e2e and build pass.
 
 ---
-## M6 — Agent Contact and Viewing Requests
+## M6 — Agent Contact and Viewing Requests ✅ (pending approval)
 Scope: viewing request form, sharing, contact actions.
 Acceptance:
-- [ ] Form collects only name, up to 3 preferred slots (date + morning/afternoon/evening), optional message, property reference, consent. No phone or email field (WhatsApp provides the number), no financial data, no IC numbers. _(Changed 2026-12-04 from "phone and/or email".)_
-- [ ] Pre-registration properties show "Register interest" with the same form, without time slots.
-- [ ] Client and server validation; accessible error messages. _(Honeypot and rate limit moved to M7: with WhatsApp delivery our server sends nothing, and bots cannot press Send in WhatsApp.)_
-- [ ] Delivery route: WhatsApp deep link `wa.me/<agent>?text=…` with the request pre-filled; success and failure states; phone shown for people without WhatsApp.
-- [ ] Share button (Web Share API with copy-link fallback) and per-property URL; WhatsApp contact link.
-- [ ] Privacy notice (PDPA aware) shown; no secrets in client bundle.
-- [ ] Tests for validation and server action.
+- [x] Form collects only name, up to 3 preferred slots (date + morning/afternoon/evening), optional message, property reference, consent. No phone or email field (WhatsApp provides the number), no financial data, no IC numbers. _(Changed 2026-12-04 from "phone and/or email".)_
+- [x] Pre-registration properties show "Register interest" with the same form, without time slots.
+- [x] Client and server validation; accessible error messages. _(Honeypot and rate limit moved to M7: with WhatsApp delivery our server sends nothing, and bots cannot press Send in WhatsApp.)_
+- [x] Delivery route: WhatsApp deep link `wa.me/<agent>?text=…` with the request pre-filled; success and failure states; phone shown for people without WhatsApp.
+- [x] Share button (Web Share API with copy-link fallback) and per-property URL; WhatsApp contact link. _(Also per-property Open Graph title and description.)_
+- [x] Privacy notice (PDPA aware) shown; no secrets in client bundle.
+- [x] Tests for validation and server action. _(Server action unit-tested directly for every listing status; browser tests with and without JavaScript.)_
 
 ---
 ## M7 — Agent Dashboard and Property Management

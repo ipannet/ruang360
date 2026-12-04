@@ -1,6 +1,6 @@
 # Ruang360 — Claude Instructions
 
-Interactive 3D real estate site for Malaysian property agent UmarAhsan (brand **UmarAhsan Legacy Hartanah**; **Ruang360** is the 3D feature name). Status: **M1–M5 approved. Rebrand done, pending approval. Next: M6 (WhatsApp viewing request).** Decisions from 2026-12-04 are in PROGRESS.md. Git remote: `origin` = github.com/ipannet/ruang360 (branch `main`). A local `post-commit` hook pushes every commit on `main` automatically.
+Interactive 3D real estate site for Malaysian property agent UmarAhsan (brand **UmarAhsan Legacy Hartanah**; **Ruang360** is the 3D feature name). Status: **M1–M5 and rebrand approved. M6 (WhatsApp viewing request, privacy page, share) done, pending approval.** Decisions from 2026-12-04 are in PROGRESS.md. Git remote: `origin` = github.com/ipannet/ruang360 (branch `main`). A local `post-commit` hook pushes every commit on `main` automatically.
 Work one milestone at a time and wait for user approval before starting the next.
 
 ## Docs (read the relevant one before working)
@@ -26,6 +26,7 @@ All user-facing text goes in `messages/en.json` and `messages/ms.json` (keys mus
 - Keep room metadata, cameras, floors and hotspots in data (`PropertyModelSpec`), separate from rendering code.
 - Property info must stay fully usable without the 3D viewer (gallery fallback).
 - No secrets in the repo; use env vars.
+- Never pass a server action through `.bind()`: in Next 16.4.6 a bound action submitted without JavaScript hangs the server. Use hidden fields and re-check them on the server.
 - Never commit the local folders `detail agent/`, `details property/`, `video reference/` (excluded in `.git/info/exclude`). Kedah 855 material is "for internal use only" until the developer gives written permission.
 - Design: palette and fonts from DESIGN_SYSTEM.md; no gradients, neon, glassmorphism or decorative motion.
 - Do not touch unrelated files. Inspect the structure before changing it.

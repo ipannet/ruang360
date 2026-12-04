@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const properties = await getProperties();
-  const paths = ["", "/properties", "/about", ...properties.map((p) => `/properties/${p.slug}`)];
+  const paths = ["", "/properties", "/about", "/privacy", ...properties.map((p) => `/properties/${p.slug}`)];
 
   return paths.flatMap((path) =>
     routing.locales.map((locale) => ({

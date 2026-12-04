@@ -29,7 +29,8 @@
   "footer": {
     "tagline": "Understand a home before you visit.",
     "disclaimer": "Sample listings are illustrative only. Measurements are indicative unless marked verified. Nothing on this site is financial or loan advice.",
-    "rights": "© UmarAhsan Legacy Hartanah. 3D viewing by Ruang360."
+    "rights": "© UmarAhsan Legacy Hartanah. 3D viewing by Ruang360.",
+    "privacy": "Privacy notice"
   },
   "home": {
     "eyebrow": "Property discovery",
@@ -103,6 +104,7 @@
     "availability": {
       "available": "Available",
       "under-offer": "Under offer",
+      "pre-registration": "Pre-registration",
       "sold": "Sold",
       "rented": "Rented"
     },
@@ -155,9 +157,10 @@
       "recreation": "Recreation"
     },
     "share": {
-      "button": "Copy link",
+      "button": "Share",
       "copied": "Link copied",
-      "failed": "Could not copy. Select the address bar instead."
+      "failed": "Could not copy. Select the address bar instead.",
+      "copy": "Copy link"
     },
     "agent": {
       "placeholderNotice": "Placeholder agent details. Real contact details have not been added yet.",
@@ -169,7 +172,8 @@
     },
     "whatsappMessage": "Hi, I am interested in {name}.",
     "requestViewing": "Request viewing",
-    "agentIntro": "Contact the agent to ask questions or arrange a physical viewing."
+    "agentIntro": "Contact the agent to ask questions or arrange a physical viewing.",
+    "registerInterest": "Register interest"
   },
   "about": {
     "title": "About & contact",
@@ -178,7 +182,7 @@
     "scopeHeading": "What this site does not do",
     "scopeBody": "It does not assess loan eligibility and does not collect financial documents. Questions about financing are handled directly with the agent.",
     "contactHeading": "Contact the agent",
-    "contactBody": "Contact UmarAhsan by WhatsApp or phone. A viewing request form is planned for a later release."
+    "contactBody": "Contact UmarAhsan by WhatsApp or phone, or use the viewing request form on any property page."
   },
   "errors": {
     "notFoundTitle": "Page not found",
@@ -297,5 +301,79 @@
   "glbTest": {
     "title": "GLB model loader test",
     "intro": "Technical test page. The same illustrative sample house as on the terrace listing, loaded from a 3D model file (GLB) instead of being generated in code. Not a real property."
+  },
+  "request": {
+    "titleViewing": "Request a viewing",
+    "titleInterest": "Register your interest",
+    "introViewing": "Choose up to three times that suit you. The agent replies on WhatsApp to confirm one.",
+    "introInterest": "This project is in pre-registration, so there is nothing to view yet. Leave your name and the agent will contact you on WhatsApp with updates.",
+    "name": "Your name",
+    "slotsLegend": "Preferred times",
+    "slotsHint": "Choose up to 3, from tomorrow up to 30 days ahead. The first is required.",
+    "slotLabel": "Choice {number}",
+    "optional": "optional",
+    "date": "Date",
+    "window": "Time",
+    "chooseWindow": "Choose a time",
+    "windows": {
+      "morning": "Morning ({range})",
+      "afternoon": "Afternoon ({range})",
+      "evening": "Evening ({range})"
+    },
+    "message": "Message",
+    "messageHint": "Up to {max} characters.",
+    "consentViewing": "I agree that my name, preferred times and message are passed to the agent through WhatsApp to arrange a viewing.",
+    "consentInterest": "I agree that my name and message are passed to the agent through WhatsApp so the agent can update me about this project.",
+    "privacyNote": "This website checks your details but does not save them. When you send the message, the agent also sees your WhatsApp name and number.",
+    "privacyLink": "Read the privacy notice",
+    "submit": "Continue to WhatsApp",
+    "submitting": "Checking…",
+    "errorSummary": "Please fix {count, plural, one {# problem} other {# problems}}:",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "nameTooShort": "Enter at least {min} characters.",
+      "nameTooLong": "Use at most {max} characters.",
+      "invalidCharacters": "Remove the special characters.",
+      "messageTooLong": "Use at most {max} characters.",
+      "consentRequired": "Tick the box to agree before continuing.",
+      "slotRequired": "Choose at least one date and time.",
+      "slotIncomplete": "Choose both a date and a time.",
+      "slotInvalid": "Choose a valid date and time.",
+      "slotOutOfRange": "Choose a date from {min} to {max}.",
+      "slotDayUnavailable": "The agent does not hold viewings on this day.",
+      "slotDuplicate": "You already chose this date and time.",
+      "unavailable": "This listing no longer takes requests. Contact the agent directly."
+    },
+    "ready": {
+      "title": "Almost done",
+      "bodyViewing": "Open WhatsApp and press Send. Your request reaches the agent only when you do.",
+      "bodyInterest": "Open WhatsApp and press Send. Your interest reaches the agent only when you do.",
+      "open": "Open WhatsApp",
+      "edit": "Edit request",
+      "noWhatsapp": "No WhatsApp? Call the agent at <number>{phone}</number>."
+    },
+    "whatsapp": {
+      "introViewing": "Hi {agent}, I would like to view {name}.",
+      "introInterest": "Hi {agent}, I would like to register my interest in {name}.",
+      "slotsHeading": "Preferred times:",
+      "name": "Name",
+      "message": "Message",
+      "link": "Listing"
+    }
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "draft": "Draft notice. It will be reviewed before the website is launched publicly.",
+    "intro": "This notice explains how UmarAhsan Legacy Hartanah handles personal data on this website, with Malaysia's Personal Data Protection Act 2010 (PDPA) in mind.",
+    "collectHeading": "What is collected",
+    "collectBody": "Only what you type into a viewing request or register-interest form: your name, your preferred viewing times and an optional message. The form does not ask for your phone number, email, IC number or any financial information.",
+    "howHeading": "How it is handled",
+    "howBody": "When you continue, the form is sent to this website's server, which checks it and sends back a WhatsApp link containing your message. The website does not save your details. Opening the link passes the message text to WhatsApp on your device; it reaches the agent only if you press Send, and the agent then also sees your WhatsApp name and number.",
+    "whoHeading": "Who receives it and why",
+    "whoBody": "The agent, {agent} of UmarAhsan Legacy Hartanah, uses your details only to arrange a viewing or to update you about the property you asked about.",
+    "choiceHeading": "Your choices",
+    "choiceBody": "Giving your details is voluntary, but without them the agent cannot arrange a viewing. To ask what the agent holds about you, to correct it or to have it deleted, contact the agent on WhatsApp or by phone at {phone}.",
+    "whatsappHeading": "WhatsApp",
+    "whatsappBody": "Messages you send through WhatsApp are also handled under WhatsApp's own terms and privacy policy."
   }
 }
