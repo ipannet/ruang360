@@ -3,7 +3,7 @@
 _Last updated: 2026-12-05_
 
 ## Current status
-**M1–M5 and the rebrand approved. M6 complete in its simplified WhatsApp form, plus the UI redesign from the reference videos (both pending your approval).**
+**M1–M6, the rebrand and the UI redesign approved (2026-12-05). M7 (agent dashboard, Supabase) started.**
 
 ## Completed
 
@@ -257,4 +257,7 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 - The Web Share sheet on a real phone. The privacy notice has not been checked by a lawyer.
 
 ## Next recommended action
-Approve M6. Then, when the developer's written permission arrives, the Kedah 855 listings with the new page design; otherwise M7 (agent dashboard).
+M7 (agent dashboard). First settle three questions with the user (asked 2026-12-05, not yet answered):
+1. Supabase: no Docker on this machine, so no local Supabase. Recommended: a free hosted project (Singapore region); the user fills `.env.local` from a template (keys never pasted in chat).
+2. Login: recommended one account for UmarAhsan, created in the Supabase dashboard, no public sign-up.
+3. 3D models: recommended GLB upload with size/type checks and a choice of an existing model spec; a room/camera/hotspot editor later.

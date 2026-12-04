@@ -1,6 +1,6 @@
 # Ruang360 — Claude Instructions
 
-Interactive 3D real estate site for Malaysian property agent UmarAhsan (brand **UmarAhsan Legacy Hartanah**; **Ruang360** is the 3D feature name). Status: **M1–M5 and rebrand approved. M6 done (WhatsApp buttons only, no forms), pending approval.** The site exists to let clients see homes in 3D; viewings are arranged in WhatsApp. Decisions from 2026-12-04 are in PROGRESS.md. Git remote: `origin` = github.com/ipannet/ruang360 (branch `main`). A local `post-commit` hook pushes every commit on `main` automatically.
+Interactive 3D real estate site for Malaysian property agent UmarAhsan (brand **UmarAhsan Legacy Hartanah**; **Ruang360** is the 3D feature name). Status: **M1–M6, rebrand and UI redesign approved (2026-12-05). M7 in progress.** The site exists to let clients see homes in 3D; viewings are arranged in WhatsApp. Decisions from 2026-12-04 are in PROGRESS.md. Git remote: `origin` = github.com/ipannet/ruang360 (branch `main`). A local `post-commit` hook pushes every commit on `main` automatically.
 Work one milestone at a time and wait for user approval before starting the next.
 
 ## Docs (read the relevant one before working)
