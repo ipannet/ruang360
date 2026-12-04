@@ -33,7 +33,6 @@
     "privacy": "Privacy notice"
   },
   "home": {
-    "eyebrow": "Property discovery",
     "title": "Understand a home before you visit.",
     "subtitle": "Browse properties, see how rooms connect, and request a viewing only when you are ready.",
     "ctaBrowse": "Browse properties",
@@ -175,7 +174,20 @@
     "whatsappInterestMessage": "Hi {agent}, I would like to register my interest in {name}. {url}",
     "askWhatsapp": "Ask on WhatsApp",
     "askInterest": "Register interest on WhatsApp",
-    "contactAgent": "Contact the agent"
+    "contactAgent": "Contact the agent",
+    "threeDTitle": "See it in 3D",
+    "story": {
+      "title": "Room by room",
+      "lead": "Every room in this home, floor by floor. Open a room to see it in the 3D model.",
+      "seeIn3d": "See in 3D",
+      "roomCount": "{count, plural, one {# room} other {# rooms}}"
+    },
+    "bar": {
+      "open3d": "Ruang360 3D: see the house in 3D"
+    },
+    "closing": {
+      "title": "Ready to see it in person?"
+    }
   },
   "about": {
     "title": "About & contact",

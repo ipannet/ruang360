@@ -18,6 +18,7 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
 
   --radius-control: 4px;
   --radius-card: 8px;
@@ -36,15 +37,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+/* In the base layer so utilities such as font-display can override it. */
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
 }
 
 :focus-visible {
   outline: 2px solid var(--color-forest);
   outline-offset: 3px;
+}
+
+/* On phones the property page's enquiry bar is fixed to the bottom: keep the footer clear of it. */
+@media (max-width: 1023.98px) {
+  body:has([data-enquiry-bar]) { padding-bottom: 5.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

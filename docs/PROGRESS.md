@@ -3,7 +3,7 @@
 _Last updated: 2026-12-05_
 
 ## Current status
-**M1–M5 and the rebrand approved. M6 complete in its simplified WhatsApp form (pending your approval).**
+**M1–M5 and the rebrand approved. M6 complete in its simplified WhatsApp form, plus the UI redesign from the reference videos (both pending your approval).**
 
 ## Completed
 
@@ -150,6 +150,16 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 - **The website collects no personal data**: no forms, accounts or tracking. The privacy notice (`/[locale]/privacy`, draft) says so and explains what happens after pressing Send in WhatsApp.
 - **Pre-registration** listing status (badge, filter), **Share** (Web Share sheet where available) plus **Copy link** (always), clean property link, per-property Open Graph title, description and URL.
 - Tests: unit tests for enquiry kinds, message templates and URL encoding (92 total); browser tests for the WhatsApp buttons in both languages, the privacy notice, share and copy (140 total).
+
+### UI redesign from the reference videos (2026-12-05)
+- Done with the impeccable skill. Product record in `PRODUCT.md`, design record in `DESIGN.md`, property page brief in `.impeccable/surfaces/`. Ideas from the LAMAN. and Casa Albar videos (local `video reference/`, never committed), not copies.
+- **Property page:** editorial serif titles (Instrument Serif) with italic location; a facts row with line icons; "See it in 3D · Ruang360"; **Room by room**: numbered room cards per floor, each with "See in 3D" that selects the room in the model (the 3D section's floor plan is the mini plan); overview, photos, floor plans, nearby; a full-width yellow closing band with the agent card.
+- **Price + 3D + WhatsApp always on screen:** a bottom bar on phones, a sticky card on desktop (one element, so each button exists once).
+- Home, listings, About and Privacy titles use the same serif; the eyebrow label above the home title was removed.
+- Fix found by the Codex review: property pages had lost the share image (`og:image`) when they got their own Open Graph block in M6. Now linked again, so WhatsApp link previews show it.
+- Adapted, not built: full-screen room photos (no real photos or renders yet; room cards take them later), cinematic scroll intro and time-of-day light (wait for real renders).
+- Tests: browser tests for "See in 3D" and the sticky bar, `og:image`, updated no-JS headings. Final run: 147 browser tests; 3 WebGL timing tests (quality tier, plan/3D selection, walker walls) failed once under parallel load with the dev server running and passed on rerun, like the known flaky camera test. 92 unit tests pass.
+- Gemini review not run: its quota is used up until about 2026-12-11. Codex reviewed the code instead.
 
 ## Pending
 - M7–M8 (see ROADMAP.md).

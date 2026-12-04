@@ -167,7 +167,7 @@ test.describe("details page without JavaScript", () => {
 
   test("all property information is still present", async ({ page }) => {
     await page.goto(DETAIL);
-    for (const name of ["Overview", "Photos", "Rooms", "Agent"]) {
+    for (const name of ["Overview", "Photos", "Room by room", "Ready to see it in person?"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
     // Playwright's no-JS mode does not switch the HTML parser to no-script mode,

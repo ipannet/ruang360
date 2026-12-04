@@ -26,7 +26,7 @@ export default async function PrivacyPage({ params }: Props) {
 
   return (
     <Container className="max-w-3xl py-12">
-      <h1 className="text-4xl font-bold text-forest">{t("title")}</h1>
+      <h1 className="font-display text-5xl font-normal text-forest md:text-6xl">{t("title")}</h1>
       <p className="mt-4 rounded-control border border-line bg-paper p-3 text-sm">{t("draft")}</p>
       <p className="mt-6 text-lg leading-relaxed">{t("intro")}</p>
       {sections.map((s) => (

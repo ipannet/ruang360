@@ -145,6 +145,25 @@ test.describe("property page", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Notis privasi");
   });
 
+  test("See in 3D on a room card selects that room in the model", async ({ page }) => {
+    await page.goto(DETAIL);
+    const planKitchen = page.locator('#model [data-room="kitchen"]');
+    await expect(planKitchen).toHaveAttribute("aria-pressed", "false");
+    await page.getByRole("link", { name: "See in 3D: Kitchen" }).click();
+    await expect(page).toHaveURL(/#model$/);
+    await expect(planKitchen).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("price, 3D and WhatsApp stay on screen while scrolling", async ({ page }) => {
+    await page.goto(DETAIL);
+    const bar = page.locator("[data-enquiry-bar]");
+    await page.locator("#photos").scrollIntoViewIfNeeded();
+    await expect(bar).toBeInViewport();
+    await expect(bar).toContainText("RM 650,000");
+    await bar.getByRole("link", { name: /^Ruang360 3D/ }).click();
+    await expect(page).toHaveURL(/#model$/);
+  });
+
   test("labels sample and unverified content", async ({ page }) => {
     await page.goto(DETAIL);
     await expect(page.getByText("Sample listing. Illustrative content, not a real property.")).toBeVisible();
@@ -186,6 +205,7 @@ test.describe("errors and SEO", () => {
       /\/ms\/properties\/sample-double-storey-terrace$/,
     );
     await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/en\/opengraph-image$/);
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("/ms/properties/sample-condominium-unit");
     const robots = await (await request.get("/robots.txt")).text();

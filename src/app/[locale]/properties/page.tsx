@@ -33,7 +33,7 @@ export default async function PropertiesPage({ params, searchParams }: Props) {
 
   return (
     <Container className="py-12">
-      <h1 className="text-4xl font-bold text-forest">{t("title")}</h1>
+      <h1 className="font-display text-5xl font-normal text-forest md:text-6xl">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-muted">{t("intro")}</p>
 
       <div className="mt-8">

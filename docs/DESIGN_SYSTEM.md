@@ -40,7 +40,7 @@ Measured contrast (`node scripts/contrast.mjs`, WCAG 2.x):
 Note: sand at 50-60% opacity is used as a panel background; text on it was not separately measured and is charcoal or muted (muted on sand/50 should be re-checked in M8).
 
 ## 2. Typography
-- Headings: **Manrope** (600–700). Body/UI: **Inter** (400–600). Loaded via `next/font` (self-hosted, no layout shift).
+- Page and section titles: **Instrument Serif** (regular 400 and italic only, never bold; `font-display` utility), added in the 2026-12-05 redesign. Small UI headings: **Manrope** (600–700). Body/UI: **Inter** (400–600). All loaded via `next/font` (self-hosted, no layout shift). The current design record is [DESIGN.md](../DESIGN.md).
 - Scale (modular, ~1.25): 14 / 16 / 18 / 20 / 25 / 31 / 39 / 49. Body 16–18px, line-height 1.6; headings 1.15–1.25.
 - Prices and key figures use tabular numbers.
 - Max line length ~70ch.

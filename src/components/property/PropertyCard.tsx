@@ -29,7 +29,7 @@ export function PropertyCard({ property }: { property: Property }) {
         <p className="text-sm text-muted">
           {property.location.area}, {property.location.city}
         </p>
-        <h3 className="text-xl font-bold text-forest">
+        <h3 className="font-display text-3xl font-normal leading-tight text-forest">
           <Link href={`/properties/${property.slug}`} className="after:absolute after:inset-0 hover:underline">
             {name}
           </Link>

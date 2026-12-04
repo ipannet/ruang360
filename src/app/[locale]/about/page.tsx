@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <Container className="py-12">
-      <h1 className="text-4xl font-bold text-forest">{t("title")}</h1>
+      <h1 className="font-display text-5xl font-normal text-forest md:text-6xl">{t("title")}</h1>
       <div className="mt-10 grid gap-12 lg:grid-cols-2">
         <div className="space-y-10">
           <section aria-labelledby="about-h">

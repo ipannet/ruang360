@@ -33,7 +33,6 @@
     "privacy": "Notis privasi"
   },
   "home": {
-    "eyebrow": "Penemuan hartanah",
     "title": "Fahami rumah sebelum anda melawat.",
     "subtitle": "Layari hartanah, lihat bagaimana bilik bersambung, dan minta tinjauan hanya apabila anda bersedia.",
     "ctaBrowse": "Layari hartanah",
@@ -175,7 +174,20 @@
     "whatsappInterestMessage": "Hai {agent}, saya ingin mendaftar minat untuk {name}. {url}",
     "askWhatsapp": "Tanya di WhatsApp",
     "askInterest": "Daftar minat di WhatsApp",
-    "contactAgent": "Hubungi ejen"
+    "contactAgent": "Hubungi ejen",
+    "threeDTitle": "Lihat dalam 3D",
+    "story": {
+      "title": "Bilik demi bilik",
+      "lead": "Setiap bilik dalam rumah ini, tingkat demi tingkat. Buka bilik untuk melihatnya dalam model 3D.",
+      "seeIn3d": "Lihat dalam 3D",
+      "roomCount": "{count} bilik"
+    },
+    "bar": {
+      "open3d": "Ruang360 3D: lihat rumah dalam 3D"
+    },
+    "closing": {
+      "title": "Sedia untuk melihat sendiri?"
+    }
   },
   "about": {
     "title": "Tentang & hubungi",

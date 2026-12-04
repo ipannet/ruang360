@@ -11,6 +11,7 @@ import { RoomList } from "./controls/RoomList";
 import { TourControls, TourRunner } from "./controls/TourControls";
 import { ViewerToolbar } from "./controls/ViewerToolbar";
 import type { PropertyModelSpec } from "./spec/types";
+import { SELECT_ROOM_EVENT } from "./events";
 import { ViewerProvider } from "./store/ViewerContext";
 import { createViewerStore } from "./store/viewerStore";
 
@@ -90,6 +91,16 @@ export function ViewerLoader({ spec, rooms }: { spec: PropertyModelSpec; rooms: 
     setStatus(detectWebGL() ? "ready" : "no-webgl");
   }, [attempt]);
 
+  useEffect(() => {
+    // "See in 3D" on a room elsewhere on the page selects that room here (floor plan too, so it works without WebGL).
+    const onSelect = (e: Event) => {
+      const id = (e as CustomEvent<unknown>).detail;
+      if (typeof id === "string") store.getState().selectRoom(id);
+    };
+    window.addEventListener(SELECT_ROOM_EVENT, onSelect);
+    return () => window.removeEventListener(SELECT_ROOM_EVENT, onSelect);
+  }, [store]);
+
   const failed = status === "no-webgl" || status === "crashed";
 
   return (
@@ -125,7 +136,7 @@ export function ViewerLoader({ spec, rooms }: { spec: PropertyModelSpec; rooms: 
         )}
         {status === "ready" ? <TourRunner spec={spec} /> : null}
 
-        <div className="mt-2 grid gap-8 lg:grid-cols-[auto_1fr]">
+        <div className="mt-2 grid gap-8 xl:grid-cols-[auto_1fr]">
           <section aria-labelledby="plan-title">
             <h3 id="plan-title" className="mb-3 text-lg font-bold">
               {t("plan.title")}
