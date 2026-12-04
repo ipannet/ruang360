@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
 
-export const alt = "Ruang360";
+export const alt = "UmarAhsan Legacy Hartanah";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -9,6 +9,7 @@ export const contentType = "image/png";
 export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const siteName = (await getTranslations({ locale, namespace: "common" }))("siteName");
   return new ImageResponse(
     (
       <div
@@ -23,7 +24,8 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
           color: "#29483F",
         }}
       >
-        <div style={{ fontSize: 96, fontWeight: 700 }}>Ruang360</div>
+        <div style={{ width: 96, height: 12, background: "#E8B931", marginBottom: 32 }} />
+        <div style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.1 }}>{siteName}</div>
         <div style={{ fontSize: 44, marginTop: 24, color: "#4F625A" }}>{t("ogTagline")}</div>
       </div>
     ),

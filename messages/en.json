@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Ruang360 — Explore homes in 3D",
+    "title": "UmarAhsan Legacy Hartanah — Explore homes in 3D with Ruang360",
     "description": "Browse property listings in Malaysia and understand each home's layout before you visit.",
     "ogTagline": "Understand a home before you visit."
   },
   "common": {
-    "siteName": "Ruang360",
+    "siteName": "UmarAhsan Legacy Hartanah",
     "skipToContent": "Skip to main content",
     "sampleBadge": "Sample",
     "sampleNotice": "Sample listing. Illustrative content, not a real property.",
@@ -29,7 +29,7 @@
   "footer": {
     "tagline": "Understand a home before you visit.",
     "disclaimer": "Sample listings are illustrative only. Measurements are indicative unless marked verified. Nothing on this site is financial or loan advice.",
-    "rights": "Ruang360 (working name)"
+    "rights": "© UmarAhsan Legacy Hartanah. 3D viewing by Ruang360."
   },
   "home": {
     "eyebrow": "Property discovery",
@@ -47,15 +47,15 @@
       },
       "two": {
         "title": "Explore",
-        "body": "Read every detail and see room layouts. Interactive 3D viewing is coming in a later release."
+        "body": "Read every detail, then explore the home in 3D with Ruang360: walk through the rooms and see how they connect."
       },
       "three": {
         "title": "Contact",
         "body": "Get in touch with the agent to ask questions and arrange a physical viewing."
       }
     },
-    "threeDTitle": "3D viewing is coming",
-    "threeDBody": "Interactive 3D house models are planned. Until then, every property page shows its full information and photos.",
+    "threeDTitle": "Explore in 3D with Ruang360",
+    "threeDBody": "Properties with a 3D model can be turned around, opened floor by floor and walked through before you visit. Every property page also has its full information and photos.",
     "viewAll": "View all properties"
   },
   "listing": {
@@ -173,12 +173,12 @@
   },
   "about": {
     "title": "About & contact",
-    "aboutHeading": "About Ruang360",
-    "aboutBody": "Ruang360 is a working name for a property discovery site built to help buyers understand a home before a physical viewing. It focuses on clear information and, in later releases, interactive 3D viewing.",
+    "aboutHeading": "About UmarAhsan Legacy Hartanah",
+    "aboutBody": "UmarAhsan Legacy Hartanah helps buyers find and understand a home before a physical viewing. Ruang360 is our interactive 3D viewing: explore a property's model and walk through its rooms from your phone or computer.",
     "scopeHeading": "What this site does not do",
     "scopeBody": "It does not assess loan eligibility and does not collect financial documents. Questions about financing are handled directly with the agent.",
     "contactHeading": "Contact the agent",
-    "contactBody": "Contact options appear here once the agent details are set up. A viewing request form is planned for a later release."
+    "contactBody": "Contact UmarAhsan by WhatsApp or phone. A viewing request form is planned for a later release."
   },
   "errors": {
     "notFoundTitle": "Page not found",

@@ -12,6 +12,9 @@
   --color-muted: #4f625a;
   --color-line: #d9d5c8;
   --color-error: #9b3b2e;
+  /* Brand accent (UmarAhsan Legacy Hartanah yellow): fills only, always with charcoal text. */
+  --color-brand: #e8b931;
+  --color-brand-hover: #d4a21c;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;

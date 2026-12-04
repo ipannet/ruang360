@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Ruang360 — Teroka rumah dalam 3D",
+    "title": "UmarAhsan Legacy Hartanah — Teroka rumah dalam 3D dengan Ruang360",
     "description": "Layari senarai hartanah di Malaysia dan fahami susun atur setiap rumah sebelum anda melawat.",
     "ogTagline": "Fahami rumah sebelum anda melawat."
   },
   "common": {
-    "siteName": "Ruang360",
+    "siteName": "UmarAhsan Legacy Hartanah",
     "skipToContent": "Langkau ke kandungan utama",
     "sampleBadge": "Contoh",
     "sampleNotice": "Penyenaraian contoh. Kandungan ilustrasi, bukan hartanah sebenar.",
@@ -29,7 +29,7 @@
   "footer": {
     "tagline": "Fahami rumah sebelum anda melawat.",
     "disclaimer": "Penyenaraian contoh hanyalah ilustrasi. Ukuran adalah anggaran kecuali ditanda disahkan. Tiada apa-apa di laman ini merupakan nasihat kewangan atau pinjaman.",
-    "rights": "Ruang360 (nama sementara)"
+    "rights": "© UmarAhsan Legacy Hartanah. Paparan 3D oleh Ruang360."
   },
   "home": {
     "eyebrow": "Penemuan hartanah",
@@ -47,15 +47,15 @@
       },
       "two": {
         "title": "Teroka",
-        "body": "Baca setiap butiran dan lihat susun atur bilik. Paparan 3D interaktif akan hadir dalam keluaran akan datang."
+        "body": "Baca setiap butiran, kemudian teroka rumah dalam 3D dengan Ruang360: berjalan melalui bilik dan lihat bagaimana ia bersambung."
       },
       "three": {
         "title": "Hubungi",
         "body": "Hubungi ejen untuk bertanya soalan dan mengatur tinjauan fizikal."
       }
     },
-    "threeDTitle": "Paparan 3D akan hadir",
-    "threeDBody": "Model rumah 3D interaktif dirancang. Sehingga itu, setiap halaman hartanah memaparkan maklumat lengkap dan foto.",
+    "threeDTitle": "Teroka dalam 3D dengan Ruang360",
+    "threeDBody": "Hartanah yang mempunyai model 3D boleh dipusingkan, dibuka mengikut tingkat dan dijelajah secara maya sebelum anda melawat. Setiap halaman hartanah juga memaparkan maklumat lengkap dan foto.",
     "viewAll": "Lihat semua hartanah"
   },
   "listing": {
@@ -173,12 +173,12 @@
   },
   "about": {
     "title": "Tentang & hubungi",
-    "aboutHeading": "Tentang Ruang360",
-    "aboutBody": "Ruang360 ialah nama sementara bagi laman penemuan hartanah yang dibina untuk membantu pembeli memahami rumah sebelum tinjauan fizikal. Ia menumpukan kepada maklumat yang jelas dan, dalam keluaran akan datang, paparan 3D interaktif.",
+    "aboutHeading": "Tentang UmarAhsan Legacy Hartanah",
+    "aboutBody": "UmarAhsan Legacy Hartanah membantu pembeli mencari dan memahami rumah sebelum tinjauan fizikal. Ruang360 ialah paparan 3D interaktif kami: teroka model hartanah dan berjalan melalui biliknya dari telefon atau komputer anda.",
     "scopeHeading": "Apa yang laman ini tidak lakukan",
     "scopeBody": "Ia tidak menilai kelayakan pinjaman dan tidak mengumpul dokumen kewangan. Soalan tentang pembiayaan diuruskan terus dengan ejen.",
     "contactHeading": "Hubungi ejen",
-    "contactBody": "Pilihan hubungan akan dipaparkan di sini apabila butiran ejen disediakan. Borang permintaan tinjauan dirancang untuk keluaran akan datang."
+    "contactBody": "Hubungi UmarAhsan melalui WhatsApp atau telefon. Borang permintaan tinjauan dirancang untuk keluaran akan datang."
   },
   "errors": {
     "notFoundTitle": "Halaman tidak dijumpai",

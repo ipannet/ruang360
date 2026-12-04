@@ -58,8 +58,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ivory">
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="font-heading text-xl font-bold tracking-tight text-forest">
-          {tc("siteName")}
+        <Link href="/" className="flex min-w-0 items-center gap-2 font-heading font-bold tracking-tight text-forest">
+          <span aria-hidden="true" className="h-6 w-1.5 shrink-0 rounded-full bg-brand" />
+          <span className="text-base leading-tight sm:text-xl">{tc("siteName")}</span>
         </Link>
 
         <nav aria-label={t("label")} className="hidden md:block">

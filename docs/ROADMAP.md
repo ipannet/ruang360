@@ -57,7 +57,7 @@ Acceptance:
 - [x] Tests for tour sequencing and store transitions.
 
 ---
-## M5 — Virtual Walkthrough ✅ (pending approval)
+## M5 — Virtual Walkthrough ✅ (approved 2026-12-04)
 Scope: first-person walkthrough mode.
 Acceptance:
 - [x] Desktop: WASD/arrow keys + mouse look (pointer lock with escape exit). _(Drag to look also works without pointer lock.)_
@@ -67,12 +67,22 @@ Acceptance:
 - [x] Performance acceptable on a mid-tier phone (frame rate recorded). _(iPhone 14 Plus reported as good with `?fps`; no exact number given. An Android mid-tier phone is still untested.)_
 
 ---
+## Rebrand — UmarAhsan Legacy Hartanah ✅ (pending approval)
+Small step between M5 and M6, decided 2026-12-04.
+Acceptance:
+- [x] Site brand UmarAhsan Legacy Hartanah in header, footer, page titles, Open Graph and share image (EN and BM); Ruang360 used as the 3D feature name.
+- [x] Brand yellow accent token with measured contrast; primary buttons use it with charcoal text.
+- [x] Real agent name, phone and WhatsApp; no placeholder notice.
+- [x] Lint, typecheck, unit tests, e2e and build pass.
+
+---
 ## M6 — Agent Contact and Viewing Requests
 Scope: viewing request form, sharing, contact actions.
 Acceptance:
-- [ ] Form collects only name, phone and/or email, preferred date/time options, optional message, property reference, consent. No financial data, no IC numbers.
-- [ ] Client and server validation; spam protection (honeypot + rate limit); accessible error messages.
-- [ ] Delivery route decided and implemented (email, WhatsApp deep link, or Supabase inbox); success and failure states.
+- [ ] Form collects only name, up to 3 preferred slots (date + morning/afternoon/evening), optional message, property reference, consent. No phone or email field (WhatsApp provides the number), no financial data, no IC numbers. _(Changed 2026-12-04 from "phone and/or email".)_
+- [ ] Pre-registration properties show "Register interest" with the same form, without time slots.
+- [ ] Client and server validation; accessible error messages. _(Honeypot and rate limit moved to M7: with WhatsApp delivery our server sends nothing, and bots cannot press Send in WhatsApp.)_
+- [ ] Delivery route: WhatsApp deep link `wa.me/<agent>?text=…` with the request pre-filled; success and failure states; phone shown for people without WhatsApp.
 - [ ] Share button (Web Share API with copy-link fallback) and per-property URL; WhatsApp contact link.
 - [ ] Privacy notice (PDPA aware) shown; no secrets in client bundle.
 - [ ] Tests for validation and server action.
@@ -85,6 +95,7 @@ Acceptance:
 - [ ] Property create/edit/publish/unpublish; availability status changes.
 - [ ] Photo and GLB upload with size and type validation; asset checklist from ASSET_PIPELINE enforced.
 - [ ] Viewing requests list with status.
+- [ ] If requests are stored here: honeypot and rate limit on the submit route (moved from M6).
 - [ ] Row Level Security policies written and tested; service key server-only.
 - [ ] Listing/details pages read from Supabase through the same data abstraction.
 - [ ] Measurement `verified` flag editable and respected publicly.
@@ -98,5 +109,6 @@ Acceptance:
 - [ ] Real-device mobile testing (iOS Safari, Android Chrome) recorded.
 - [ ] Accessibility audit (keyboard, screen reader spot-check, contrast).
 - [ ] Security review (env vars, RLS, validation, headers).
+- [ ] Agent's REN number and registered agency firm shown on the site (required before public launch).
 - [ ] Vercel deployment with env configured; production URL smoke-tested.
 - [ ] Final report lists everything that could not be tested.

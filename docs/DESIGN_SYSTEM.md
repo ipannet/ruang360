@@ -8,12 +8,13 @@ Avoid: gradients, neon, generic AI-dashboard look, glassmorphism, decorative or 
 | Token | Hex | Use |
 |---|---|---|
 | `ivory` | #F5F4EF | Page background |
-| `forest` | #29483F | Primary actions, headings accents, key surfaces |
+| `forest` | #29483F | Headings, secondary buttons (outline), selected states in viewer controls and the language switcher, key surfaces. Primary buttons use `brand` since the rebrand |
 | `sage` | #A8B5A2 | Secondary surfaces, borders, selected states (non-text) |
 | `sand` | #D5C7AE | Subtle panels, dividers, badges |
 | `charcoal` | #263D35 | Body text, dark surfaces |
+| `brand` | #E8B931 | Brand accent (UmarAhsan Legacy Hartanah yellow): primary button fill, brand mark. Fill only, always with charcoal text |
 
-Derived tokens (implemented in `src/app/globals.css`): `paper` #FBFAF6 (card surface), `forest-hover` #1F3830, `muted` #4F625A (secondary text), `line` #D9D5C8 (borders), `error` #9B3B2E. Focus ring is a 2px forest outline with 3px offset.
+Derived tokens (implemented in `src/app/globals.css`): `paper` #FBFAF6 (card surface), `forest-hover` #1F3830, `muted` #4F625A (secondary text), `line` #D9D5C8 (borders), `error` #9B3B2E, `brand-hover` #D4A21C. Focus ring is a 2px forest outline with 3px offset.
 
 Measured contrast (`node scripts/contrast.mjs`, WCAG 2.x):
 | Pair | Ratio | Result |
@@ -30,6 +31,9 @@ Measured contrast (`node scripts/contrast.mjs`, WCAG 2.x):
 | charcoal on sand | 7.00 | AAA |
 | forest on sand | 6.02 | AA |
 | error on ivory | 6.23 | AA |
+| charcoal on brand (primary buttons) | 6.34 | AA |
+| charcoal on brand-hover | 4.99 | AA |
+| **brand on ivory** | 1.67 | **fails**: fills only, never text or thin lines on light backgrounds |
 | **sage on ivory** | 1.95 | **fails**: fills and borders only, never text |
 | **sand on ivory** | 1.51 | **fails**: surfaces only, never text |
 

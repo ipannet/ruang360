@@ -97,9 +97,24 @@ test.describe("property page", () => {
     await page.goto(DETAIL);
     await expect(page.getByText("Sample listing. Illustrative content, not a real property.")).toBeVisible();
     await expect(page.getByText("Indicative").first()).toBeVisible();
-    await expect(page.getByText("Placeholder agent details")).toBeVisible();
+    await expect(page.getByText("Placeholder agent details")).toHaveCount(0);
     // The viewer is lazy-loaded, so its label can take longer under parallel test load.
     await expect(page.getByText("Sample — illustrative model", { exact: true })).toBeVisible({ timeout: 20_000 });
+  });
+
+  test("shows the agency brand and the real agent's contact routes", async ({ page }) => {
+    await page.goto(DETAIL);
+    await expect(page).toHaveTitle(/\| UmarAhsan Legacy Hartanah$/);
+    await expect(page.getByRole("banner").getByRole("link", { name: "UmarAhsan Legacy Hartanah" })).toBeVisible();
+    const agentSection = page.locator("#agent");
+    await expect(agentSection.getByText("UmarAhsan", { exact: true })).toBeVisible();
+    await expect(agentSection.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
+      "href",
+      /^https:\/\/wa\.me\/60175821684\?text=/,
+    );
+    await expect(agentSection.getByRole("link", { name: "Call" })).toHaveAttribute("href", "tel:+60175821684");
+    // Primary buttons use the brand yellow (#E8B931) with charcoal text.
+    await expect(agentSection.getByRole("link", { name: "WhatsApp" })).toHaveCSS("background-color", "rgb(232, 185, 49)");
   });
 });
 

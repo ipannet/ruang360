@@ -8,7 +8,10 @@ export function Footer() {
     <footer className="mt-24 border-t border-line bg-charcoal text-ivory">
       <Container className="grid gap-6 py-12 md:grid-cols-2">
         <div>
-          <p className="font-heading text-xl font-bold">{tc("siteName")}</p>
+          <p className="flex items-center gap-2 font-heading text-xl font-bold">
+            <span aria-hidden="true" className="h-6 w-1.5 rounded-full bg-brand" />
+            {tc("siteName")}
+          </p>
           <p className="mt-2 text-ivory/85">{t("tagline")}</p>
         </div>
         <div className="text-sm text-ivory/85">

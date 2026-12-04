@@ -50,10 +50,14 @@ describe("sample data integrity", () => {
   });
 });
 
-describe("placeholder agent", () => {
-  it("is flagged as placeholder and exposes no invented contact route", () => {
-    expect(agent.isPlaceholder).toBe(true);
-    expect(contactLinks(agent)).toEqual({ tel: undefined, whatsapp: undefined, mailto: undefined });
+describe("agent", () => {
+  it("is the real agent with phone and WhatsApp, and no email", () => {
+    expect(agent.isPlaceholder).toBe(false);
+    expect(contactLinks(agent)).toEqual({
+      tel: "tel:+60175821684",
+      whatsapp: "https://wa.me/60175821684",
+      mailto: undefined,
+    });
   });
 });
 

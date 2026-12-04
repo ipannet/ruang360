@@ -3,7 +3,7 @@
 ## 1. Purpose
 Help customers understand and experience a property remotely before a physical viewing, and help the agent share properties and reduce repeated explanations.
 
-Agent workflow today: ad search → enquiry form → agent contact → Q&A → financial info for loan check → viewing invite. Ruang360 covers **advertisement/discovery** and **interactive visualization/virtual viewing**, and ends in a viewing request.
+Agent workflow today: ad search → enquiry form → agent contact → Q&A → financial info for loan check → viewing invite. The site (brand UmarAhsan Legacy Hartanah; Ruang360 is its 3D feature) covers **advertisement/discovery** and **interactive visualization/virtual viewing**, and ends in a viewing request.
 
 ## 2. Objectives
 - Better property discovery.
@@ -63,8 +63,8 @@ ID, slug, name, location, price (MYR), type, land area, built-up area, bedrooms,
 | Dependency churn (React/three/R3F peers) | Pin exact versions after M2 verification; R3F 9 requires React `>=19 <19.4` |
 
 ## 8. Open questions
-- Real agent name, branding, phone/WhatsApp, email.
-- Real photos, copy and logo availability.
-- Language: English only or English plus Bahasa Malaysia.
-- Viewing-request delivery channel (email, WhatsApp link, Supabase inbox).
+- ~~Real agent name, branding, phone/WhatsApp, email.~~ Decided 2026-12-04: UmarAhsan Legacy Hartanah, agent UmarAhsan, phone/WhatsApp only. REN number and agency firm still to come.
+- Real photos, copy and logo availability (no logo file; text wordmark for now).
+- ~~Language~~: English plus Bahasa Malaysia (decided in M2).
+- ~~Viewing-request delivery channel~~: WhatsApp link (decided 2026-12-04; see PROGRESS.md).
 - TypeScript 7 vs 5.x choice (see PROGRESS.md decisions).

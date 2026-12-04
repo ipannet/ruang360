@@ -21,12 +21,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const siteName = (await getTranslations({ locale, namespace: "common" }))("siteName");
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: t("title"), template: "%s | Ruang360" },
+    title: { default: t("title"), template: `%s | ${siteName}` },
     description: t("description"),
     openGraph: {
-      siteName: "Ruang360",
+      siteName,
       type: "website",
       locale: locale === "ms" ? "ms_MY" : "en_MY",
       title: t("title"),

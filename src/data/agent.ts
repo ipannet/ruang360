@@ -1,12 +1,13 @@
 import type { AgentContact } from "./types";
 
 /**
- * PLACEHOLDER agent details. Replace with the real agent details before launch.
- * Phone, WhatsApp and email are intentionally unset so that no invented contact
- * route is ever shown as real.
+ * The real agent (consent to publish given, 2026-12-04).
+ * Before public launch: add renNumber and agencyName (the registered estate agency firm).
+ * No email and no photo, by the agent's choice.
  */
 export const agent: AgentContact = {
-  name: "Your Name",
-  agencyName: "Your Agency",
-  isPlaceholder: true,
+  name: "UmarAhsan",
+  phone: "+60 17-582 1684",
+  whatsapp: "60175821684",
+  isPlaceholder: false,
 };
