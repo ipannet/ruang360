@@ -11,7 +11,10 @@ const location = (page: Page) => page.locator("[data-walk-location]");
 async function openWalk(page: Page, path = WALK) {
   await page.goto(path);
   await expect(page.locator("canvas")).toBeVisible({ timeout: 20_000 });
-  await expect.poll(async () => typeof (await walker(page)).x).toBe("number");
+  // The page attaches __walk after the canvas appears; wait for it rather than calling it too early.
+  await expect
+    .poll(() => page.locator("canvas").evaluate((c) => typeof (c as DebugCanvas).__walk?.().x))
+    .toBe("number");
 }
 
 /** Closes the help and leaves keyboard focus on the 3D view. */
