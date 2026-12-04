@@ -10,7 +10,6 @@ import { AvailabilityBadge } from "@/components/property/AvailabilityBadge";
 import { FactGrid } from "@/components/property/FactGrid";
 import { Gallery } from "@/components/property/Gallery";
 import { SampleBadge } from "@/components/property/SampleBadge";
-import { RequestForm } from "@/components/property/RequestForm";
 import { ShareLink } from "@/components/property/ShareLink";
 import { ViewerSlot } from "@/components/property/ViewerSlot";
 import { agent } from "@/data/agent";
@@ -18,7 +17,8 @@ import type { LocaleCode } from "@/data/types";
 import { getModelSpec, getProperties, getPropertyBySlug } from "@/lib/data";
 import { ViewerLoader } from "@/viewer/ViewerLoader";
 import { alternatesFor, siteUrl } from "@/lib/seo";
-import { requestMode } from "@/lib/viewing";
+import { contactLinks } from "@/lib/contact";
+import { enquiryKind } from "@/lib/enquiry";
 import { buttonStyles } from "@/components/ui/Button";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -67,10 +67,16 @@ export default async function PropertyPage({ params }: Props) {
   // Viewer text is sent to the browser only on pages that show the viewer.
   const viewerMessages = spec ? { viewer: ((await getMessages()) as Record<string, unknown>).viewer } : {};
   const tc = await getTranslations("common");
-  const tr = await getTranslations("request");
-  const mode = requestMode(property.availability);
-  const allMessages = (await getMessages()) as Record<string, unknown>;
   const shareUrl = `${siteUrl}/${l}/properties/${property.slug}`;
+  // Viewings are arranged in WhatsApp: every button opens the agent's chat with a short message about this listing.
+  const kind = enquiryKind(property.availability);
+  const enquiry = t(kind === "interest" ? "whatsappInterestMessage" : "whatsappMessage", {
+    agent: agent.name,
+    name: property.name[l],
+    url: shareUrl,
+  });
+  const whatsappUrl = contactLinks(agent, enquiry).whatsapp;
+  const askLabel = kind === "interest" ? t("askInterest") : t("askWhatsapp");
   const floorName = (floorId: string) =>
     property.floorPlans.find((f) => f.floorId === floorId)?.label[l] ?? floorId;
 
@@ -92,9 +98,15 @@ export default async function PropertyPage({ params }: Props) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <a href={mode ? "#request" : "#agent"} className={buttonStyles("primary")}>
-            {mode === "interest" ? t("registerInterest") : t("requestViewing")}
-          </a>
+          {kind && whatsappUrl ? (
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonStyles("primary")}>
+              {askLabel}
+            </a>
+          ) : (
+            <a href="#agent" className={buttonStyles("primary")}>
+              {t("contactAgent")}
+            </a>
+          )}
           <ShareLink url={shareUrl} title={property.name[l]} />
         </div>
       </header>
@@ -109,11 +121,18 @@ export default async function PropertyPage({ params }: Props) {
             {tv("title")}
           </h2>
           <p className="mb-4 mt-1 max-w-3xl text-muted">{tv("intro")}</p>
-          {spec.walkable ? (
-            <Link href={`/properties/${property.slug}/walkthrough`} className={buttonStyles("secondary", "mb-4")}>
-              {tw("enter")}
-            </Link>
-          ) : null}
+          <div className="mb-4 flex flex-wrap gap-3">
+            {spec.walkable ? (
+              <Link href={`/properties/${property.slug}/walkthrough`} className={buttonStyles("secondary")}>
+                {tw("enter")}
+              </Link>
+            ) : null}
+            {kind && whatsappUrl ? (
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonStyles("secondary")}>
+                {askLabel}
+              </a>
+            ) : null}
+          </div>
           <noscript>
             <p className="mb-4 rounded-control border border-line bg-paper p-3 text-sm">{tv("noscript")}</p>
             <style>{"[data-viewer-loading],[data-viewer-controls]{display:none}"}</style>
@@ -206,24 +225,12 @@ export default async function PropertyPage({ params }: Props) {
         )}
       </section>
 
-      {mode ? (
-        <section id="request" aria-labelledby="request-title" className="mt-14 max-w-xl scroll-mt-24">
-          <h2 id="request-title" className="text-2xl font-bold">
-            {mode === "interest" ? tr("titleInterest") : tr("titleViewing")}
-          </h2>
-          <p className="mb-6 mt-2 text-muted">{mode === "interest" ? tr("introInterest") : tr("introViewing")}</p>
-          <NextIntlClientProvider messages={{ request: allMessages.request }}>
-            <RequestForm slug={property.slug} locale={l} mode={mode} agentPhone={agent.phone} />
-          </NextIntlClientProvider>
-        </section>
-      ) : null}
-
       <section id="agent" aria-labelledby="agent-title" className="mt-14 max-w-xl scroll-mt-24">
         <h2 id="agent-title" className="text-2xl font-bold">
           {t("sections.agent")}
         </h2>
         <p className="mb-6 mt-2 text-muted">{t("agentIntro")}</p>
-        <AgentCard agent={agent} propertyName={property.name[l]} />
+        <AgentCard agent={agent} message={kind ? enquiry : undefined} whatsappLabel={kind ? askLabel : undefined} />
       </section>
     </Container>
   );

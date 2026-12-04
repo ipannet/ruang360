@@ -112,11 +112,37 @@ test.describe("property page", () => {
     await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible();
   });
 
-  test("request viewing jumps to the request form", async ({ page }) => {
+  test("every WhatsApp button opens the agent's chat about this property", async ({ page }) => {
     await page.goto(DETAIL);
-    await page.getByRole("link", { name: "Request viewing" }).click();
-    await expect(page).toHaveURL(/#request$/);
-    await expect(page.getByRole("heading", { name: "Request a viewing" })).toBeInViewport();
+    const name = (await page.getByRole("heading", { level: 1 }).textContent())!.trim();
+    const buttons = page.getByRole("link", { name: "Ask on WhatsApp" });
+    // Header, 3D section and agent card.
+    await expect(buttons).toHaveCount(3);
+    for (const href of await buttons.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+      expect(href).toMatch(/^https:\/\/wa\.me\/60175821684\?text=/);
+      const text = new URL(href!).searchParams.get("text")!;
+      expect(text).toMatch(new RegExp(`^Hi UmarAhsan, I am interested in ${name}\\. http.*${DETAIL}$`));
+    }
+    await expect(buttons.first()).toHaveAttribute("target", "_blank");
+    // No form and no personal data fields on the page.
+    await expect(page.locator("#request")).toHaveCount(0);
+    await expect(page.locator("main form")).toHaveCount(0);
+  });
+
+  test("the Malay page writes the WhatsApp message in Malay", async ({ page }) => {
+    await page.goto("/ms/properties/sample-double-storey-terrace");
+    const href = await page.getByRole("link", { name: "Tanya di WhatsApp" }).first().getAttribute("href");
+    expect(new URL(href!).searchParams.get("text")).toMatch(/^Hai UmarAhsan, saya berminat dengan .+ http.*\/ms\/properties\/sample-double-storey-terrace$/);
+  });
+
+  test("privacy notice says nothing is collected, in both languages", async ({ page }) => {
+    await page.goto("/en");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Privacy notice" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy notice");
+    await expect(page.getByText(/^Nothing\. The website has no forms/)).toBeVisible();
+    await expect(page.getByText("+60 17-582 1684")).toBeVisible();
+    await page.goto("/ms/privacy");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Notis privasi");
   });
 
   test("labels sample and unverified content", async ({ page }) => {
@@ -134,13 +160,13 @@ test.describe("property page", () => {
     await expect(page.getByRole("banner").getByRole("link", { name: "UmarAhsan Legacy Hartanah" })).toBeVisible();
     const agentSection = page.locator("#agent");
     await expect(agentSection.getByText("UmarAhsan", { exact: true })).toBeVisible();
-    await expect(agentSection.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
+    await expect(agentSection.getByRole("link", { name: "Ask on WhatsApp" })).toHaveAttribute(
       "href",
       /^https:\/\/wa\.me\/60175821684\?text=/,
     );
     await expect(agentSection.getByRole("link", { name: "Call" })).toHaveAttribute("href", "tel:+60175821684");
     // Primary buttons use the brand yellow (#E8B931) with charcoal text.
-    await expect(agentSection.getByRole("link", { name: "WhatsApp" })).toHaveCSS("background-color", "rgb(232, 185, 49)");
+    await expect(agentSection.getByRole("link", { name: "Ask on WhatsApp" })).toHaveCSS("background-color", "rgb(232, 185, 49)");
   });
 });
 

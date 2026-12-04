@@ -3,7 +3,7 @@
 _Last updated: 2026-12-05_
 
 ## Current status
-**M1–M5 and the rebrand approved. M6 complete (pending your approval).**
+**M1–M5 and the rebrand approved. M6 complete in its simplified WhatsApp form (pending your approval).**
 
 ## Completed
 
@@ -144,17 +144,12 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 - Home and About text no longer say 3D is "coming"; they introduce Ruang360 3D viewing.
 - Tests: the agent unit test now checks the real contact links; a browser test checks the brand in the title and header and the agent's WhatsApp and phone links.
 
-### M6 — Agent Contact and Viewing Requests (2026-12-05)
-- **Request form** in a new `#request` section on property pages ("Request viewing" in the header jumps there). Fields: name, up to 3 preferred slots (date + morning 09:00–12:00 / afternoon 12:00–17:00 / evening 17:00–20:00), optional message, consent. No phone, email, IC or financial fields.
-- **Booking window** from tomorrow to 30 days ahead, counted in Malaysia time (`Asia/Kuala_Lumpur`) whatever the server's or browser's time zone; settings are data in `src/data/viewing.ts` (windows, range, max slots, excluded weekdays).
-- **Validation** in one pure module (`src/lib/viewing.ts`) used by the browser (instant feedback) and by the server action (`properties/[slug]/actions.ts`), which re-checks everything and decides the form type and agent itself. Errors: summary list at the top (focused, links to fields, in form order) plus a message under each field (`aria-invalid`, `aria-describedby`).
-- **Delivery**: the server returns a `wa.me/60175821684?text=…` link with the request written out in the page language (property name, slots, name, message, listing link). The person presses "Open WhatsApp" and then Send; the website does not save anything. "Edit request" (a native `<details>`, so it works without JavaScript) reopens the filled form; the old link is hidden as soon as the form is changed, while a change is being checked, and when a change fails the check. The agent's phone is shown for people without WhatsApp.
-- **Works without JavaScript** (the server action re-renders the form with errors or the WhatsApp link).
-- **Pre-registration**: new listing status `pre-registration` (badge, filter). Such listings get "Register interest" and the same form without time slots. Sold and rented listings get no form, only the agent card.
-- **Privacy notice** page `/[locale]/privacy` (EN/BM, in the sitemap, linked from the form and the footer), marked as a draft to be reviewed before launch.
-- **Share**: "Share" (only where the browser has a share sheet, Web Share API) and "Copy link" (always), both with the clean property address (no query string or #fragment). Property pages now have their own Open Graph title, description and URL (site name and locale kept).
-- Reviewed by Codex and Gemini; all their findings were confirmed and fixed (stale WhatsApp link after editing, no-JS editing, privacy wording about the server step, browser-safe Malaysia date, capped echo of oversized input, copy option next to Share, error ids and scroll offset, duplicate screen-reader announcements, Malay time-of-day wording, direct tests of the server action).
-- 20 new unit tests (108 total) and 10 new browser tests per desktop browser (156 total).
+### M6 — Agent Contact (2026-12-05, simplified the same day)
+- **Decision (user, 2026-12-05): viewings are arranged in WhatsApp; the website's job is to let clients see the house in 3D.** The viewing request form built earlier that day was removed (it is in git history, commit 7b15bcd, if ever needed).
+- **WhatsApp buttons** on property pages ("Ask on WhatsApp" / "Tanya di WhatsApp") in the header, the 3D section and the agent card. Each opens the agent's chat with a short message in the page language: "Hi UmarAhsan, I am interested in {property}. {link}". Pre-registration listings say "Register interest on WhatsApp" with a register-interest message; sold and rented listings show only the agent card.
+- **The website collects no personal data**: no forms, accounts or tracking. The privacy notice (`/[locale]/privacy`, draft) says so and explains what happens after pressing Send in WhatsApp.
+- **Pre-registration** listing status (badge, filter), **Share** (Web Share sheet where available) plus **Copy link** (always), clean property link, per-property Open Graph title, description and URL.
+- Tests: unit tests for enquiry kinds, message templates and URL encoding (92 total); browser tests for the WhatsApp buttons in both languages, the privacy notice, share and copy (140 total).
 
 ## Pending
 - M7–M8 (see ROADMAP.md).
@@ -198,10 +193,7 @@ Eight planning documents written; MVP, architecture, folder structure, design sy
 | D34 | Drag grabs the scene; locked mouse looks the way it moves | Matches common 3D tour and first-person conventions |
 | D35 | Brand name read from `common.siteName` everywhere (titles, OG, header, footer) | One place to change the brand |
 | D36 | Brand yellow only as a fill with charcoal text | Yellow on ivory is 1.67:1, unreadable as text |
-| D37 | Request form's success step is a real "Open WhatsApp" link the person taps, not an automatic redirect | No popup blocking, works without JavaScript, and nothing is sent until the person presses Send |
-| D38 | One validation module for browser and server; server decides form type and agent | Same messages everywhere; the public action trusts nothing from the browser |
-| D39 | Bookable dates computed in the browser (`useSyncExternalStore`), not in the static page | Static pages would freeze "tomorrow" at build time |
-| D40 | Server action receives listing and language as hidden fields, not `.bind()` | Bound actions hang the server on no-JS submits (see known issues) |
+| D37 | No forms: enquiries and viewings go through WhatsApp links only (user decision 2026-12-05) | The site exists to show homes in 3D; no personal data to hold or protect |
 
 ## Pinned versions
 next 16.4.6 · react / react-dom 19.3.0 · next-intl 4.16.2 · tailwindcss and @tailwindcss/turbopack 4.3.3 · typescript 6.0.3 · eslint 9.39.5 · eslint-config-next 16.4.6 · vitest 5.1.2 · @types/node 24.19.4 · @types/react 19.3.3 · @types/react-dom 19.3.0 · three 0.187.0 · @types/three 0.187.0 · @react-three/fiber 9.8.2 · @react-three/drei 10.7.9 · zustand 5.1.0 · @playwright/test 1.65.2 · jiti 2.7.0.
@@ -221,15 +213,15 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 - Fixed after cross-browser testing: Safari did not return focus to the photo after closing the lightbox (Safari does not focus buttons on click); the gallery now returns focus explicitly.
 - drei 10.7 `OrbitControls` `keyEvents` prop does not attach keyboard listeners; not used.
 - three.js's GLTF loader names meshes inside multi-material nodes after the node (`FLOOR_1_WALLS_1`); the GLB adapter indexes only the outermost node of each name.
-- **Next 16.4.6 / React 19.3: a server action passed through `.bind()` hangs the server when its form is submitted without JavaScript** (the Node process loops and grows to ~2 GB; every later request times out). Unbound actions are fine. The request form therefore sends the listing and language as hidden fields. Never bind server actions in this project until this is fixed upstream; the no-JS browser test would catch a regression. Not yet reported upstream.
+- **Next 16.4.6 / React 19.3: a server action passed through `.bind()` hangs the server when its form is submitted without JavaScript** (the Node process loops and grows to ~2 GB; every later request times out). Unbound actions are fine. Found while building the (later removed) request form. The site has no server actions now; if any are added (M7), never bind them. Not yet reported upstream.
 - The M4 test "camera transitions › move smoothly to the preset and end exactly on it" occasionally fails under full parallel load (seen on WebKit and Firefox, 2026-12-04/05); it passes when rerun alone. Timing-sensitive test, not a product bug as far as seen.
 - `NEXT_PUBLIC_SITE_URL` must be set in production: the listing link inside WhatsApp messages and the share link use it (default `http://localhost:3000`).
 - The floor plan's short labels cut long room names to their first word on narrow rooms (e.g. "Common", "Upper").
 
 ## Decisions from the 2026-12-04 interview
 - Brand: UmarAhsan Legacy Hartanah as the site brand, Ruang360 as the 3D feature name; text wordmark; calm palette plus brand yellow accent with charcoal text.
-- M6 delivery: WhatsApp link (`wa.me/60175821684?text=…`) after server-side validation. The form asks for name, up to 3 viewing slots (date + morning 9–12 / afternoon 12–5 / evening 5–8, from tomorrow to 30 days ahead, no excluded days yet), optional message and consent. No phone or email field: WhatsApp gives the agent the sender's number. No honeypot or rate limit in M6 (nothing is sent by our server); revisit in M7 when requests are stored.
-- Properties in pre-registration show "Register interest" instead of "Request viewing" (same form, no time slots).
+- M6 delivery: WhatsApp link to 60175821684. Superseded later on 2026-12-05: no form at all, just WhatsApp buttons with a short pre-filled message (viewings are arranged in WhatsApp).
+- Properties in pre-registration show "Register interest on WhatsApp".
 - Next real listings: Kedah 855 project (Bandar Seri Astana, Sungai Petani; terrace and cluster single-storey houses) as two listings with the new page design, **only after the developer gives written permission** (its sales kit is marked "for internal use only"). Until then that work stays local and uncommitted. Affordable-housing eligibility is shown as information only; the form never asks about income.
 - Design direction for the new property pages (ideas from two reference videos, not copied): serif/italic editorial headings, full-screen room-by-room story with a mini floor plan, sticky price and booking card, floating "Ruang360" 3D button, facts row and room cards. Cinematic scroll intro and time-of-day dial wait for real renders. Images: developer renders, later real photos; no AI images.
 - Local folders `detail agent/`, `details property/` and `video reference/` are excluded from git (`.git/info/exclude`) and must never be committed.
@@ -241,23 +233,18 @@ Note: npm latest for tailwindcss is 4.3.5; 4.3.3 was kept because it is what the
 ## Open questions for the user
 1. Developer's written permission for the Kedah 855 material, and its official marketing name.
 2. Agent's REN number and registered agency firm (before public launch).
-3. Agent's real viewing hours and days off (defaults above until then).
 
 ## Verification run for M6
 | Check | Result |
 |---|---|
-| `npm run typecheck` | pass |
-| `npm run lint` | pass |
-| `npm test` | 108/108 pass (includes the server action called directly for every listing status) |
-| `npm run test:e2e` | 156/156 pass (Chrome desktop, 375px touch, Firefox, WebKit), fresh production build. An earlier run had one failure in the M4 camera-transition test on Firefox (timing; see known issues) |
-| No JavaScript | form errors and WhatsApp link returned by the server (automated test, all three engines) |
-| Visual | error and success states at 375px (BM) and 1280px (EN); no sideways scroll |
+| `npm run typecheck` / `npm run lint` | pass |
+| `npm test` | 92/92 pass |
+| `npm run test:e2e` | 140 tests: 139 pass, 1 fail in the M4 camera-transition test on WebKit (timing; passed 3/3 when rerun alone) |
 
 ### Not tested in M6 (be aware)
-- Opening the WhatsApp link on a real phone and in WhatsApp Desktop/Web, and how WhatsApp shows the line breaks and emoji. The link format follows WhatsApp's documented `wa.me/<number>?text=` form.
-- The "Register interest" form in a browser: no listing uses `pre-registration` yet (covered by unit tests; Kedah 855 will be the first).
-- The Web Share sheet on a real phone (automated tests replace `navigator.share`).
-- The privacy notice has not been checked by a lawyer; it is marked as a draft.
+- Tapping a WhatsApp button on a real phone and in WhatsApp Desktop/Web.
+- The "Register interest" wording in a browser (no listing uses `pre-registration` yet).
+- The Web Share sheet on a real phone. The privacy notice has not been checked by a lawyer.
 
 ## Next recommended action
 Approve M6. Then, when the developer's written permission arrives, the Kedah 855 listings with the new page design; otherwise M7 (agent dashboard).

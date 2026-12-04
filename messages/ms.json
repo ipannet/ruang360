@@ -170,10 +170,12 @@
       "email": "E-mel",
       "noContact": "Belum ada saluran hubungan disediakan."
     },
-    "whatsappMessage": "Hai, saya berminat dengan {name}.",
-    "requestViewing": "Minta tinjauan",
-    "agentIntro": "Hubungi ejen untuk bertanya soalan atau mengatur tinjauan fizikal.",
-    "registerInterest": "Daftar minat"
+    "whatsappMessage": "Hai {agent}, saya berminat dengan {name}. {url}",
+    "agentIntro": "Tanya ejen di WhatsApp tentang hartanah ini atau untuk mengatur tinjauan.",
+    "whatsappInterestMessage": "Hai {agent}, saya ingin mendaftar minat untuk {name}. {url}",
+    "askWhatsapp": "Tanya di WhatsApp",
+    "askInterest": "Daftar minat di WhatsApp",
+    "contactAgent": "Hubungi ejen"
   },
   "about": {
     "title": "Tentang & hubungi",
@@ -182,7 +184,7 @@
     "scopeHeading": "Apa yang laman ini tidak lakukan",
     "scopeBody": "Ia tidak menilai kelayakan pinjaman dan tidak mengumpul dokumen kewangan. Soalan tentang pembiayaan diuruskan terus dengan ejen.",
     "contactHeading": "Hubungi ejen",
-    "contactBody": "Hubungi UmarAhsan melalui WhatsApp atau telefon, atau gunakan borang permintaan tinjauan di mana-mana halaman hartanah."
+    "contactBody": "Hubungi UmarAhsan melalui WhatsApp atau telefon. Setiap halaman hartanah ada butang WhatsApp yang membuka perbualan tentang hartanah itu."
   },
   "errors": {
     "notFoundTitle": "Halaman tidak dijumpai",
@@ -302,78 +304,15 @@
     "title": "Ujian pemuat model GLB",
     "intro": "Halaman ujian teknikal. Rumah contoh ilustrasi yang sama seperti dalam iklan rumah teres, dimuatkan daripada fail model 3D (GLB) dan bukan dijana dalam kod. Bukan hartanah sebenar."
   },
-  "request": {
-    "titleViewing": "Minta tinjauan",
-    "titleInterest": "Daftar minat anda",
-    "introViewing": "Pilih sehingga tiga masa yang sesuai. Ejen akan membalas di WhatsApp untuk mengesahkan satu daripadanya.",
-    "introInterest": "Projek ini masih di peringkat pra-pendaftaran, jadi belum ada apa-apa untuk ditinjau. Tinggalkan nama anda dan ejen akan menghubungi anda di WhatsApp dengan maklumat terkini.",
-    "name": "Nama anda",
-    "slotsLegend": "Masa pilihan",
-    "slotsHint": "Pilih sehingga 3, dari esok hingga 30 hari ke hadapan. Pilihan pertama wajib.",
-    "slotLabel": "Pilihan {number}",
-    "optional": "tidak wajib",
-    "date": "Tarikh",
-    "window": "Masa",
-    "chooseWindow": "Pilih masa",
-    "windows": {
-      "morning": "Pagi ({range})",
-      "afternoon": "Petang ({range})",
-      "evening": "Lewat petang ({range})"
-    },
-    "message": "Mesej",
-    "messageHint": "Sehingga {max} aksara.",
-    "consentViewing": "Saya bersetuju nama, masa pilihan dan mesej saya dihantar kepada ejen melalui WhatsApp untuk mengatur tinjauan.",
-    "consentInterest": "Saya bersetuju nama dan mesej saya dihantar kepada ejen melalui WhatsApp supaya ejen boleh memaklumkan perkembangan projek ini kepada saya.",
-    "privacyNote": "Laman web ini menyemak butiran anda tetapi tidak menyimpannya. Apabila anda menghantar mesej, ejen juga akan nampak nama dan nombor WhatsApp anda.",
-    "privacyLink": "Baca notis privasi",
-    "submit": "Teruskan ke WhatsApp",
-    "submitting": "Sedang menyemak…",
-    "errorSummary": "Sila betulkan {count, plural, other {# perkara}}:",
-    "errors": {
-      "nameRequired": "Masukkan nama anda.",
-      "nameTooShort": "Masukkan sekurang-kurangnya {min} aksara.",
-      "nameTooLong": "Gunakan tidak lebih daripada {max} aksara.",
-      "invalidCharacters": "Buang aksara khas.",
-      "messageTooLong": "Gunakan tidak lebih daripada {max} aksara.",
-      "consentRequired": "Tandakan kotak persetujuan sebelum meneruskan.",
-      "slotRequired": "Pilih sekurang-kurangnya satu tarikh dan masa.",
-      "slotIncomplete": "Pilih kedua-dua tarikh dan masa.",
-      "slotInvalid": "Pilih tarikh dan masa yang sah.",
-      "slotOutOfRange": "Pilih tarikh dari {min} hingga {max}.",
-      "slotDayUnavailable": "Ejen tidak mengadakan tinjauan pada hari ini.",
-      "slotDuplicate": "Anda sudah memilih tarikh dan masa ini.",
-      "unavailable": "Penyenaraian ini tidak lagi menerima permintaan. Hubungi ejen secara terus."
-    },
-    "ready": {
-      "title": "Hampir siap",
-      "bodyViewing": "Buka WhatsApp dan tekan Hantar. Permintaan anda hanya sampai kepada ejen selepas anda berbuat demikian.",
-      "bodyInterest": "Buka WhatsApp dan tekan Hantar. Minat anda hanya sampai kepada ejen selepas anda berbuat demikian.",
-      "open": "Buka WhatsApp",
-      "edit": "Ubah permintaan",
-      "noWhatsapp": "Tiada WhatsApp? Telefon ejen di <number>{phone}</number>."
-    },
-    "whatsapp": {
-      "introViewing": "Hai {agent}, saya ingin meninjau {name}.",
-      "introInterest": "Hai {agent}, saya ingin mendaftar minat untuk {name}.",
-      "slotsHeading": "Masa pilihan:",
-      "name": "Nama",
-      "message": "Mesej",
-      "link": "Penyenaraian"
-    }
-  },
   "privacy": {
     "title": "Notis privasi",
     "draft": "Draf notis. Ia akan disemak sebelum laman web ini dilancarkan kepada umum.",
     "intro": "Notis ini menerangkan cara UmarAhsan Legacy Hartanah mengendalikan data peribadi di laman web ini, dengan mengambil kira Akta Perlindungan Data Peribadi 2010 (PDPA) Malaysia.",
-    "collectHeading": "Apa yang dikumpul",
-    "collectBody": "Hanya apa yang anda taip dalam borang permintaan tinjauan atau daftar minat: nama anda, masa tinjauan pilihan dan mesej (tidak wajib). Borang ini tidak meminta nombor telefon, e-mel, nombor kad pengenalan atau sebarang maklumat kewangan.",
-    "howHeading": "Bagaimana ia dikendalikan",
-    "howBody": "Apabila anda meneruskan, borang dihantar ke pelayan laman web ini, yang menyemaknya dan memulangkan pautan WhatsApp yang mengandungi mesej anda. Laman web ini tidak menyimpan butiran anda. Membuka pautan itu memberikan teks mesej kepada WhatsApp pada peranti anda; ia hanya sampai kepada ejen jika anda menekan Hantar, dan ejen kemudian juga akan nampak nama dan nombor WhatsApp anda.",
-    "whoHeading": "Siapa yang menerimanya dan mengapa",
-    "whoBody": "Ejen, {agent} dari UmarAhsan Legacy Hartanah, menggunakan butiran anda hanya untuk mengatur tinjauan atau memaklumkan perkembangan hartanah yang anda tanyakan.",
+    "collectHeading": "Apa yang dikumpul oleh laman web ini",
+    "collectBody": "Tiada. Laman web ini tiada borang, tiada akaun dan tiada penjejakan. Ia tidak meminta nama, nombor telefon, e-mel, nombor kad pengenalan atau sebarang maklumat kewangan anda.",
+    "whatsappHeading": "Butang WhatsApp",
+    "whatsappBody": "Butang WhatsApp membuka WhatsApp dengan mesej ringkas tentang hartanah. Tiada apa-apa dihantar sehingga anda menekan Hantar. Apabila anda berbuat demikian, ejen, {agent} dari UmarAhsan Legacy Hartanah, akan nampak nama dan nombor WhatsApp anda dan menggunakannya hanya untuk membalas anda dan mengatur tinjauan. Terma dan dasar privasi WhatsApp sendiri juga terpakai.",
     "choiceHeading": "Pilihan anda",
-    "choiceBody": "Memberikan butiran anda adalah secara sukarela, tetapi tanpanya ejen tidak dapat mengatur tinjauan. Untuk bertanya data apa yang ejen simpan tentang anda, membetulkannya atau memadamnya, hubungi ejen melalui WhatsApp atau telefon di {phone}.",
-    "whatsappHeading": "WhatsApp",
-    "whatsappBody": "Mesej yang anda hantar melalui WhatsApp juga tertakluk kepada terma dan dasar privasi WhatsApp sendiri."
+    "choiceBody": "Untuk bertanya data apa yang ejen simpan tentang anda daripada perbualan, membetulkannya atau memadamnya, hubungi ejen melalui WhatsApp atau telefon di {phone}."
   }
 }

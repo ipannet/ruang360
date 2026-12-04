@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("title"), alternates: alternatesFor(locale, "/privacy") };
 }
 
-const sections = ["collect", "how", "who", "choice", "whatsapp"] as const;
+const sections = ["collect", "whatsapp", "choice"] as const;
 
 export default async function PrivacyPage({ params }: Props) {
   const { locale } = await params;

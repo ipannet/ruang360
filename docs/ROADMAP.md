@@ -76,26 +76,22 @@ Acceptance:
 - [x] Lint, typecheck, unit tests, e2e and build pass.
 
 ---
-## M6 — Agent Contact and Viewing Requests ✅ (pending approval)
-Scope: viewing request form, sharing, contact actions.
+## M6 — Agent Contact ✅ (pending approval; simplified 2026-12-05)
+Scope changed by the user on 2026-12-05: viewings are arranged in WhatsApp; the site shows homes in 3D. No forms.
 Acceptance:
-- [x] Form collects only name, up to 3 preferred slots (date + morning/afternoon/evening), optional message, property reference, consent. No phone or email field (WhatsApp provides the number), no financial data, no IC numbers. _(Changed 2026-12-04 from "phone and/or email".)_
-- [x] Pre-registration properties show "Register interest" with the same form, without time slots.
-- [x] Client and server validation; accessible error messages. _(Honeypot and rate limit moved to M7: with WhatsApp delivery our server sends nothing, and bots cannot press Send in WhatsApp.)_
-- [x] Delivery route: WhatsApp deep link `wa.me/<agent>?text=…` with the request pre-filled; success and failure states; phone shown for people without WhatsApp.
-- [x] Share button (Web Share API with copy-link fallback) and per-property URL; WhatsApp contact link. _(Also per-property Open Graph title and description.)_
-- [x] Privacy notice (PDPA aware) shown; no secrets in client bundle.
-- [x] Tests for validation and server action. _(Server action unit-tested directly for every listing status; browser tests with and without JavaScript.)_
+- [x] WhatsApp buttons on property pages (header, 3D section, agent card) open the agent's chat with a short pre-filled message naming the listing and its link, in the page language.
+- [x] Pre-registration listings say "Register interest on WhatsApp"; sold and rented listings show only the agent card.
+- [x] Share button (Web Share API) plus Copy link, with the clean per-property URL; per-property Open Graph data.
+- [x] Privacy notice (PDPA aware): the site collects no personal data; what happens in WhatsApp is explained.
+- [x] Tests for message templates, link encoding and the buttons in both languages.
 
 ---
 ## M7 — Agent Dashboard and Property Management
-Scope: authenticated agent area; Supabase backend.
+Scope: authenticated agent area to add and manage properties, photos and 3D models; Supabase backend. (No viewing-request inbox: viewings happen in WhatsApp, decided 2026-12-05.)
 Acceptance:
 - [ ] Agent authentication; dashboard routes protected server-side.
 - [ ] Property create/edit/publish/unpublish; availability status changes.
 - [ ] Photo and GLB upload with size and type validation; asset checklist from ASSET_PIPELINE enforced.
-- [ ] Viewing requests list with status.
-- [ ] If requests are stored here: honeypot and rate limit on the submit route (moved from M6).
 - [ ] Row Level Security policies written and tested; service key server-only.
 - [ ] Listing/details pages read from Supabase through the same data abstraction.
 - [ ] Measurement `verified` flag editable and respected publicly.
